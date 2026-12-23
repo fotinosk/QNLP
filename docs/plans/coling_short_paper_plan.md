@@ -2,8 +2,8 @@
 
 **Working title:** *Structure-Informed Vision–Language Models with Tensor Networks*
 
-**Status:** plan agreed 2026-10-07. Supersedes `ACL_PAPER_PLAN.md` (5-page ACL
-framing); the experiments and their provenance remain in `ACL_RESULTS_LOG.md`.
+**Status:** plan agreed 2026-10-07. Supersedes `docs/plans/acl_paper_plan.md` (5-page ACL
+framing); the experiments and their provenance remain in `docs/logs/acl_results_log.md`.
 
 **Format:** short paper, 4 pages main body. After the conclusion, a mandatory
 Limitations section (and optional Ethics), not counted. References and appendix
@@ -70,7 +70,7 @@ Image-only angle: **parameter efficiency** of the TTN tower.
 ### SVO leakage (must be disclosed)
 - Our row-split overlaps train/test far more than DisCoCLIP's released split:
   image overlap 85.9% vs 39.6%, pair overlap 85.4% vs 39.4%
-  (`PAPER_EXPERIMENTS_PLAN.md`, "What the difference actually is").
+  (`docs/plans/paper_experiments_plan.md`, "What the difference actually is").
 - Comparisons between our models are fair (same split). **Our SVO numbers are not
   comparable to the published 0.8355**; do not present that gap as an improvement.
   The published SVO figure goes in a table row with a footnote about the split.
@@ -194,5 +194,5 @@ Frozen random TTN tower on ARO: 0.6539 / 0.6958 / 0.6030 vs trained 0.6986 / 0.7
 7. Single results file (CSV/JSON keyed by job id) so every table cell is traceable.
 8. Figure 1.
 9. Related-work citations: `stoudenmire2016`, `huggins2019tn`, `ttn_images` are in
-   `writeup/references.bib` and not yet cited anywhere in the paper.
+   `paper/thesis/references.bib` and not yet cited anywhere in the paper.
 10. Port to the ARR/COLING template.

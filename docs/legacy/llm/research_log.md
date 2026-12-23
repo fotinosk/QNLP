@@ -125,7 +125,7 @@ This log tracks the theoretical derivations, simulation results, noisy emulation
 * **Reproduce**: `conda run -n qnlp python -m qnlp.image_tower.classification.quantum.rerun_encoding_ansatz_survey --seeds-per-arm 30` → `results/encoding_ansatz_survey_rerun_results.json`.
 
 ### [2026-07-17] Log Initialization & Scope Alignment
-* **Activity**: Created the research log and set up the thesis investigation roadmap in [llm/quantum_investigation_roadmap.md](file:///Users/fotinoskyriakides/Desktop/Dev/qnlp/llm/quantum_investigation_roadmap.md).
+* **Activity**: Created the research log and set up the thesis investigation roadmap in [docs/legacy/llm/quantum_investigation_roadmap.md](file:///Users/fotinoskyriakides/Desktop/Dev/qnlp/llm/quantum_investigation_roadmap.md).
 * **Decisions**:
   * Isolated the project scope to focus *strictly* on the **image tower novelty**. Dropped the joint text/alignment steps from the immediate scope.
   * Agreed on the execution progression: **Theory → Noiseless Simulation → Noisy Emulation**.

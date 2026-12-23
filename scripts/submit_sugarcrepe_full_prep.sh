@@ -8,7 +8,7 @@
 #$ -o /SAN/intelsys/discoviz/fotinos/QNLP/job_outputs/
 #$ -e /SAN/intelsys/discoviz/fotinos/QNLP/job_outputs/
 
-# PAPER_EXPERIMENTS_PLAN.md's Step 4: build the image-partitioned
+# docs/plans/paper_experiments_plan.md's Step 4: build the image-partitioned
 # sugarcrepe_full_{train,val,test}.parquet datasets. The atlas/derived CCG
 # diagrams already exist (data/atlases/sugarcrepe_full/derived_v1) -- this
 # job only does word-frequency filtering, splitting, and composition.

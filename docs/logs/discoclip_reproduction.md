@@ -55,7 +55,7 @@ pipeline.
   certainly the same protocol). Our current threshold-10 pipeline
   produces **14,284**. The "Round 2: recover more training data" change
   (`WORD_FREQ_THRESHOLD` 50 -> 10) took us off the paper's protocol, and
-  `SVO_EXPERIMENTS.md`'s own data-pipeline section had recorded that 50
+  `docs/logs/svo_experiments.md`'s own data-pipeline section had recorded that 50
   was "matching the paper".
 
 ---
@@ -402,7 +402,7 @@ Requested full structural diff, in progress. Two findings so far:
    Bobcat parser cache silently discarded 31% of the SVO corpus** in the
    default `derived_v1` population (17,782/26,189 valid vs. 26,180/26,189
    after a fresh cache). Root cause and fix documented in full in
-   `TTN_CIFAR_EXPERIMENTS.md`'s "Correction" section — `svo/pipeline.py`,
+   `docs/logs/ttn_cifar_experiments.md`'s "Correction" section — `svo/pipeline.py`,
    `winoground/pipeline.py`, and `compile_shard.py` all fixed.
    **This affects every past default-config SVO experiment, not just
    this reproduction plan** — a clean recompile of the default (non-
@@ -708,7 +708,7 @@ about a caption-image pairing it was trained on.**
 
 Our pipeline forbids this by construction. `split_by_groups` partitions on
 `pos_image_id`, giving **zero** positive-image overlap across splits — a
-deliberate choice recorded in `SVO_EXPERIMENTS.md`'s data-pipeline
+deliberate choice recorded in `docs/logs/svo_experiments.md`'s data-pipeline
 section ("group by `pos_image_id` only; allow negative images to repeat
 across splits").
 
@@ -807,7 +807,7 @@ counts line up exactly.
 This is not a defect on their side either; the paper states plainly that
 "URL-based image retrieval yielded only partial coverage of the original
 14,097 images." Our pipeline simply retrieved far more of them (15,351
-images downloaded, per `SVO_EXPERIMENTS.md`'s data-pipeline section), so
+images downloaded, per `docs/logs/svo_experiments.md`'s data-pipeline section), so
 more rows survive the both-images-available filter, so more captions and
 more distinct words enter the vocabulary, so the model has more symbols.
 
@@ -951,7 +951,7 @@ as hundreds of files sharing one exact byte size, and the largest such
 group is 7. The bad tail is negligible: even among the 200 *smallest*
 files, only 4 fail to decode.
 
-This corroborates the earlier sampled check in `SVO_EXPERIMENTS.md`
+This corroborates the earlier sampled check in `docs/logs/svo_experiments.md`
 ("Image corruption — ruled out... zero decode failures" across 500
 sampled images) with a targeted worst-case check rather than a random
 one.

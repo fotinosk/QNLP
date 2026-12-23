@@ -15,8 +15,8 @@ Compares three variants of a hierarchical QTTN classifier's per-node ansatz:
 
 Both methods are genuinely in-circuit: unlike the classical-bypass residual
 prototyped and discarded earlier, neither adds a classical value computed
-before the quantum circuit runs. See llm/research_log.md and
-llm/quantum_investigation_roadmap.md (Section 5, "Quantum-Native Residual
+before the quantum circuit runs. See docs/legacy/llm/research_log.md and
+docs/legacy/llm/quantum_investigation_roadmap.md (Section 5, "Quantum-Native Residual
 Connections") for context.
 
 Stage 1 (Simulation): train all three variants noiseless (default.qubit),

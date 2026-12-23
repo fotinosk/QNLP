@@ -11,7 +11,7 @@
 # Re-runs only the dataset-composition stage (ContrastivePairStrategy), not
 # the CCG-compile stage -- ARO's derived_v1 chunks already carry
 # processed_text (Pipeline._process_chunk's required_cols always included
-# it), so no recompile is needed to pick up PAPER_EXPERIMENTS_PLAN.md's M3
+# it), so no recompile is needed to pick up docs/plans/paper_experiments_plan.md's M3
 # true_processed_text/false_processed_text columns, added to
 # ContrastivePairStrategy this session.
 

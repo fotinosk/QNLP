@@ -2,7 +2,7 @@
 Question E.2 + Question F: Entropy Propagation Through Partial Trace, and
 Depolarizing Noise as Implicit Regularization.
 
-llm/quantum_investigation_roadmap.md Section 2:
+docs/legacy/llm/quantum_investigation_roadmap.md Section 2:
   Question E.2: How does noise propagate through the partial-trace/pooling
     operations? Does discarding qubits "wash away" noise, or does it
     propagate mixed-state entropy to the root of the tree?

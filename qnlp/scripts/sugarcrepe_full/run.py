@@ -1,5 +1,5 @@
 """
-PAPER_EXPERIMENTS_PLAN.md's Step 4: train M1/M2/M3 directly on SugarCREPE
+docs/plans/paper_experiments_plan.md's Step 4: train M1/M2/M3 directly on SugarCREPE
 (image-partitioned train/val/test from create_train_dataset.py), instead of
 transferring an ARO checkpoint to it. Removes ARO's text-only shortcut by
 construction -- SugarCREPE's negatives are built specifically to defeat it.

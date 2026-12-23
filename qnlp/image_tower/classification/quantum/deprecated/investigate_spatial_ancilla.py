@@ -1,7 +1,7 @@
 """
 Question C: Spatial Positional Encoding -- Explicit vs. Implicit.
 
-llm/quantum_investigation_roadmap.md Section 2, Question C: quantum_image_embedding_model_hea.py
+docs/legacy/llm/quantum_investigation_roadmap.md Section 2, Question C: quantum_image_embedding_model_hea.py
 allocates a 5th "ancilla" qubit per patch to explicitly encode learned 2D
 spatial position (RX/RY on a dedicated wire), on the theory that a QTTN's
 fixed hierarchical wiring only *implicitly* encodes geometry (patch i always

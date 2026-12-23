@@ -12,7 +12,7 @@
 #$ -o /SAN/intelsys/discoviz/fotinos/QNLP/job_outputs/
 #$ -e /SAN/intelsys/discoviz/fotinos/QNLP/job_outputs/
 
-# TTN_CIFAR_EXPERIMENTS.md Stage 0 — harness and gates. Runs, in order:
+# docs/logs/ttn_cifar_experiments.md Stage 0 — harness and gates. Runs, in order:
 #   0.1  CIFAR-10 @ 32x32 with patch_size=2 (16x16=256 leaves, depth 4)
 #   0.4  spread trace at random init, at this same 32x32 config
 #   0.3  overfit-500 gate for ttn/cnn/resnet18 (dropout off, no augmentation)

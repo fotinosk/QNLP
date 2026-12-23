@@ -11,7 +11,7 @@
 #$ -o /SAN/intelsys/discoviz/fotinos/QNLP/job_outputs/
 #$ -e /SAN/intelsys/discoviz/fotinos/QNLP/job_outputs/
 
-# DISCOCLIP_REPRODUCTION_PLAN.md's E1: compile discoclip's own released
+# docs/logs/discoclip_reproduction.md's E1: compile discoclip's own released
 # train/val/test CSVs (data/svo/discoclip_reference/) through OUR pipeline,
 # with NO word-frequency filtering, into a dedicated isolated LMDB (not
 # the shared or lemmafix store). Also builds the matching SVO-Swap set

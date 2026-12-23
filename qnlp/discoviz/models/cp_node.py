@@ -26,7 +26,7 @@ class CPQuadRankLayer(nn.Module):
         self.dropout_p = dropout_p
         self.use_residual = use_residual
         self.use_isometric_init = use_isometric_init
-        # NODE_ARCHITECTURE_PLAN.md's cross-cutting tying option: one shared
+        # docs/plans/node_architecture_plan.md's cross-cutting tying option: one shared
         # tensor per level instead of one per node. Implemented by storing
         # the factor's leading dim as 1 (not num_nodes) and `.expand`-ing it
         # back to num_nodes at forward time -- a broadcasting view, not a
@@ -34,7 +34,7 @@ class CPQuadRankLayer(nn.Module):
         # naturally sums gradients back into the size-1 parameter.
         self.tied = tied
         self._param_nodes = 1 if tied else num_nodes
-        # TTN_CIFAR_EXPERIMENTS.md Route N: measures what the multilinear
+        # docs/logs/ttn_cifar_experiments.md Route N: measures what the multilinear
         # constraint costs, mirroring the text tower's NLC exactly. gate
         # inits at EXACTLY 0.0 (not text tower's 0.1-floor-clamped variant)
         # so the model is bit-for-bit today's multilinear one at init --
@@ -73,7 +73,7 @@ class CPQuadRankLayer(nn.Module):
         # prescription. use_isometric_init=False reproduces the original
         # (verified-defective) behaviour, kept only so Stage A1 can be
         # ablated against A1+B1 with everything else held fixed — see
-        # TTN_CIFAR_EXPERIMENTS.md's parallel batch plan, row 2.
+        # docs/logs/ttn_cifar_experiments.md's parallel batch plan, row 2.
         with torch.no_grad():
             factors = [self.factor_tl, self.factor_tr, self.factor_bl, self.factor_br, self.factor_out]
             if self.use_isometric_init:
@@ -114,7 +114,7 @@ class CPQuadRankLayer(nn.Module):
         # Plain multiplication (not einsum) DOES numpy-broadcast a size-1
         # dim automatically, so a tied gain ([1, 1]) needs no explicit expand.
         merged = merged * self.gain.unsqueeze(0)
-        # NODE_ARCHITECTURE_PLAN.md's prerequisite measurement: excess
+        # docs/plans/node_architecture_plan.md's prerequisite measurement: excess
         # kurtosis of this 4-way product, per layer, on a trained
         # checkpoint. Cheap capture (detached, no grad-graph cost); read by
         # qnlp/discoviz/diagnostic/node_kurtosis.py after a forward pass.

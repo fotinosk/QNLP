@@ -1,7 +1,7 @@
 """One-off recovery: re-run SVO-Probes/SVO-Swap evaluation against an
 already-trained checkpoint, without retraining. Used when evaluate.py had
 a bug that silently dropped SVO-Probes from a run's final report (see
-PAPER_EXPERIMENTS_PLAN.md's M3 -- job 7447089) even though training and
+docs/plans/paper_experiments_plan.md's M3 -- job 7447089) even though training and
 the checkpoint itself are sound.
 
 Usage:

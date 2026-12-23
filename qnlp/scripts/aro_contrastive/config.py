@@ -34,7 +34,7 @@ class ExperimentConfig(BaseSettings):
     distance: Literal["cosine", "euclidean"] = "cosine"
 
     # Control for "does the image tower contribute to the ARO score at all?"
-    # (ACL_RESULTS_LOG.md). True freezes the image tower at its random
+    # (docs/logs/acl_results_log.md). True freezes the image tower at its random
     # initialisation, so the only thing that can learn on the image side is the
     # projection head. If ARO accuracy is unchanged against a trained tower, the
     # tower contributes nothing even through training dynamics -- which is the

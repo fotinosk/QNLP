@@ -1,6 +1,6 @@
 # Phase 2 — CLEVR
 
-Implementation of `llm/quantum_investigation_roadmap.md` Section 3, tasks C0–C5.
+Implementation of `docs/legacy/llm/quantum_investigation_roadmap.md` Section 3, tasks C0–C5.
 Read that section and the `research_log.md` Current Status block first.
 
 ## Two corrections to the written plan

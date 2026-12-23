@@ -23,7 +23,7 @@ class ImageModelSettings(BaseSettings):
     dropout: float = 0.3
     patch_size: int = 4
     image_size: int = 64
-    # TTN_CIFAR_EXPERIMENTS.md Stage B1: replace the learned bilinear patch
+    # docs/logs/ttn_cifar_experiments.md Stage B1: replace the learned bilinear patch
     # embedding (a degenerate rank-1 quadratic form, confirmed to destroy
     # most class structure in one operation via the structure trace) with a
     # fixed per-pixel angle-encoding feature map + one learned linear layer.
@@ -62,7 +62,7 @@ class ImageModelSettings(BaseSettings):
     # bond_dim] tensor, one independent projection per patch. The quadtree
     # itself is already per-node (CPQuadRankLayer indexes factors by node),
     # so this closes the one part of the model that was still weight-tied
-    # across space. See TTN_CIFAR_EXPERIMENTS.md's "Plan forward".
+    # across space. See docs/logs/ttn_cifar_experiments.md's "Plan forward".
     use_per_patch_embedding: bool = False
     # Route N (default "none"): gated non-linearity per quadtree layer,
     # mirroring the text tower's NLC. "born" = x + gate*x^2 (the real-valued
@@ -71,7 +71,7 @@ class ImageModelSettings(BaseSettings):
     # buys). gate inits at exactly 0.0 per layer, so this is a measurement,
     # not a capitulation -- at gate=0 the model is bit-for-bit unchanged.
     nonlinearity: str = "none"
-    # NODE_ARCHITECTURE_PLAN.md: per-node computation. "cp" (default) is
+    # docs/plans/node_architecture_plan.md: per-node computation. "cp" (default) is
     # today's 4-way CP-decomposed node, unchanged. "pairwise" = NODE-1
     # (standard TTN, two nested binary contractions). "degree2" = NODE-2
     # (sum of six pairwise products, gated on the kurtosis measurement
@@ -87,7 +87,7 @@ class ImageModelSettings(BaseSettings):
     # per-node). Composes with every node_type; "isometric"/"tucker"
     # require "all" or "fine" (never "none").
     tie_nodes: Literal["none", "all", "fine"] = "none"
-    # DTTN_IMPLEMENTATION_GUIDE.md: drop-in alternative image tower. "ttn"
+    # docs/plans/dttn_implementation_guide.md: drop-in alternative image tower. "ttn"
     # (default) is TTNImageModel, unchanged. "dttn" selects DTTNImageModel
     # instead -- construct via `build_image_model`, not TTNImageModel(...)
     # directly, wherever a caller should respect this switch.
@@ -159,7 +159,7 @@ class TTNImageModel(nn.Module):
             # x in [0,1], applied per raw pixel value -- the quantum-inspired
             # analogue of a qubit angle encoding (state preparation is where
             # the non-linearity belongs, not the circuit; see
-            # TTN_CIFAR_EXPERIMENTS.md's "What multilinear does and does not
+            # docs/logs/ttn_cifar_experiments.md's "What multilinear does and does not
             # forbid"). Callers pass ImageNet-normalised tensors (every
             # existing data pipeline in this project does), so forward()
             # inverts that normalisation back to ~[0,1] before applying phi --
@@ -209,7 +209,9 @@ class TTNImageModel(nn.Module):
         node_type = image_model_hyperparams.node_type
         tie_mode = image_model_hyperparams.tie_nodes
         if node_type in ("isometric", "tucker") and tie_mode == "none":
-            raise ValueError(f"node_type={node_type!r} requires tie_nodes != 'none' (see NODE_ARCHITECTURE_PLAN.md).")
+            raise ValueError(
+                f"node_type={node_type!r} requires tie_nodes != 'none' (see docs/plans/node_architecture_plan.md)."
+            )
 
         for i in range(self.depth):
             # Pruning: Remove residuals from Layer 0 & 1 to force feature learning
@@ -337,7 +339,7 @@ class TTNImageModel(nn.Module):
         # classification probe is NOT scale-invariant — a TN classifier's
         # output magnitude can carry class signal — so
         # qnlp/discoviz/diagnostic/ttn_supervised_probe.py reads the raw
-        # head output instead. See TTN_CIFAR_EXPERIMENTS.md Stage 0.2.
+        # head output instead. See docs/logs/ttn_cifar_experiments.md Stage 0.2.
         x = self._patch_embed(x)
         layer_outputs = self._run_tree(x)
 
@@ -349,7 +351,7 @@ class TTNImageModel(nn.Module):
         return nn.functional.normalize(x, p=2, dim=-1) if normalize else x
 
     def forward_regions(self, x, level: int = 1):
-        """P1 (TTN_CIFAR_EXPERIMENTS.md, shared prerequisite for Routes A/B):
+        """P1 (docs/logs/ttn_cifar_experiments.md, shared prerequisite for Routes A/B):
         return [B, 4**level, dim_at_level] root-indexed region tensors.
         level=0 is the root (equivalent to forward()'s pooled output, before
         final_norm/head). Root-indexed rather than leaf-indexed because tree

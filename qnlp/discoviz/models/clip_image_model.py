@@ -3,7 +3,7 @@ Frozen CLIP image tower — a sanity check, not a candidate architecture.
 
 Motivation: SVO training has landed at chance with every image tower tried
 so far (TTN, in every configuration; DTTN, from scratch, despite hitting
-0.8589 on CIFAR-10) — see TTN_CIFAR_EXPERIMENTS.md. That's strong evidence
+0.8589 on CIFAR-10) — see docs/logs/ttn_cifar_experiments.md. That's strong evidence
 the bottleneck is elsewhere (most likely the text tower), but every one of
 those image towers was still learning visual features on SVO's own small
 (~8,600 row) dataset, which leaves a residual doubt: maybe SVO's images

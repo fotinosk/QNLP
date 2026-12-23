@@ -32,7 +32,7 @@ Outputs (data/datasets/):
                                subj_neg, verb_neg, obj_neg, subj, verb, obj
                                (SVO-Probes eval shape; subj/verb/obj added for
                                Route A -- role-grounded cross-modal scoring,
-                               TTN_CIFAR_EXPERIMENTS.md's "Implementation
+                               docs/logs/ttn_cifar_experiments.md's "Implementation
                                spec" -- and already survive the preprocessing
                                pipeline's keep_columns list unchanged, so no
                                new join/reconstruction is needed here)
@@ -54,7 +54,7 @@ from qnlp.utils.logging import setup_logger
 
 logger = setup_logger(log_name="svo_prepare_datasets")
 
-# DISCOCLIP_REPRODUCTION_PLAN.md's R1: override via SVO_PREP_WORD_FREQ_THRESHOLD
+# docs/logs/discoclip_reproduction.md's R1: override via SVO_PREP_WORD_FREQ_THRESHOLD
 # to test the paper's original threshold (50) without disturbing the default
 # threshold-10 parquets every other job in this project reads from — paired
 # with SVO_PREP_OUTPUT_SUFFIX so the output lands at a different filename
@@ -62,14 +62,14 @@ logger = setup_logger(log_name="svo_prepare_datasets")
 WORD_FREQ_THRESHOLD = int(os.environ.get("SVO_PREP_WORD_FREQ_THRESHOLD", 10))
 # Was 50, matching the original paper. Every clean training run has landed
 # at chance regardless of architecture/loss/hyperparameters (see
-# SVO_EXPERIMENTS.md), and SVO's training set is ~7x smaller than ARO's
+# docs/logs/svo_experiments.md), and SVO's training set is ~7x smaller than ARO's
 # (the only config with a validated result). Lowering to 10 recovers 14,284
 # of 17,782 enriched rows (vs 9,107 at 50) — a real ~57% increase in
 # available training data, while each surviving word still occurs at least
 # 10 times (SVO's vocabulary is far smaller than COCO's, so this is a much
 # milder relaxation than the number alone suggests).
 OUTPUT_SUFFIX = os.environ.get("SVO_PREP_OUTPUT_SUFFIX", "")
-# DISCOCLIP_REPRODUCTION_PLAN.md's Phase 5.2 finding: the reference's SVO
+# docs/logs/discoclip_reproduction.md's Phase 5.2 finding: the reference's SVO
 # train/val/test CSVs are a plain per-row 60/20/20 split with NO positive-
 # image dedup -- 39.4% of its test rows share their exact (caption, positive
 # image) pair with a train row. Our default "grouped" mode partitions on
@@ -130,7 +130,7 @@ def _build_probes_split(atoms: pl.DataFrame) -> pl.DataFrame:
 
 
 def _log_role_resolve_rate(atoms: pl.DataFrame, split_name: str) -> None:
-    """Route A's data prerequisite (TTN_CIFAR_EXPERIMENTS.md): what fraction
+    """Route A's data prerequisite (docs/logs/ttn_cifar_experiments.md): what fraction
     of rows have all three roles resolving to a symbol actually present in
     this split's vocabulary. Verified once by hand at 98.7-99.5% across all
     three splits (Phase 0 follow-up) — logged here on every run so a future

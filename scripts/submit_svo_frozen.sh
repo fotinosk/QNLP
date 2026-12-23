@@ -15,7 +15,7 @@
 # Diagnostic control run: trains SVO-Probes/SVO-Swap with a FROZEN CLIP
 # ViT-B/32 image tower in place of the from-scratch TTNImageModel (see
 # qnlp/scripts/svo/run_frozen.py's docstring, and the "image tower is the
-# bottleneck" section of SVO_EXPERIMENTS.md). Requires the same
+# bottleneck" section of docs/logs/svo_experiments.md). Requires the same
 # data/datasets/svo_{train,val,test}_probes.parquet and svo_swap_eval.parquet
 # as submit_svo.sh.
 
@@ -44,7 +44,7 @@ export XDG_CACHE_HOME=$CACHE_DIR/.xdg_cache
 # `:=` (not `export ...=128`) so a qsub -v override survives — an
 # unconditional export here silently clobbered every `-v
 # SVO_ML_BATCH_SIZE=...` passed at submit time (R3/R4/R5 all actually ran
-# at 128 despite intending 64 — see TTN_CIFAR_EXPERIMENTS.md).
+# at 128 despite intending 64 — see docs/logs/ttn_cifar_experiments.md).
 : "${SVO_ML_BATCH_SIZE:=128}"
 export SVO_ML_BATCH_SIZE
 

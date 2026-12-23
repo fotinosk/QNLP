@@ -1,12 +1,12 @@
 > **This is a chronological run log, not a results table. It contains figures
 > that were later withdrawn (SVO 91.71, 71.23, 56.64 among them). Do not quote
-> from this file. `COLING_RESULTS_STATUS.md` is the SOURCE OF TRUTH for every
+> from this file. `docs/RESULTS.md` is the SOURCE OF TRUTH for every
 > number that goes in the paper, and lists what is still pending.**
 
 # ACL paper — results log
 
 Running log of the experiments launched for the ACL short paper. Plan and
-rationale: `ACL_PAPER_PLAN.md` (§9 = what to run, §10 = how it is launched).
+rationale: `docs/plans/acl_paper_plan.md` (§9 = what to run, §10 = how it is launched).
 Every number that goes in the paper should be traceable from here to a job id
 and an output file.
 
@@ -22,7 +22,7 @@ Model names used throughout (no codenames):
 
 ## 1. Baseline numbers already on record (before this session)
 
-Carried over from `PAPER_EXPERIMENTS_PLAN.md`; repeated here so the paper's
+Carried over from `docs/plans/paper_experiments_plan.md`; repeated here so the paper's
 table has one source. Nothing in this section was produced by this session.
 
 ### ⚠ Which ARO column the paper can use — resolved 2026-10-05, and it reverses the plan's recommendation
@@ -40,13 +40,13 @@ are all **linear**.
 
 **So the 10-epoch ARO runs are the only three in the entire table that used
 non-linear contractions.** Since this paper is linear-only, the ARO column must
-be the **full-budget linear** runs — the opposite of what `ACL_PAPER_PLAN.md`
+be the **full-budget linear** runs — the opposite of what `docs/plans/acl_paper_plan.md`
 §4.1 originally recommended on epoch-matching grounds. Epoch matching is the
 weaker consistency constraint here: it makes ARO match the reference's
 `epochs: 10`, while using the non-linear runs would make ARO the one column
 whose architecture differs from the model the paper describes.
 
-**Second consequence — a result in `PAPER_EXPERIMENTS_PLAN.md` needs retracting.**
+**Second consequence — a result in `docs/plans/paper_experiments_plan.md` needs retracting.**
 Step 5 reports that the CLIP-text model "improved dramatically under the short
 epoch budget" (ARO overall 0.4723 → 0.6998) and reads that as overfitting past
 its optimum over 100 epochs. Those two runs differ in **both** epoch budget and
@@ -114,7 +114,7 @@ pairs; image pools train 537, val 287 (223 shared), test 151 (disjoint).
 
 Sources: `c3_attributes_classical_results.json`, `c4_relational_classical_results.json`.
 
-### CIFAR-10 trainability ablation (`TTN_CIFAR_EXPERIMENTS.md`, Wave 1A)
+### CIFAR-10 trainability ablation (`docs/logs/ttn_cifar_experiments.md`, Wave 1A)
 
 TTN 0.5168 with fixed feature map + isometric init; 0.4697 without the init
 fix; **0.1574 without the feature map**. cp_rank 32/64/128 → 0.5168/0.5328/0.5420.
@@ -762,7 +762,7 @@ text-only score.** A fixed image direction is enough to rank SugarCREPE's true
 caption above its negative, because frozen CLIP's text embeddings already
 separate them.
 
-**What this does to the paper's planned argument.** `ACL_PAPER_PLAN.md` §4.2
+**What this does to the paper's planned argument.** `docs/plans/acl_paper_plan.md` §4.2
 reads the SugarCREPE column as "both grammar-text models collapse once the
 text-only shortcut is removed, while the CLIP-text model clears it" — and treats
 that as evidence that the grammar text tower, not the image tower, is where
@@ -827,14 +827,14 @@ only in the projection head. SugarCREPE is the odd one out on both counts.
 
 **The bad news, and it compounds the retraction above:** the two ARO columns
 differ in **four** ways at once — epoch budget, contraction mode, image-tower
-configuration, and projection head. `PAPER_EXPERIMENTS_PLAN.md`'s Step 5 reading
+configuration, and projection head. `docs/plans/paper_experiments_plan.md`'s Step 5 reading
 of the CLIP-text model's 0.4723 → 0.6998 jump as an epoch-budget effect is
 therefore confounded four ways, not two. It cannot be reported as a finding about
 any one of them.
 
 **Two consequences.**
 
-1. **This corrects `ACL_PAPER_PLAN.md` §9**, which said the B1 feature map is
+1. **This corrects `docs/plans/acl_paper_plan.md` §9**, which said the B1 feature map is
    "off by default and set by no submit script", and that "every TTN tower in the
    table runs without it". That was inferred from grepping `scripts/`; these jobs
    set it through `qsub -v`, which leaves no trace in the scripts. The SVO column

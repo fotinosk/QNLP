@@ -1,0 +1,30 @@
+\section{Tensors for Images}
+\label{sec:image-tower}
+
+The image tower is a tree tensor network over a spatial quadtree. An image is
+cut into a $2^L \times 2^L$ grid of patches, and each patch is encoded as a
+vector in $\mathbb{R}^{D}$. The tower  contracts the grid level by level:
+each node merges the four vectors of a $2 \times 2$ block into one, so that
+after $L$ levels a single root vector remains. Which patches meet, and at what
+depth, is fixed by the wiring.
+
+
+A node maps four children $x_1, \dots, x_4 \in \mathbb{R}^{d}$ to
+$y \in \mathbb{R}^{d'}$ through a rank-5 tensor. Stored densely it would need
+$d^4 d'$ parameters, so we use a  CP decomposition to $R$ smaller tensors
+\citep{cp_decomposition},
+$y = B^{\top} ( A_1 x_1 \odot A_2 x_2 \odot A_3 x_3 \odot A_4 x_4 )$,
+with $A_k \in \mathbb{R}^{R \times d}$, $B \in \mathbb{R}^{R \times d'}$, and
+$\odot$ the elementwise product. The output is linear in each child
+separately, so a node captures multiplicative interactions between the four
+quadrants of its block at a cost of $R(4d + d')$ parameters. Every node has
+its own factors. To keep the product well scaled, each projection $A_k x_k$ is
+RMS-normalised and the product is multiplied by a learned per-node gain; we
+also apply dropout to the rank-$R$ product and add a residual linear
+projection of the mean of the children.
+
+
+Each patch is flattened and mapped to $\mathbb{R}^{D}$ by a learned linear
+layer followed by $\tanh$. Every learned map in the tower is therefore linear
+or multilinear; the only non-linear operations are the leaf $\tanh$, the
+normalisations and dropout.

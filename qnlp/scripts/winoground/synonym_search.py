@@ -1,5 +1,5 @@
 """
-PAPER_EXPERIMENTS_PLAN.md's Step 2, phase 2 (Rule 2): for every new-word
+docs/plans/paper_experiments_plan.md's Step 2, phase 2 (Rule 2): for every new-word
 stem blocking a "substitutable" Winoground pair, propose ranked
 in-vocabulary synonym candidates for manual review.
 

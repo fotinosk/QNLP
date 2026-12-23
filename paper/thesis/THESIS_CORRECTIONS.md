@@ -2,7 +2,7 @@
 
 Review date: 2026-08-15. Line numbers refer to `main.tex` at commit `a366773`.
 
-Verified against `llm/research_log.md`, `qnlp/image_tower/classification/quantum/make_figures.py`,
+Verified against `docs/legacy/llm/research_log.md`, `qnlp/image_tower/classification/quantum/make_figures.py`,
 `qnlp/image_tower/classification/quantum/results/*.json`, `qnlp/discoviz/models/image_model.py`,
 `qnlp/discoviz/models/cp_node.py`, `qnlp/scripts/aro_contrastive/{config,run}.py`,
 `qnlp/core/training/losses/contrastive.py`.

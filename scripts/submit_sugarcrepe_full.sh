@@ -10,7 +10,7 @@
 #$ -o /SAN/intelsys/discoviz/fotinos/QNLP/job_outputs/
 #$ -e /SAN/intelsys/discoviz/fotinos/QNLP/job_outputs/
 
-# PAPER_EXPERIMENTS_PLAN.md's Step 4: train M1/M2/M3 directly on SugarCREPE.
+# docs/plans/paper_experiments_plan.md's Step 4: train M1/M2/M3 directly on SugarCREPE.
 # Requires qnlp.scripts.sugarcrepe_full.create_train_dataset to have already
 # produced sugarcrepe_full_{train,val,test}.parquet. Select the model via
 # -v IMAGE_MODEL_IMAGE_BACKBONE=ttn|clip,TEXT_MODEL_TEXT_BACKBONE=discocat|clip

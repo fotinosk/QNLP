@@ -27,7 +27,7 @@ class ImageContrastiveLoss:
         image_as_anchor: bool = False,
     ):
         """
-        image_as_anchor: DISCOCLIP_REPRODUCTION_PLAN.md's line-by-line diff
+        image_as_anchor: docs/logs/discoclip_reproduction.md's line-by-line diff
             found discoclip's SVO training calls its (byte-identical)
             InfoNCE as `criterion(image_emb, text_emb)` -- image as the
             anchor/query row of the in-batch similarity matrix -- while

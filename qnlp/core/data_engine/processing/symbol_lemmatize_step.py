@@ -3,7 +3,7 @@ Post-parse vocabulary consolidation: relabels each compiled symbol's word
 stem to its WordNet base form (e.g. "holds" -> "hold", "children" -> "child"),
 WITHOUT touching the CCG parse or diagram structure at all.
 
-DISCOCLIP_REPRODUCTION_PLAN.md's structural comparison found that the
+docs/logs/discoclip_reproduction.md's structural comparison found that the
 reference lemmatizes purely for symbol/vocabulary identity -- it parses the
 raw, unlemmatised sentence, then relabels the resulting tree's leaves with
 lemmas afterward. This is NOT the same operation as this project's

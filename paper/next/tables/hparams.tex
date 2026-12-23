@@ -1,0 +1,24 @@
+\begin{table}[h]
+  \centering
+  \small
+  \begin{tabular}{lcc}
+    \toprule
+                                   & ARO     & SVO-Probes \\
+    \midrule
+    batch size                     & 128     & 128 \\
+    text learning rate / decay     & $10^{-3}$ / $10^{-3}$ & $10^{-3}$ / $10^{-3}$ \\
+    image learning rate / decay    & $5 \times 10^{-5}$ / 0.05 & $10^{-3}$ / 0.05 \\
+    temperature                    & 0.07    & 0.07 \\
+    triplet weight $\lambda$ / margin $\alpha$ & 40{,}000 / 0.2 & 0 / -- \\
+    max.\ epochs / patience        & 100 / 10 & 100 / 10 \\
+    gradient-norm clip             & 1.0     & 1.0 \\
+    \midrule
+    text: wire dimension / MPS bond & 512 / 10 & 512 / 10 \\
+    image: leaf bond / CP rank     & 64 / 128 & 64 / 128 \\
+    image: dropout                 & 0.3     & 0.3 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Vision--language training settings. Optimiser: AdamW, one
+           parameter group per tower.}
+  \label{tab:hparams}
+\end{table}

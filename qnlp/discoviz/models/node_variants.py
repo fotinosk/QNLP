@@ -1,5 +1,5 @@
 """
-NODE_ARCHITECTURE_PLAN.md's node candidates NODE-1, NODE-2, NODE-4.
+docs/plans/node_architecture_plan.md's node candidates NODE-1, NODE-2, NODE-4.
 
 Each replaces `CPQuadRankLayer` (qnlp/discoviz/models/cp_node.py) as the
 per-node computation inside `TTNImageModel`'s quadtree, keeping the same
@@ -84,7 +84,7 @@ class _QuadNodeBase(nn.Module):
 
     def forward(self, x):
         merged = self._compute_merged(x)
-        self._last_merged = merged.detach()  # NODE_ARCHITECTURE_PLAN.md row 0/4's kurtosis measurement
+        self._last_merged = merged.detach()  # docs/plans/node_architecture_plan.md row 0/4's kurtosis measurement
 
         if self.training and self.dropout_p > 0:
             merged = nn.functional.dropout(merged, p=self.dropout_p)
@@ -152,7 +152,7 @@ class DegreeReducedNode(_QuadNodeBase):
     """NODE-2: replace the degree-4 product with a sum over the six
     pairwise products of the four RMS-normalised child projections
     (degree 2), each with a learnable scalar weight. Gated on
-    NODE_ARCHITECTURE_PLAN.md's kurtosis measurement showing `merged` is
+    docs/plans/node_architecture_plan.md's kurtosis measurement showing `merged` is
     heavy-tailed (it is: excess kurtosis 163-9301 across layers on the
     trained checkpoint)."""
 
@@ -233,7 +233,9 @@ def apply_isometric_parametrization(layer: nn.Module) -> nn.Module:
     tensors of shape [1, rank, dim], which orthogonal parametrisation
     treats as a single 2D matrix)."""
     if not getattr(layer, "tied", False):
-        raise ValueError("NODE-3 (isometry maintained) requires a tied layer -- see NODE_ARCHITECTURE_PLAN.md.")
+        raise ValueError(
+            "NODE-3 (isometry maintained) requires a tied layer -- see docs/plans/node_architecture_plan.md."
+        )
     for name in ("factor_tl", "factor_tr", "factor_bl", "factor_br", "factor_out"):
         torch.nn.utils.parametrizations.orthogonal(layer, name=name)
     return layer

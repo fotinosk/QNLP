@@ -220,7 +220,7 @@ def _asdict_symbol(sym) -> dict:
 
 
 def run() -> None:
-    # DISCOCLIP_REPRODUCTION_PLAN.md's R1: mirrors prepare_datasets.py's
+    # docs/logs/discoclip_reproduction.md's R1: mirrors prepare_datasets.py's
     # SVO_PREP_OUTPUT_SUFFIX so the swap set is built from the matching
     # word-frequency-threshold variant's test split, not the default one.
     suffix = os.environ.get("SVO_PREP_OUTPUT_SUFFIX", "")

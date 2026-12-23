@@ -29,7 +29,7 @@ ccg_parsing_step = CCGCompilerStep(
     cache_path=str(constants.bobcat_cache_path),
 )
 unification_step = UnifyEinsumRankStep()
-# DISCOCLIP_REPRODUCTION_PLAN.md's structural-comparison "corrected fix": the
+# docs/logs/discoclip_reproduction.md's structural-comparison "corrected fix": the
 # reference lemmatizes purely for vocabulary/symbol identity, AFTER parsing —
 # a different operation from lemma_step's pre-parse grammatical finitization
 # (which stays, unchanged, to preserve the rank-1 diagram guarantee). Runs

@@ -10,7 +10,7 @@
 #$ -o /SAN/intelsys/discoviz/fotinos/QNLP/job_outputs/
 #$ -e /SAN/intelsys/discoviz/fotinos/QNLP/job_outputs/
 
-# ACL_RESULTS_LOG.md: quantify the image tower's contribution on a caption-pair
+# docs/logs/acl_results_log.md: quantify the image tower's contribution on a caption-pair
 # benchmark by scoring it in the image-side direction (true caption vs its own
 # image against another row's image), which ARO's published direction cannot
 # test. Evaluation only -- no training.

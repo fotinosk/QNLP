@@ -10,7 +10,7 @@
 #$ -o /SAN/intelsys/discoviz/fotinos/QNLP/job_outputs/
 #$ -e /SAN/intelsys/discoviz/fotinos/QNLP/job_outputs/
 
-# ACL_PAPER_PLAN.md §10 item 5: real / shuffled / all-zero image ablation plus
+# docs/plans/acl_paper_plan.md §10 item 5: real / shuffled / all-zero image ablation plus
 # image-embedding spread, for one trained checkpoint. The all-zero arm is also
 # the blind text-only baseline for that benchmark.
 #

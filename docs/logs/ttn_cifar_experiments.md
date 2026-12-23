@@ -3,7 +3,7 @@
 **Goal:** get `TTNImageModel` to learn real-photo semantics *at all*,
 measured on CIFAR-10 supervised classification, before any further
 vision-language work. SVO-Probes is blocked behind this: nineteen
-SVO runs sat at chance (`SVO_EXPERIMENTS.md`), the ARO result is provably
+SVO runs sat at chance (`docs/logs/svo_experiments.md`), the ARO result is provably
 image-invariant, and the tower is now at chance on CIFAR-10 too.
 
 **Constraint (the point of the project):** the encoder is a *quantum-inspired*
@@ -132,7 +132,7 @@ Subtract the dataset mean (per-channel, per-pixel) before the feature map.
 `x = x + positional_embedding * pos_scale` injects position *additively*
 into a multiplicative network. The quantum-side investigation already found
 a positional ancilla mildly harmful and concluded the tree topology encodes
-position implicitly (`llm/quantum_implementation_plan.md`). Try
+position implicitly (`docs/legacy/llm/quantum_implementation_plan.md`). Try
 `pos_scale=0` — consistent with that finding and one fewer thing to explain.
 
 ---
@@ -196,7 +196,7 @@ approximation of a 4-way tensor.
 `cp_rank=32` against `in_dim` up to 512 is a severe bottleneck. **Note this
 is a different parameter from the `bond_dim` that was ruled out** — that
 ruling was about the *text* tower's bond dimension in the COCO campaign
-(`COCO_EXPERIMENTS.md`), not the image tower's CP rank, which has never been
+(`docs/logs/coco_experiments.md`), not the image tower's CP rank, which has never been
 swept. Sweep it only after A1 and B1; capacity is not the binding constraint
 while initialisation and the feature map are wrong.
 
@@ -355,7 +355,7 @@ required.
 | **after final_norm + head (output)** | **0.0037** |
 
 Contrast with the original 64×64/patch=4 trace in the "image tower is the
-bottleneck" section of `SVO_EXPERIMENTS.md`, which *recovered* to ~0.15 by
+bottleneck" section of `docs/logs/svo_experiments.md`, which *recovered* to ~0.15 by
 layer 1 and held there through the output (0.1459). Here, at the same tree
 depth (4, since `256` leaves either way) but smaller patches (2×2 vs 4×4,
 so a 4-dim raw patch vector instead of 16-dim), the representation
@@ -424,7 +424,7 @@ measured at the pixel stage) haven't been tried yet, and both connect
 directly to the conditioning story this stage's results support.
 
 **Note:** the SVO top-20 object classification numbers logged earlier in
-`SVO_EXPERIMENTS.md`'s "Supervised capacity probe" section (job 7430493:
+`docs/logs/svo_experiments.md`'s "Supervised capacity probe" section (job 7430493:
 TTN 0.1424 / CNN 0.3928 / ResNet18 0.3242, all vs. majority 0.1304) were
 run *before* the Stage 0.2 fix and at 64×64, not 32×32 — same caveat as
 the original CIFAR-10 number. Not re-run yet; lower priority than CIFAR-10
@@ -1145,7 +1145,7 @@ structure trace and the C3 kurtosis measurement, not on accuracy alone.
 pixel's encoded state into several sites has no native quantum analogue —
 no-cloning. It is adjacent to *data re-uploading*, which the quantum-side
 investigation already tested as a residual mechanism and found no robust
-benefit (`llm/quantum_implementation_plan.md`). So a win here would need
+benefit (`docs/legacy/llm/quantum_implementation_plan.md`). So a win here would need
 framing as a quantum-inspired-but-not-quantum-realisable choice, which
 costs something in the story even if it gains accuracy.
 
@@ -1161,7 +1161,7 @@ This document's own batch verdict is that CIFAR's capacity question is
 closed and the blocker is now ARO's objective. That makes the following
 the most valuable experiment available anywhere in the project, and it
 should not wait behind CIFAR architecture work. **Log results in
-`SVO_EXPERIMENTS.md`, not here — this is outside this document's scope.**
+`docs/logs/svo_experiments.md`, not here — this is outside this document's scope.**
 
 | # | config | answers |
 |---|---|---|
@@ -2527,7 +2527,7 @@ capacity/initialisation axis directly:
   weight decay) now that it's confirmed to be a working, independent
   lever.
 
-# NODE_ARCHITECTURE_PLAN.md — row 0 result (2026-09-20)
+# docs/plans/node_architecture_plan.md — row 0 result (2026-09-20)
 
 Excess kurtosis of `merged` (the 4-way Hadamard product inside
 `CPQuadRankLayer`), measured on N2's trained checkpoint (0.5857,
@@ -2561,7 +2561,7 @@ full design notes. Summary:
   untied path is provably unchanged (verified both by code inspection and
   a local smoke test).
 - DTTN (`qnlp/discoviz/models/dttn_image_model.py`) per
-  `DTTN_IMPLEMENTATION_GUIDE.md`, selected via
+  `docs/plans/dttn_implementation_guide.md`, selected via
   `IMAGE_MODEL_IMAGE_BACKBONE=dttn` through a new `build_image_model()`
   factory, wired into the 6 named construction sites.
 - Caught one real bug before it shipped: `TuckerNode`'s first einsum
@@ -2620,7 +2620,7 @@ locality/translation priors TTN lacks, so a from-scratch failure mode
 observed for TTN on SVO doesn't transfer by default): launched DTTN-T
 from scratch on both SVO and ARO, default config otherwise (cosine score
 head, 64x64 images — `dttn_stem_patch=2`/`transitions=FTTT` gives a final
-2x2 feature map, "marginal" per `DTTN_IMPLEMENTATION_GUIDE.md`'s
+2x2 feature map, "marginal" per `docs/plans/dttn_implementation_guide.md`'s
 resolution table but usable).
 
 No new model class needed — `DTTNImageModel` is already a separate class
@@ -2816,7 +2816,7 @@ parametrisation (combined with the required tying) prevents this node
 from training at all, at least in this configuration — a clear, clean
 fail, not a resource-constrained inconclusive result.
 
-# DISCOCLIP_REPRODUCTION_PLAN.md execution (2026-09-20)
+# docs/logs/discoclip_reproduction.md execution (2026-09-20)
 
 ## Phase 0 — anchor the target: SUCCESS
 
@@ -3125,7 +3125,7 @@ project's T1 sweep.)
 **This triggers the plan's own pre-committed stopping rule.** R4 has
 closed only 0.045 of the 0.254-point gap to 0.8355 (~18%), far short of
 the "at least half the gap" (0.127) threshold required to keep
-bisecting. Per `DISCOCLIP_REPRODUCTION_PLAN.md`: *"if Phase 2 closes less
+bisecting. Per `docs/logs/discoclip_reproduction.md`: *"if Phase 2 closes less
 than half the 0.254 gap, stop bisecting and diff our text encoder against
 theirs line by line instead — the divergence is structural rather than
 configurational."*
@@ -3163,7 +3163,7 @@ combined effect (+0.045) is less than half of R1+R2+R3's naive sum
 gap to the 0.8355 target is closed (~18%)**, triggering the plan's own
 stopping rule (needs >=50% to justify continued bisection).
 
-**Phase 2 is closed.** Per `DISCOCLIP_REPRODUCTION_PLAN.md`'s explicit
+**Phase 2 is closed.** Per `docs/logs/discoclip_reproduction.md`'s explicit
 fallback: the next step is a structural, line-by-line comparison of this
 project's text encoder/pipeline against `discoclip`'s, not further
 single-variable configuration sweeps (R5 and beyond are not warranted by

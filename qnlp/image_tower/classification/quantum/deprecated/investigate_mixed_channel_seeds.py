@@ -15,7 +15,7 @@ This script reruns baseline vs. mixed_channel on 10 seeds to:
   3. Average the noise sweep across all trained seeds instead of a single
      seed=0 model, per the caveat noted in research_log.md 2026-07-26.
 
-See llm/research_log.md and llm/quantum_investigation_roadmap.md (Section 5,
+See docs/legacy/llm/research_log.md and docs/legacy/llm/quantum_investigation_roadmap.md (Section 5,
 item 13 "Stabilize mixed_channel training") for context.
 """
 

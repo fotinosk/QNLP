@@ -1,5 +1,5 @@
 """
-DISCOCLIP_REPRODUCTION_PLAN.md's E1: run OUR pipeline directly on
+docs/logs/discoclip_reproduction.md's E1: run OUR pipeline directly on
 discoclip's own released train/val/test CSVs. Same rows, same splits,
 same vocabulary as the reference (no word-frequency filtering here — the
 reference's own preprocessing already produced these files, so every

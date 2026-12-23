@@ -48,7 +48,7 @@ export XDG_CACHE_HOME=$CACHE_DIR/.xdg_cache
 # `:=` (not `export ...=128`) so a qsub -v override survives — an
 # unconditional export here silently clobbered every `-v
 # SVO_ML_BATCH_SIZE=...` passed at submit time (R3/R4/R5 all actually ran
-# at 128 despite intending 64 — see TTN_CIFAR_EXPERIMENTS.md).
+# at 128 despite intending 64 — see docs/logs/ttn_cifar_experiments.md).
 : "${SVO_ML_BATCH_SIZE:=128}"
 export SVO_ML_BATCH_SIZE
 

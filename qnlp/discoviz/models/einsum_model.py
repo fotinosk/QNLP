@@ -53,7 +53,7 @@ class EinsumModel(nn.Module):
     ):
         """
         symbols: a list of strings (can be any words, with punctuation, etc.)
-        use_weight_norm: DISCOCLIP_REPRODUCTION_PLAN.md's structural comparison
+        use_weight_norm: docs/logs/discoclip_reproduction.md's structural comparison
             found the reference implementation has no equivalent of this
             per-symbol Frobenius-norm rescaling at all -- it's an addition
             specific to this project, not something DisCoCLIP's training ever
@@ -278,7 +278,7 @@ class EinsumModel(nn.Module):
         the base word is the token before the first underscore and the piece
         index is the token right after it. Returns None if `word` doesn't
         appear in `symbols` (Route A's role-resolve-rate gate — see
-        TTN_CIFAR_EXPERIMENTS.md — is < 100%, so callers must handle this)."""
+        docs/logs/ttn_cifar_experiments.md — is < 100%, so callers must handle this)."""
         pieces = []
         for sym in symbols:
             name = sym.name
@@ -300,7 +300,7 @@ class EinsumModel(nn.Module):
         """Contract `word`'s local MPS chain into a single tensor with only
         its semantic legs — the bond legs joining consecutive chain pieces
         are internal to this one word and always fully contracted regardless
-        of the rest of the sentence (TTN_CIFAR_EXPERIMENTS.md, Phase 0
+        of the rest of the sentence (docs/logs/ttn_cifar_experiments.md, Phase 0
         findings). For a single-piece word (e.g. a bare noun) this is just
         its raw parameter tensor. Route A's subject/object vectors use this
         directly; the verb uses `get_verb_chain` instead (see its docstring
@@ -329,7 +329,7 @@ class EinsumModel(nn.Module):
         contraction — multilinear, so the order doesn't change the result,
         but avoids ever materialising the fully dense verb tensor (e.g.
         embedding_dim^3 elements for a 3-piece chain — infeasible at batch
-        scale; see TTN_CIFAR_EXPERIMENTS.md's Route A implementation notes).
+        scale; see docs/logs/ttn_cifar_experiments.md's Route A implementation notes).
         Returns None if `word` isn't in `symbols`."""
         pieces = self._get_chain_pieces(word, symbols)
         if pieces is None:

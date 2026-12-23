@@ -4,7 +4,7 @@ loss, no CCG. Trains TTNImageModel + a linear classifier end-to-end with
 plain cross-entropy on a real classification task, and compares it against
 a small CNN and a from-scratch ResNet-18 on the IDENTICAL task.
 
-Rationale: nineteen SVO training runs (see SVO_EXPERIMENTS.md) have landed
+Rationale: nineteen SVO training runs (see docs/logs/svo_experiments.md) have landed
 at chance regardless of loss, hyperparameters, or augmentation, which is
 consistent with either (a) the contrastive setup wasting a perfectly good
 image tower, or (b) the tower itself lacking the capacity to ground images
@@ -72,7 +72,7 @@ class TTNClassifier(nn.Module):
     run) + a plain linear classifier on top. Nothing else.
 
     Reads the PRE-L2-normalisation head output (normalize=False) — see
-    TTN_CIFAR_EXPERIMENTS.md Stage 0.2. Contrastive training only ever
+    docs/logs/ttn_cifar_experiments.md Stage 0.2. Contrastive training only ever
     needs the L2-normalised embedding (cosine similarity is scale
     invariant); a softmax classifier is not scale-invariant, and a TN
     classifier's output magnitude can carry class signal that L2-norm
@@ -113,7 +113,7 @@ class SmallCNN(nn.Module):
 
 
 class LogisticRegression(nn.Module):
-    """Raw-pixel linear classifier — TTN_CIFAR_EXPERIMENTS.md's explicit
+    """Raw-pixel linear classifier — docs/logs/ttn_cifar_experiments.md's explicit
     minimum bar (~0.40 on CIFAR-10): a TN encoder that can't beat this isn't
     encoding anything a tensor network is uniquely doing."""
 
@@ -304,7 +304,7 @@ def train_and_eval(
     logger.info(f"[{arch}] FINAL test_acc={test_acc:.4f} majority_baseline={majority:.4f} params={n_params}")
 
     if arch == "ttn" and hasattr(model, "backbone"):
-        # TTN_CIFAR_EXPERIMENTS.md's F1/F2 (Route B variations): a real,
+        # docs/logs/ttn_cifar_experiments.md's F1/F2 (Route B variations): a real,
         # image-grounded TTNImageModel backbone this probe validated, saved
         # so it can be loaded (frozen or warm-started) into an SVO run
         # instead of training from random init. Previously this checkpoint
@@ -332,7 +332,7 @@ def run_overfit_gate(
     batch_size: int,
     lr: float,
 ) -> dict:
-    """Stage 0.3 (TTN_CIFAR_EXPERIMENTS.md): can this model memorise a tiny
+    """Stage 0.3 (docs/logs/ttn_cifar_experiments.md): can this model memorise a tiny
     fixed subset at all? No val/test, no early stopping, no augmentation
     (the datasets built above already apply none). Failing to reach ~100%
     train accuracy on n=500 examples indicates an optimisation/conditioning

@@ -5,7 +5,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class SugarCrepeExperimentConfig(BaseSettings):
     """Mirrors qnlp/scripts/aro_contrastive/config.py's ExperimentConfig --
-    same hyperparameters as the ARO runs (PAPER_EXPERIMENTS_PLAN.md's Step 4:
+    same hyperparameters as the ARO runs (docs/plans/paper_experiments_plan.md's Step 4:
     "use the same hyperparameters as the ARO runs so the SugarCREPE and ARO
     columns are comparable"), own env prefix so a SugarCREPE job never picks
     up an ARO job's env overrides by accident."""

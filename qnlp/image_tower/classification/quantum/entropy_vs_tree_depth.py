@@ -1,7 +1,7 @@
 """
 Question A.2: Entanglement Entropy vs. Classical TTN Area-Law Bound.
 
-llm/quantum_investigation_roadmap.md Section 2, Question A.2: can we bound the
+docs/legacy/llm/quantum_investigation_roadmap.md Section 2, Question A.2: can we bound the
 entanglement entropy of the QTTN's quantum state at each level of the tree,
 and does it match the area-law/tree-entropy bounds of a classical TTN?
 

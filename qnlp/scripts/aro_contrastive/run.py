@@ -32,7 +32,7 @@ SYMBOL_COLS = ["true_symbols", "false_symbols"]
 
 def _compiled_columns() -> list[tuple]:
     """4th element is the pre-computed contraction path column (used only in
-    non-linear mode). PAPER_EXPERIMENTS_PLAN.md's M3 (text_backbone=clip)
+    non-linear mode). docs/plans/paper_experiments_plan.md's M3 (text_backbone=clip)
     gets the 2-tuple raw-passthrough form instead -- see caption_compiled_columns."""
     return [
         caption_compiled_columns("true_diagram", "true_symbols", "true_processed_text", "true_caption", "true_path"),
@@ -119,7 +119,7 @@ def run():
         logger.info(
             "FROZEN RANDOM IMAGE TOWER: image tower held at its random initialisation "
             f"({sum(p.numel() for p in image_model.parameters())} params, none trainable). "
-            "Control run -- see ACL_RESULTS_LOG.md."
+            "Control run -- see docs/logs/acl_results_log.md."
         )
     model = ContrastiveVLM(
         text_model, image_model, embedding_dim=cfg.embedding_dim, use_projection_head=cfg.use_alignment_head

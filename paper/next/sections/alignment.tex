@@ -1,0 +1,14 @@
+\section{Tensors for Image-Text Alignment}
+\label{sec:vl-model}
+
+A caption and an image are encoded independently: the caption by contracting
+its word tensors along its CCG parse (\S\ref{sec:text-tower}), the image by
+contracting its patch vectors up the quadtree (\S\ref{sec:image-tower}). Both
+contractions end in a single vector, which is L2-normalised, so the two
+representations lie in one shared space and are compared by cosine similarity
+$s(I, T)$. Training draws matching pairs together and pushes non-matching ones
+apart through an InfoNCE loss \citep{infonce} from each caption to the images
+in its batch,
+$\mathcal{L} = -\frac{1}{B} \sum_{i} \log \big( e^{s(I_i, T_i)/\tau} \big/
+\sum_{j} e^{s(I_j, T_i)/\tau} \big)$,
+where $B$ is the batch size and $\tau$ the temperature, so the images of the other pairs in the batch act as negatives. For datasets with hard-negative captions $T^-$, we add a triplet term $\lambda \max(0, s(I, T^-) - s(I, T) + \alpha)$.

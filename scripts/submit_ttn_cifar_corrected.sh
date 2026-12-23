@@ -12,7 +12,7 @@
 #$ -o /SAN/intelsys/discoviz/fotinos/QNLP/job_outputs/
 #$ -e /SAN/intelsys/discoviz/fotinos/QNLP/job_outputs/
 
-# TTN_CIFAR_EXPERIMENTS.md — corrected full CIFAR-10 run, post Stage 0.2 fix
+# docs/logs/ttn_cifar_experiments.md — corrected full CIFAR-10 run, post Stage 0.2 fix
 # (TTNClassifier now reads TTNImageModel's pre-L2-norm output), at 32x32
 # with patch_size=2 (this document's target config), including the
 # raw-pixel logistic regression baseline (~0.40 is the document's explicit

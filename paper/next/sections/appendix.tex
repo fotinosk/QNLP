@@ -1,0 +1,41 @@
+\section{Training Settings}
+\label{app:hparams}
+
+\paragraph{Vision--language model.}
+Table~\ref{tab:hparams} lists the settings for the two benchmarks. Both use
+DisCoCLIP's data and splits. Contractions are linear throughout, and no
+projection head is used beyond the image tower's output map
+(\S\ref{sec:vl-model}). The SVO settings were selected on validation accuracy
+from a sweep over the image learning rate, the triplet weight and the batch
+size.
+
+Images are $64 \times 64$. Patches of $4 \times 4$ pixels give a
+$16 \times 16$ grid and a four-level tree; the bond dimension doubles at each
+level from 64 to 1024, and residual connections are kept on the top two
+levels. The fixed local feature map is followed by one linear layer. Both
+towers are trained with AdamW \citep{loshchilov2019adamw}, with a separate
+learning rate for each, for up to 100 epochs with early stopping on validation
+accuracy.
+
+\input{tables/hparams}
+
+\paragraph{MNIST.}
+The vision--language image tower with a linear classification head, trained
+for 15 epochs with AdamW (learning rate $10^{-3}$, weight decay $10^{-4}$,
+one-cycle schedule) at batch size 256. Images are resized to $64 \times 64$ and
+replicated to three channels. The frozen CLIP baseline receives identical
+inputs and trains only the linear head.
+
+\paragraph{CLEVR.}
+The tower and the CLIP readout heads are trained for 30 epochs at batch size
+32 with AdamW (weight decay $10^{-4}$), on 1,024 training and 512 test images,
+scoring each run over its last five epochs. The tower uses bond dimension 8
+and CP rank 8 at a learning rate of 0.003, which gives 1,247 parameters for
+the four attribute heads and 1,148 for the single relation head. The CLIP
+baseline sees the same $16 \times 16$ images, upsampled bicubically to its
+$224 \times 224$ input, so it is not disadvantaged on pixels. Results are
+means over five seeds.
+
+\paragraph{CIFAR-10.}
+The CIFAR-10 feature-map comparison uses $32 \times 32$ inputs
+and CP rank 32, trained for up to 100 epochs with early-stopping patience 20.

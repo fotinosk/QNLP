@@ -9,7 +9,7 @@ from qnlp.domain.models.vlm.score_heads import ScoreHead
 class StructuredContrastiveLoss:
     """
     Mirrors ImageContrastiveLoss (qnlp/core/training/losses/image_contrastive.py)
-    but scores via a ScoreHead (Routes A/B, TTN_CIFAR_EXPERIMENTS.md) instead of
+    but scores via a ScoreHead (Routes A/B, docs/logs/ttn_cifar_experiments.md) instead of
     raw cosine similarity — the score head's own score_matrix/score_pairs
     replace the flat-embedding dot products the cosine path uses.
 

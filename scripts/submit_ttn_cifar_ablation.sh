@@ -12,7 +12,7 @@
 #$ -o /SAN/intelsys/discoviz/fotinos/QNLP/job_outputs/
 #$ -e /SAN/intelsys/discoviz/fotinos/QNLP/job_outputs/
 
-# Generic runner for TTN_CIFAR_EXPERIMENTS.md's "parallel batch plan" --
+# Generic runner for docs/logs/ttn_cifar_experiments.md's "parallel batch plan" --
 # every row is exactly this script with a different set of `qsub -v`
 # overrides (IMAGE_MODEL_* config vars, PROBE_* CLI args below). One
 # variable changes per job; nothing is hardcoded here so no job can

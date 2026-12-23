@@ -59,7 +59,7 @@ class AROContrastiveStep:
             metrics["false_cosine_mean"] = neg_sim.mean()
             metrics["hard_neg_acc"] = (pos_sim > neg_sim).float().mean()
 
-            # TTN_CIFAR_EXPERIMENTS.md Track 1: the actual readout for whether
+            # docs/logs/ttn_cifar_experiments.md Track 1: the actual readout for whether
             # the image tower is collapsing to a constant vector under this
             # triplet_weight. Near 1.0 means every image in the batch embeds
             # near-identically -- exactly the failure image_ablation.py found

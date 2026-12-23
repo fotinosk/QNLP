@@ -14,7 +14,7 @@
 # data (PARSER_VERSION=lemmafix, no CCG recompile -- everything is already
 # in that LMDB/derived dir): word-frequency threshold and/or split mode are
 # supplied via `qsub -v`, defaulting to the original row-split variant
-# (DISCOCLIP_REPRODUCTION_PLAN.md's Phase 5.2: the reference's SVO split has
+# (docs/logs/discoclip_reproduction.md's Phase 5.2: the reference's SVO split has
 # no positive-image dedup, ours does, making 0.8355 and our numbers not
 # comparable -- SVO_PREP_SPLIT_MODE=row replicates their looser protocol).
 # Also rebuilds the SVO-Swap set against whatever test split results.

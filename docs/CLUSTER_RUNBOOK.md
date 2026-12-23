@@ -1,6 +1,6 @@
 # Cluster runbook + campaign handoff
 
-Operational companion to `COLING_RESULTS_STATUS.md` (which is the source of
+Operational companion to `docs/RESULTS.md` (which is the source of
 truth for *numbers*). This file is how to *run things*. Everything here was
 verified by use in the 2026-10-08 session; where something is a trap, the trap
 is named.
@@ -257,7 +257,7 @@ parquets, restoring the pool to 22,671.
 
 ## 7. Where the campaign stands
 
-Read `COLING_RESULTS_STATUS.md` first — §1 citable numbers, §3 figures that are
+Read `docs/RESULTS.md` first — §1 citable numbers, §3 figures that are
 withdrawn, §4/§4b what is pending.
 
 **Best SVO so far:** `image_lr 3e-4, triplet_weight 0, batch 64, cp_rank 128`,

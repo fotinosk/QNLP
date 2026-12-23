@@ -71,7 +71,7 @@ multimodal. Also sets the resolution of record (16×16) that the VLM uses.
 | CLEVR attributes, 16×16 crops, 10 seeds | `qnlp/.../quantum/results/c3_attributes_classical_results.json` | TTN (`classical_full`, 551 params): colour 76.6±10.5, shape 46.3±6.7, material 61.2±7.7, size 97.7±0.6. Narrow TTN (`classical_bare`, 563): 52.5 / 36.5 / 56.8 / 88.9. MLP reference (1186): 90.4 / 64.5 / 81.8 / 99.1. Majority floors: 15.2 / 35.4 / 50.2 / 50.6 |
 | CLEVR relations (left/right/front/behind), 16×16, 10 seeds | `c4_relational_classical_results.json` | TTN `classical_full` 51.3±11.7, `classical_bare` 49.6±5.6, MLP reference 65.4±14.7, param-matched MLP 41.6±18.9. Floor 26.6 |
 | Resolution choice | `clevr/README.md` (C1) | 16×16 and 32×32 statistically tied on all four heads → 16×16 adopted |
-| CIFAR-10 ablation (the trainability story) | `TTN_CIFAR_EXPERIMENTS.md` Wave 1A | TTN 0.5168 (fixed feature map + isometric init), 0.4697 without init fix, **0.1574 without the feature map**; cp_rank 32→64→128: 0.5168→0.5328→0.5420. Baselines at matched budget: CNN 0.7842, ResNet-18 0.7569, logreg 0.3784 |
+| CIFAR-10 ablation (the trainability story) | `docs/logs/ttn_cifar_experiments.md` Wave 1A | TTN 0.5168 (fixed feature map + isometric init), 0.4697 without init fix, **0.1574 without the feature map**; cp_rank 32→64→128: 0.5168→0.5328→0.5420. Baselines at matched budget: CNN 0.7842, ResNet-18 0.7569, logreg 0.3784 |
 
 **The story this section tells (and it is a better story than "TTN is good at
 vision"):** a multilinear TTN is only trainable at all once a *fixed local
@@ -92,7 +92,7 @@ of where relational composition actually has to live.
   the cheapest possible run and gives the "perception" rung a number everyone
   recognises. See §7-B1.
 - **Synthetic shapes:** the shapes results on record are from the *quantum*
-  track (`llm/research_log.md`), so they cannot be used in a classical-only
+  track (`docs/legacy/llm/research_log.md`), so they cannot be used in a classical-only
   paper as-is. A classical TTN arm on `qnlp/utils/data/synthetic_shapes.py` is a
   few minutes of compute. See §7-B2.
 - **Suggested rung order for 5 pages:** shapes (binding) → CLEVR attributes →
@@ -127,7 +127,7 @@ SugarCREPE (not zero-shot).
 | **TTN-image + grammar-text (ours)** | **0.7763** | **0.6041** | 0.9171 | 0.9343 | 0.8842 | 0.9678 | 0.8889 | 0.5167 |
 | TTN-image + CLIP-text | 0.7778 | 0.6049 | 0.6394 | 0.5962 | 0.6196 | 0.7189 | 0.4127 | **0.7656** |
 
-Sources: `PAPER_EXPERIMENTS_PLAN.md` Step 1 table (ARO/SVO) and Step 4 table
+Sources: `docs/plans/paper_experiments_plan.md` Step 1 table (ARO/SVO) and Step 4 table
 (SugarCREPE, N=209 test pairs, jobs 7450265/7450266/7450006).
 
 ⚠ **Two labelling fixes before this table goes in the paper:**
@@ -140,7 +140,7 @@ Sources: `PAPER_EXPERIMENTS_PLAN.md` Step 1 table (ARO/SVO) and Step 4 table
    not the Step 1 run.** Step 1's full-budget the CLIP-text model ARO is 0.4676 / 0.4781. Mixing
    budgets inside one column is the one thing a reviewer will catch instantly.
    Either report all three models at 10 epochs (the CLIP-image baseline 0.7373/0.5910, the TTN-image + grammar-text model
-   0.7420/0.5995, the CLIP-text model 0.7778/0.6049 — `PAPER_EXPERIMENTS_PLAN.md` Step 5) or all
+   0.7420/0.5995, the CLIP-text model 0.7778/0.6049 — `docs/plans/paper_experiments_plan.md` Step 5) or all
    three at full budget (the CLIP-image baseline 0.7341/0.5997, our model 0.7763/0.6041, the CLIP-text model 0.4676/0.4781).
    **Recommendation (revised 2026-10-05 — report the FULL-BUDGET column):** the
    10-epoch runs were measured to be the only three runs in the whole table that
@@ -151,9 +151,9 @@ Sources: `PAPER_EXPERIMENTS_PLAN.md` Step 1 table (ARO/SVO) and Step 4 table
    column whose architecture differs from the model the paper describes. So the
    main table takes the full-budget linear numbers (0.7341/0.5997,
    0.7763/0.6041, 0.4676/0.4781) and the 10-epoch column goes to the appendix,
-   labelled as non-linear. Details and evidence: `ACL_RESULTS_LOG.md` §1.
+   labelled as non-linear. Details and evidence: `docs/logs/acl_results_log.md` §1.
 
-   **This also retracts a Step 5 finding.** `PAPER_EXPERIMENTS_PLAN.md` reads the
+   **This also retracts a Step 5 finding.** `docs/plans/paper_experiments_plan.md` reads the
    CLIP-text model's ARO jump (0.4723 → 0.6998) as evidence that it overfits past
    its optimum over 100 epochs. Those two runs differ in **both** epoch budget
    and contraction mode, so the jump is not attributable to the budget — the
@@ -216,12 +216,12 @@ supervisor asked for, and it is more defensible than a bare win over DisCoCLIP.
 Your outline floats the COCO observation ("better on SugarCREPE when trained on
 COCO than when trained on SugarCREPE"). **I could not verify this number
 anywhere in the repo.** The only COCO→SugarCREPE figure on record is
-`COCO_EXPERIMENTS.md` exp. 11: swap_obj **0.4805** — chance, from a run that
+`docs/logs/coco_experiments.md` exp. 11: swap_obj **0.4805** — chance, from a run that
 early-stopped at epoch 2 and was logged as a failure. Against SugarCREPE-trained
 the CLIP-image + grammar-text baseline/our model (0.5455 / 0.5167, both ~chance) that comparison would be chance-vs-chance,
 which cannot carry a claim. Either produce the checkpoint and the eval log that
 supports it (§7-A3) or leave COCO out; at 5 pages it is the easiest cut, and
-`PAPER_EXPERIMENTS_PLAN.md` D4 already scopes COCO to a separate paper.
+`docs/plans/paper_experiments_plan.md` D4 already scopes COCO to a separate paper.
 
 ### 4.5 Winoground — a finding, not a results column
 
@@ -284,7 +284,7 @@ real/shuffled/zeroed.
 
 1. **Fix the main table's budget consistency** (§4.1 item 2). Desk work, no
    compute: choose the 10-epoch column, re-pull all nine ARO cells from
-   `PAPER_EXPERIMENTS_PLAN.md` Step 5, move the full-budget column + the CLIP-text model anomaly
+   `docs/plans/paper_experiments_plan.md` Step 5, move the full-budget column + the CLIP-text model anomaly
    to the appendix.
 2. **Pull the SugarCREPE / ARO / SVO numbers out of the markdown logs into one
    machine-checked results file** (CSV or JSON keyed by job id), so the paper's
@@ -299,7 +299,7 @@ real/shuffled/zeroed.
 
 ### B. Should-have (cheap, materially strengthens the paper)
 
-1. **MNIST — reinstated and running** (3 arms; see `ACL_RESULTS_LOG.md`). The
+1. **MNIST — reinstated and running** (3 arms; see `docs/logs/acl_results_log.md`). The
    synthetic-shapes rung stays out (its numbers are quantum-track).
 2. **Methods footnote on contractions** (§9-D1) — the SugarCREPE runs for the two
    grammar-text models used linear contractions while their ARO/SVO numbers did
@@ -441,7 +441,7 @@ and the repo cannot drift.
 | `cp_rank` sweep | Same problem: improves a cell, invalidates the column. |
 | Word-order hard negatives for SVO-Swap | Would change the SVO row. SVO-Swap being the one losing cell is fine to report as-is. |
 | Overlapping patches | Only reaches the relational cells, and only after a VLM retrain to matter. |
-| ~~MNIST~~ | **Reinstated 2026-10-05 — MNIST is required for any image paper.** Cutting it was my recommendation, not a decision taken; three arms are now running (TTN at the paper's config, plain TTN, frozen CLIP + linear probe) and the vision section reports them against the frozen-CLIP tower. See `ACL_RESULTS_LOG.md`. |
+| ~~MNIST~~ | **Reinstated 2026-10-05 — MNIST is required for any image paper.** Cutting it was my recommendation, not a decision taken; three arms are now running (TTN at the paper's config, plain TTN, frozen CLIP + linear probe) and the vision section reports them against the frozen-CLIP tower. See `docs/logs/acl_results_log.md`. |
 | Classical synthetic shapes | Still out: the shapes numbers on record are quantum-track, and CLEVR attributes already covers attribute binding. Revisit only if §4 needs a fourth rung. |
 | COCO | Unverifiable and out of scope (D4 in the original plan). |
 

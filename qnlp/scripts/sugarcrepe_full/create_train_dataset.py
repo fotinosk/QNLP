@@ -1,5 +1,5 @@
 """
-PAPER_EXPERIMENTS_PLAN.md's Step 4: build image-partitioned train/val/test
+docs/plans/paper_experiments_plan.md's Step 4: build image-partitioned train/val/test
 SugarCREPE datasets for training (not just the existing unsplit eval-only
 `sugarcrepe_full_eval`).
 
@@ -58,7 +58,7 @@ OUTPUT_PREFIX = os.environ.get("SUGARCREPE_PREP_OUTPUT_PREFIX", "sugarcrepe_full
 OUTPUT_SUFFIX = os.environ.get("SUGARCREPE_PREP_OUTPUT_SUFFIX", "")
 # Refuse to clobber existing parquets unless asked. Re-running a dataset builder
 # in place is how SVO's `_thresh150_lemmafix` split stopped being reproducible
-# (PAPER_EXPERIMENTS_PLAN.md, Step 5) -- the numbers already reported from a
+# (docs/plans/paper_experiments_plan.md, Step 5) -- the numbers already reported from a
 # parquet cannot be re-derived once it has been overwritten.
 ALLOW_OVERWRITE = os.environ.get("SUGARCREPE_PREP_OVERWRITE", "").lower() in {"1", "true", "yes"}
 TEST_FRAC = 0.2

@@ -1,7 +1,7 @@
 """
 Supervised capacity probe for the TEXT tower (EinsumModel) — the analogue
 of ttn_supervised_probe.py for the image side, run for the same reason:
-Routes A and B (TTN_CIFAR_EXPERIMENTS.md's "Implementation spec") both
+Routes A and B (docs/logs/ttn_cifar_experiments.md's "Implementation spec") both
 assume EinsumModel's per-symbol tensors carry meaningful subject/verb/object
 structure, and that assumption has never been tested directly. The image
 tower turned out to be catastrophically broken specifically because a
@@ -62,7 +62,7 @@ def _sample_id_to_role_map() -> pl.DataFrame:
     mirroring load_svo_to_atlas.py's filtering (same image-availability
     filter, same row order) so sample_id = f"svo_{i}" lines up with the
     compiled parquets' own sample_id. Verified exact (8609/8609, 2908/2908,
-    2767/2767 matched) in TTN_CIFAR_EXPERIMENTS.md's Phase 0 follow-up."""
+    2767/2767 matched) in docs/logs/ttn_cifar_experiments.md's Phase 0 follow-up."""
     df = pl.read_csv(SVO_CSV)
     all_ids = set(df["pos_image_id"].cast(pl.String).to_list()) | set(df["neg_image_id"].cast(pl.String).to_list())
     path_map = {i: _resolve_image_path(i) for i in all_ids}

@@ -1,18 +1,18 @@
 """
-DTTN (Deep Tree Tensor Network) image tower — DTTN_IMPLEMENTATION_GUIDE.md.
+DTTN (Deep Tree Tensor Network) image tower — docs/plans/dttn_implementation_guide.md.
 
 Reimplemented from "Deep Tree Tensor Networks" (Chang Nie, NeurIPS 2025,
 arXiv:2502.09928; official code github.com/NieCha/deep_tree_tensor_network,
 DTTN.py). A drop-in alternative to TTNImageModel (same interface), selected
 via IMAGE_MODEL_IMAGE_BACKBONE=dttn. Not wired into SVO/ARO training yet
-(DTTN_IMPLEMENTATION_GUIDE.md's "Out of scope for this task").
+(docs/plans/dttn_implementation_guide.md's "Out of scope for this task").
 
 Reported 95.0% CIFAR-10 / 77.9-82.4% ImageNet-1K with no ReLU/GELU-style
 nonlinear activation anywhere (LayerNorm/BatchNorm are used, which are not
 linear operations -- "no nonlinear activation functions" is the accurate
 claim, not "strictly multilinear"). That external result is this project's
 evidence that the node/backbone, not the multilinear constraint, has been
-the ceiling -- see NODE_ARCHITECTURE_PLAN.md.
+the ceiling -- see docs/plans/node_architecture_plan.md.
 """
 
 import torch
@@ -94,7 +94,7 @@ class BasicBlocks(nn.Module):
 
 class DTTNImageModel(nn.Module):
     """Drop-in alternative to TTNImageModel -- same forward/forward_regions
-    interface. See DTTN_IMPLEMENTATION_GUIDE.md for the full spec and the
+    interface. See docs/plans/dttn_implementation_guide.md for the full spec and the
     resolution-adaptation rationale (the reference's 32x total downsample
     collapses a 32x32/64x64 input to <=1x1 unless the stem/transitions are
     adjusted for this project's much smaller inputs)."""
@@ -122,7 +122,7 @@ class DTTNImageModel(nn.Module):
 
         # Stem: two convs at stride `stem_patch` each (4x total downsample
         # at the reference's stem_patch=2). For 32x32 inputs, callers pass
-        # stem_patch=1 (see DTTN_IMPLEMENTATION_GUIDE.md's resolution table)
+        # stem_patch=1 (see docs/plans/dttn_implementation_guide.md's resolution table)
         # so the stem does not spatially reduce at all, only the 4 stage
         # transitions do.
         self.stem = nn.Sequential(
@@ -159,7 +159,7 @@ class DTTNImageModel(nn.Module):
             raise ValueError(
                 f"DTTN's final feature map collapsed to {tuple(outputs[-1].shape[-2:])} "
                 "(< 2x2) -- reduce dttn_stem_patch or the number of 'T' transitions "
-                "for this input resolution. See DTTN_IMPLEMENTATION_GUIDE.md's resolution table."
+                "for this input resolution. See docs/plans/dttn_implementation_guide.md's resolution table."
             )
         return outputs
 

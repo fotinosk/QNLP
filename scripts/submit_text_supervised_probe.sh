@@ -12,7 +12,7 @@
 #$ -o /SAN/intelsys/discoviz/fotinos/QNLP/job_outputs/
 #$ -e /SAN/intelsys/discoviz/fotinos/QNLP/job_outputs/
 
-# Route D (TTN_CIFAR_EXPERIMENTS.md's "Implementation spec"): supervised
+# Route D (docs/logs/ttn_cifar_experiments.md's "Implementation spec"): supervised
 # capacity probe for the TEXT tower (EinsumModel), the analogue of the
 # CIFAR-10 probe that found the image tower broken. Gates whether Routes
 # A/B are worth building on top of EinsumModel's per-symbol tensors.

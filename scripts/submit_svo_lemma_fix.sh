@@ -11,7 +11,7 @@
 #$ -o /SAN/intelsys/discoviz/fotinos/QNLP/job_outputs/
 #$ -e /SAN/intelsys/discoviz/fotinos/QNLP/job_outputs/
 
-# DISCOCLIP_REPRODUCTION_PLAN.md's "corrected fix": recompile the SVO atlas
+# docs/logs/discoclip_reproduction.md's "corrected fix": recompile the SVO atlas
 # with the new post-parse SymbolLemmatizeStep, under a fresh PARSER_VERSION
 # tag so this writes to a brand-new LMDB (data/sentence_mapping_lemmafix/)
 # and derived dir (derived_lemmafix/) instead of mutating the shared,

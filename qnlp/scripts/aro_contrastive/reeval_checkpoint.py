@@ -1,7 +1,7 @@
 """One-off recovery: re-run ARO/SugarCREPE evaluation against an already-
 trained checkpoint, without retraining. Used when the unguarded
 evaluate_winoground call in run.py crashed on an M3 (text_backbone=clip)
-run before evaluate_aro ever got to run -- see PAPER_EXPERIMENTS_PLAN.md's
+run before evaluate_aro ever got to run -- see docs/plans/paper_experiments_plan.md's
 M3, job 7447090 -- even though training and the checkpoint itself are sound
 (the Trainer's own test-set hard_neg_acc was already computed successfully).
 

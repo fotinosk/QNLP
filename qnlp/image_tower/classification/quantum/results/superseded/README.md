@@ -1,7 +1,7 @@
 # Superseded figures — do not use in the thesis
 
 Retained for the audit trail, moved out of `results/` so they cannot be picked up
-by accident. Full triage: `llm/quantum_investigation_roadmap.md` Section 8, Phase B.
+by accident. Full triage: `docs/legacy/llm/quantum_investigation_roadmap.md` Section 8, Phase B.
 Regenerated replacements: `results/figures/`.
 
 **Common defect.** Every figure here was produced by a model that compresses the

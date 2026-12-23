@@ -3,8 +3,8 @@
 **This file is the single source of truth for numbers that go in the paper.**
 For *how to run things* — cluster access, job submission, log parsing, dataset
 inventory, and the traps that have already cost us results — see
-**`CLUSTER_RUNBOOK.md`**.
-Read it before quoting any figure. `COLING_RUN_LOG.md` and `ACL_RESULTS_LOG.md`
+**`docs/CLUSTER_RUNBOOK.md`**.
+Read it before quoting any figure. `docs/logs/coling_run_log.md` and `docs/logs/acl_results_log.md`
 are chronological logs: they contain figures that were later withdrawn, and
 they are not safe to quote from directly.
 
@@ -542,7 +542,7 @@ representation that still needs data to compete.
 
 ### Dataset note, if the augmented runs are used
 See **§4b** for the datasets, the leakage audit, and the LMDB recovery fix.
-Pre-fix `_aug*` row counts that appear in `COLING_RUN_LOG.md` understate the
+Pre-fix `_aug*` row counts that appear in `docs/logs/coling_run_log.md` understate the
 pool by ~25%; the `_r*` datasets are the correct ones.
 
 ---

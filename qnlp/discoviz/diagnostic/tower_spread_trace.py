@@ -12,7 +12,7 @@ stage, three metrics comparing that stage's representation to the input:
                 a faithful embedding of diverse images and pure noise both
                 read close to 0 once the input itself has low mean cosine
                 (as CIFAR-10 does at 32x32, ~0.005-0.015) — see
-                TTN_CIFAR_EXPERIMENTS.md's "B1 confirmed, and the damage
+                docs/logs/ttn_cifar_experiments.md's "B1 confirmed, and the damage
                 localised" for the full story of why this was misleading.
   - Gram corr:  Pearson correlation between this stage's pairwise-cosine
                 matrix and the INPUT's. 1.0 = this stage preserves which
@@ -66,7 +66,7 @@ def load_images(parquet: Path, column: str, n: int) -> torch.Tensor:
 
 
 def load_cifar_images(data_root: str, n: int) -> tuple[torch.Tensor, torch.Tensor]:
-    """Stage 0.4 (TTN_CIFAR_EXPERIMENTS.md): trace on the exact dataset the
+    """Stage 0.4 (docs/logs/ttn_cifar_experiments.md): trace on the exact dataset the
     supervised probe uses, at whatever image_size/patch_size the caller has
     set via IMAGE_MODEL_* env vars (e.g. 32x32 for the CIFAR-10 gates).
     Returns (images, labels) — labels enable the kNN class-consistency metric."""

@@ -1,7 +1,7 @@
 # Paper experiments plan — extending DisCoCLIP with a TTN image tower
 
 Settled plan as of 2026-09-23. Supersedes earlier drafts; the measurement
-history behind these decisions is in `DISCOCLIP_REPRODUCTION_PLAN.md`.
+history behind these decisions is in `docs/logs/discoclip_reproduction.md`.
 
 ## The three models
 
@@ -106,7 +106,7 @@ jointly with it, does not carry the representation on its own.
 ## Side investigation — DTTN as an alternative image tower (2026-09-24/25)
 
 Not one of the three paper models; a check on whether `DTTNImageModel`
-(CNN-style locality/translation priors, `DTTN_IMPLEMENTATION_GUIDE.md`)
+(CNN-style locality/translation priors, `docs/plans/dttn_implementation_guide.md`)
 beats the plain TTN used in M2. An earlier from-scratch DTTN-on-SVO run
 (job 7433808, 2026-09-20) had landed at chance (SVO-Probes 0.4879,
 SVO-Swap 0.4190) — but that predates the row-split-protocol decision

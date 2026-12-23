@@ -29,7 +29,7 @@ Other codenames in old docs: **E1** = our code on DisCoCLIP's own released SVO C
 **E4** = threshold 150 + row-split on our own SVO build; **B1** = the fixed local feature map in the image tower;
 **C1–C9** = the CLEVR probe tasks (C8 = frozen-CLIP probe, C9 = bigger tree); **DTTN** = an abandoned image-tower variant.
 
-**History in one paragraph.** The thesis started as a *quantum* image tower investigation (`llm/research_log.md`,
+**History in one paragraph.** The thesis started as a *quantum* image tower investigation (`docs/legacy/llm/research_log.md`,
 closed 2026-07-27, 16×16 training ceiling). It moved to CLEVR probes of a classical TTN, then to the full VLM
 (ARO, SVO-Probes, COCO). COCO retrieval never rose above chance (text tower has one tensor per word-type symbol;
 ~5 occurrences per symbol at COCO scale). The project then pivoted to a controlled comparison against DisCoCLIP on
@@ -43,7 +43,7 @@ its own benchmarks (Sep–Oct 2026), which is what the paper reports.
 - lambeq `BobcatParser` → CCG diagram per caption → einsum. Each (word, CCG type) is a learned tensor; rank = number
   of atomic types. Higher-rank tensors are decomposed as MPS with bond dim 10; wire dim (embedding) 512.
 - Parsing is expensive and cached. Compiled diagrams live in an LMDB (`*.mdb`, gitignored) keyed by SHA-256 of the sentence.
-  **The LMDB has lost entries** (see `COLING_RESULTS_STATUS.md` §4b); datasets built from it can silently shrink.
+  **The LMDB has lost entries** (see `docs/RESULTS.md` §4b); datasets built from it can silently shrink.
 - Captions are lemmatised first (`pyinflect` must be imported or the spaCy `._.inflect` extension is missing).
 - The text tower runs a Python loop per sentence (a different einsum each). It cannot be batched on GPU.
 - Parameters grow with vocabulary: ARO 15.9M (2,719 symbols), SVO 3.1M (260 symbols; 1.66M / 167 on DisCoCLIP's data), SugarCREPE 20.2M (1,324 symbols).
@@ -57,9 +57,9 @@ its own benchmarks (Sep–Oct 2026), which is what the paper reports.
 - **The paper's tower** = fixed local feature map (B1: per-pixel `(cos πv/2, sin πv/2)` + one learned linear) + `cp_rank 128`
   + gated positional embeddings. ≈7.1M parameters. Enabled by `IMAGE_MODEL_USE_B1_FEATURE_MAP=true IMAGE_MODEL_CP_RANK=128`.
   **No submit script sets these; they are passed through `qsub -v`**, so grepping `scripts/` will mislead you.
-- The B1 map is what makes the TTN trainable on photos: CIFAR-10 0.5168 with it, 0.1574 without (`TTN_CIFAR_EXPERIMENTS.md`, Wave 1A).
+- The B1 map is what makes the TTN trainable on photos: CIFAR-10 0.5168 with it, 0.1574 without (`docs/logs/ttn_cifar_experiments.md`, Wave 1A).
 - Plain tower (default env, no B1, cp_rank 32, 2.67M params) was used for the SugarCREPE runs and the 10-epoch ARO appendix runs.
-  An ARO rerun with the matched tower exists for SugarCREPE (`ACL_RESULTS_LOG.md`, "SugarCREPE re-run with the matched image tower").
+  An ARO rerun with the matched tower exists for SugarCREPE (`docs/logs/acl_results_log.md`, "SugarCREPE re-run with the matched image tower").
 - Other tower variants (`itn_image_model.py`, `dttn_image_model.py`, `node_variants.py`) are abandoned experiments.
 
 ### VLM and losses
@@ -95,7 +95,7 @@ Our own row-split had 83.9% and produced the withdrawn 91.71. We now train on Di
 
 ---
 
-## 4. Results of record (details and caveats in `COLING_RESULTS_STATUS.md`)
+## 4. Results of record (details and caveats in `docs/RESULTS.md`)
 
 | model | ARO attr | ARO rel | SVO overall | SVO-Swap | MNIST |
 |---|---|---|---|---|---|
@@ -108,7 +108,7 @@ Our own row-split had 83.9% and produced the withdrawn 91.71. We now train on Di
 ᵇ Single run, **measured not to replicate**: the same config over 3 seeds is 73.49±1.22 / 81.40±5.79, and the plain
 config over 3 seeds is **73.94±0.23 / 80.35±4.97**. The user chose 74.30 knowingly. See `docs/PAPER_STATE.md` §3.
 
-CLEVR (16×16, 5 seeds, `CLEVR_CLIP_VS_TREE.md`): TTN with 1,247 params vs frozen CLIP ViT-B/32 (87M):
+CLEVR (16×16, 5 seeds, `docs/analysis/clevr_clip_vs_tree.md`): TTN with 1,247 params vs frozen CLIP ViT-B/32 (87M):
 colour 92.2 vs 89.5, shape 48.6 vs 77.0, material 63.7 vs 85.6, size 97.8 vs 97.7, **relation 63.6 vs 53.5**.
 CLIP's relation accuracy stays 50–54% at 16, 32 and 64 px, so its weakness is representational, not resolution.
 Binding probe (thesis numbers): TTN 93.2%, 49.3% when patches are shuffled.
@@ -139,16 +139,16 @@ Binding probe (thesis numbers): TTN 93.2%, 49.3% when patches are shuffled.
 | SVO data scale (5,286→14,612 rows, six thresholds) | flat, 71.7–75.2 | §1d, §4b |
 | Image-side hard negatives (negative resampling, 6.8× diversity) | hurts | §1h |
 | Caption-side hard negatives | only 3% yield | §1f |
-| Transfer from ARO / CIFAR-pretrained tower | not helpful, user prefers scratch | `SVO_EXPERIMENTS.md` |
-| Quantum image tower, residuals, ancilla, classical hybrid | closed 2026-07-27 | `llm/research_log.md` |
-| COCO retrieval | chance; out of scope | `COCO_EXPERIMENTS.md` |
-| DTTN image tower | abandoned (trails plain TTN) | `PAPER_EXPERIMENTS_PLAN.md` |
+| Transfer from ARO / CIFAR-pretrained tower | not helpful, user prefers scratch | `docs/logs/svo_experiments.md` |
+| Quantum image tower, residuals, ancilla, classical hybrid | closed 2026-07-27 | `docs/legacy/llm/research_log.md` |
+| COCO retrieval | chance; out of scope | `docs/logs/coco_experiments.md` |
+| DTTN image tower | abandoned (trails plain TTN) | `docs/plans/paper_experiments_plan.md` |
 
 ---
 
 ## 7. Code map
 
-Active vs legacy is **not** what `llm/context.md` says. The ARO/SVO paths import the models from `qnlp/discoviz/` (called "legacy" there).
+Active vs legacy is **not** what `docs/legacy/llm/context.md` says. The ARO/SVO paths import the models from `qnlp/discoviz/` (called "legacy" there).
 
 ```
 qnlp/
@@ -189,21 +189,23 @@ Lint: `ruff` (line length 120, rules E/F/I), `.pre-commit-config.yaml`. `depreca
 
 | file | role | trust |
 |---|---|---|
-| `COLING_RESULTS_STATUS.md` | **source of truth for numbers**, closed levers, withdrawn figures (last updated 2026-10-08) | high; §1 table + §1b–1i |
-| `CLUSTER_RUNBOOK.md` | how to run on the cluster, log parsers, traps | high |
-| `COLING_SHORT_PAPER_PLAN.md` | the 4-page plan and decisions | high for decisions; its tables predate the final SVO numbers |
-| `ACL_RESULTS_LOG.md` | chronological: ablations, SugarCREPE, MNIST, image-side eval, frozen-random control | log; header warns it contains withdrawn figures, but ablation/MNIST/SugarCREPE sections are the evidence base |
-| `COLING_RUN_LOG.md` | chronological SVO/ARO wave log | log; many withdrawn numbers |
-| `COLING_EXPERIMENT_PLAN.md` | the Wave A/B/C plan | historical |
-| `ACL_PAPER_PLAN.md` | earlier 5-page framing | superseded |
-| `PAPER_EXPERIMENTS_PLAN.md` | Step 1–5 plan; 774 lines, uncommitted | historical, contains withdrawn numbers |
-| `SVO_EXPERIMENTS.md`, `DISCOCLIP_REPRODUCTION_PLAN.md` | reproduction campaign (Sep 2026) | historical; evidence for the split-leakage finding |
-| `TTN_CIFAR_EXPERIMENTS.md` | CIFAR trainability ablations (3.5k lines) | evidence for the B1 feature-map claim |
-| `CLEVR_CLIP_VS_TREE.md` | C8/C9 results | high |
-| `COCO_EXPERIMENTS.md`, `HARD_NEG_PI_SWEEP_PLAN.md` (not in tree) | COCO line | out of scope |
-| `llm/*.md` | the quantum/COCO era: spec, research_log, thesis_outline, data-release brief | historical; `llm/agent_brief.md` is about a *different* COCO data release |
-| `writeup/main.tex`, `main-handrolled.tex`, `THESIS_CORRECTIONS.md` | the MSc thesis (Aug 2026) | `main-handrolled.tex` is newer (24 Aug). Quantum-heavy; predates the DisCoCLIP comparison |
-| `coling/acl_latex.tex`, `custom.bib` | the desk-rejected paper | current paper source |
+| `docs/RESULTS.md` | **source of truth for numbers**, closed levers, withdrawn figures (last updated 2026-10-08) | high; §1 table + §1b–1i |
+| `docs/CLUSTER_RUNBOOK.md` | how to run on the cluster, log parsers, traps | high |
+| `docs/plans/coling_short_paper_plan.md` | the 4-page plan and decisions | high for decisions; its tables predate the final SVO numbers |
+| `docs/logs/acl_results_log.md` | chronological: ablations, SugarCREPE, MNIST, image-side eval, frozen-random control | log; header warns it contains withdrawn figures, but ablation/MNIST/SugarCREPE sections are the evidence base |
+| `docs/logs/coling_run_log.md` | chronological SVO/ARO wave log | log; many withdrawn numbers |
+| `docs/plans/coling_experiment_plan.md` | the Wave A/B/C plan | historical |
+| `docs/plans/acl_paper_plan.md` | earlier 5-page framing | superseded |
+| `docs/plans/paper_experiments_plan.md` | Step 1–5 plan; 774 lines, uncommitted | historical, contains withdrawn numbers |
+| `docs/logs/svo_experiments.md`, `docs/logs/discoclip_reproduction.md` | reproduction campaign (Sep 2026) | historical; evidence for the split-leakage finding |
+| `docs/logs/ttn_cifar_experiments.md` | CIFAR trainability ablations (3.5k lines) | evidence for the B1 feature-map claim |
+| `docs/analysis/clevr_clip_vs_tree.md` | C8/C9 results | high |
+| `docs/logs/coco_experiments.md`, `HARD_NEG_PI_SWEEP_PLAN.md` (not in tree) | COCO line | out of scope |
+| `docs/legacy/llm/*.md` | the quantum/COCO era: spec, research_log, thesis_outline, data-release brief | historical; `docs/legacy/llm/agent_brief.md` is about a *different* COCO data release |
+| `paper/thesis/main.tex`, `main-handrolled.tex`, `THESIS_CORRECTIONS.md` | the MSc thesis (Aug 2026) | `main-handrolled.tex` is newer (24 Aug). Quantum-heavy; predates the DisCoCLIP comparison |
+| `paper/submissions/coling2027/` | the desk-rejected paper, frozen | as submitted |
+| `paper/next/` | working draft, split into sections/ and tables/ | current paper source |
+| `paper/claims.md` | each paper number → job id → source | audit of 2026-12-23 |
 
 ---
 
@@ -218,5 +220,5 @@ Lint: `ruff` (line length 120, rules E/F/I), `.pre-commit-config.yaml`. `depreca
 ## 10. Git state (2026-12-23)
 
 Branch `thesis/quantum-image-tower`. Last commit 2026-09-24. Since then, ~10 modified files and a large set of untracked
-planning docs, scripts, `coling/` and `writeup/` build artefacts are **uncommitted**. Nothing has been committed or pushed
-this session. Ask the user before committing; `writeup/*.aux/.bbl/.pdf` and `_minted/` should be gitignored, not committed.
+planning docs, scripts, `paper/submissions/coling2027/` and `paper/thesis/` build artefacts are **uncommitted**. Nothing has been committed or pushed
+this session. Ask the user before committing; `paper/thesis/*.aux/.bbl/.pdf` and `_minted/` should be gitignored, not committed.

@@ -1,7 +1,7 @@
 """
 Ancilla/Channel-Based Quantum Residual Connections for the QTTN Image Tower.
 
-Tests Methods 3-5 from llm/quantum_investigation_roadmap.md Section 5
+Tests Methods 3-5 from docs/legacy/llm/quantum_investigation_roadmap.md Section 5
 ("Quantum-Native Residual Connections") against a plain baseline. Methods 1-2
 (data re-uploading, near-identity init) were tested separately and found to
 trade expressivity for noise fragility (re-uploading) or do nothing

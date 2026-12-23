@@ -2,7 +2,7 @@
 
 **Format**: long-form report / paper-style, ~30–40 pages excluding appendices.
 **Status**: draft structure, updated 2026-08-05 to include Task C7. Research phase closed except the C6 quantum seed array.
-**Sources**: `llm/research_log.md`, `llm/quantum_investigation_roadmap.md`, `llm/quantum_implementation_plan.md`, `COCO_EXPERIMENTS.md`.
+**Sources**: `docs/legacy/llm/research_log.md`, `docs/legacy/llm/quantum_investigation_roadmap.md`, `docs/legacy/llm/quantum_implementation_plan.md`, `docs/logs/coco_experiments.md`.
 
 ---
 
@@ -18,7 +18,7 @@
 
 Part II is the bulk and the contribution. Part I builds the object; Part III places it in the system it was built for.
 
-> **⚠️ SCOPE DECISION (2026-08-04, provisional): COCO retrieval is OUT; ARO is the only Part III evaluation.** The COCO runs are logged in `COCO_EXPERIMENTS.md` but never produced above-random retrieval, so leaning on them weakens the document. Part III evaluates the two-tower model **on compositionality alone**, which is also the property the whole thesis is about. This may be revisited; if COCO returns, it slots in as a §III.2 retrieval subsection and the negative-results table in §III.3.2 expands back (see Appendix C).
+> **⚠️ SCOPE DECISION (2026-08-04, provisional): COCO retrieval is OUT; ARO is the only Part III evaluation.** The COCO runs are logged in `docs/logs/coco_experiments.md` but never produced above-random retrieval, so leaning on them weakens the document. Part III evaluates the two-tower model **on compositionality alone**, which is also the property the whole thesis is about. This may be revisited; if COCO returns, it slots in as a §III.2 retrieval subsection and the negative-results table in §III.3.2 expands back (see Appendix C).
 
 > **⚠️ STRUCTURAL UPDATE (2026-08-05): Task C7 changes how Part II ends.** C6 established that tensor networks bind but not better than an MLP, which left the project's central claim — that frozen CLIP fails on compositional tasks where our model succeeds — without a mechanism. **C7 supplies it from the other side**: frozen CLIP's embedding geometry is 13× less sensitive to a compositional swap than to a content change, on the same composites where a 683-parameter MLP scores 94.6%. So Part II now ends on a positive result, and §II.6 is new.
 

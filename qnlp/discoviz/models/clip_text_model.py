@@ -1,5 +1,5 @@
 """
-Frozen CLIP text tower — PAPER_EXPERIMENTS_PLAN.md's M3, which isolates the
+Frozen CLIP text tower — docs/plans/paper_experiments_plan.md's M3, which isolates the
 image tower (TTN) against a strong text encoder, mirroring how M1 isolates
 the text tower (DisCoCat/TTN) against a strong image encoder (frozen CLIP).
 
@@ -74,7 +74,7 @@ def build_text_model(
     non_linear_contractions: bool = False,
     use_weight_norm: bool = True,
 ) -> nn.Module:
-    """PAPER_EXPERIMENTS_PLAN.md's M3 selector. `symbols`/`sizes` are ignored
+    """docs/plans/paper_experiments_plan.md's M3 selector. `symbols`/`sizes` are ignored
     (and may be empty) when text_backbone == "clip" -- CLIP has no fixed
     vocabulary, so the caller's usual collect_symbol_sizes() step is
     harmless dead work for M3, not an error."""

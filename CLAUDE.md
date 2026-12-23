@@ -14,30 +14,42 @@ recorded anywhere in the repo — ask the user. The next venue is not yet decide
 1. This file.
 2. `docs/PROJECT_CONTEXT.md` — what the models are, what was measured, what is closed, where the code is.
 3. `docs/PAPER_STATE.md` — what the paper claims, where each number comes from, known problems, what to do next.
-4. `COLING_RESULTS_STATUS.md` — **source of truth for every citable number.**
-5. `CLUSTER_RUNBOOK.md` — before touching the cluster.
+4. `docs/RESULTS.md` — **source of truth for every citable number.**
+5. `docs/CLUSTER_RUNBOOK.md` — before touching the cluster.
 
 Everything else is a log or a plan. Look in `docs/PROJECT_CONTEXT.md` §8 for the document map and
-which ones are stale. **Do not quote numbers from chronological logs** (`COLING_RUN_LOG.md`,
-`ACL_RESULTS_LOG.md`, `SVO_EXPERIMENTS.md`, `PAPER_EXPERIMENTS_PLAN.md`); they contain withdrawn figures.
+which ones are stale. **Do not quote numbers from chronological logs** (`docs/logs/coling_run_log.md`,
+`docs/logs/acl_results_log.md`, `docs/logs/svo_experiments.md`, `docs/plans/paper_experiments_plan.md`); they contain withdrawn figures.
 
 ## Standing rules (from the user; they were earned by mistakes)
 
 **Workflow**
 - Run Python as `conda run -n qnlp python ...`. The base env lacks torch, polars, lambeq.
-- Paper is written in Overleaf. **Never compile it** (no pdflatex/bibtex/latexmk). Edit `coling/acl_latex.tex`
+- Paper is written in Overleaf. **Never compile it** (no pdflatex/bibtex/latexmk). Edit files under `paper/next/`
   only when the user says "write it". Default is to draft in chat and wait. Never write paper files into the scratchpad.
 - Do not commit or push unless asked. Many files are uncommitted (see `git status`); the last commit is old.
 - New cluster submit scripts are a **verbatim copy** of an existing `scripts/submit_*.sh`
   (`scripts/submit_sugarcrepe_full_prep.sh` is a short template). No condensed env blocks, no heredoc variants.
-- Cluster: SSH goes through `knuckles` (`ssh knuckles 'ssh vic bash -s' < script.sh`). Details and traps in `CLUSTER_RUNBOOK.md`.
+- Cluster: SSH goes through `knuckles` (`ssh knuckles 'ssh vic bash -s' < script.sh`). Details and traps in `docs/CLUSTER_RUNBOOK.md`.
+
+## Repo layout
+
+```
+paper/    Overleaf projects, each self-contained and uploadable as a zip (see paper/README.md)
+  next/ working draft (sections/, tables/, figures/)   submissions/ frozen as-submitted   thesis/   claims.md
+docs/     RESULTS.md (numbers), CLUSTER_RUNBOOK.md, PROJECT_CONTEXT.md, PAPER_STATE.md, README.md (index)
+  logs/ (chronological; never quote)   plans/ (historical)   analysis/   legacy/llm/ (quantum/COCO era)
+qnlp/     code      scripts/  SGE submit scripts      data/ results/ (mostly gitignored)
+```
+
+Every number in `paper/next/` must have a row in `paper/claims.md`. Paper projects must not reference `../`.
 
 **Chat with the user**
 - Be concise and factual. Lead with the answer or finding. No filler, no recaps of what the user already knows, no speculation presented as fact.
 - Mark anything unverified as unverified. Ask only when blocked on a decision that is the user's to make.
 
 **LaTeX and paper prose**
-- Match the user's own writing style. Before drafting, read their existing prose in `coling/acl_latex.tex` (and `writeup/main-handrolled.tex` for longer-form) and imitate it: sentence length, vocabulary, how claims are introduced, citation habits (`\citep`), and number formatting (e.g. `7.6\%`, `$\otimes$` for tower pairs).
+- Match the user's own writing style. Before drafting, read their existing prose in `paper/next/sections/` (and `paper/thesis/main-handrolled.tex` for longer-form) and imitate it: sentence length, vocabulary, how claims are introduced, citation habits (`\citep`), and number formatting (e.g. `7.6\%`, `$\otimes$` for tower pairs).
 - Do not impose a house style of your own. If unsure how the user would phrase something, show a short draft in chat first.
 
 **Writing**
@@ -68,5 +80,5 @@ and is not in the repo. The rules above are the repo-visible copy. If you learn 
 
 ## Keeping this documentation alive
 
-When a result lands: update `COLING_RESULTS_STATUS.md` (numbers) and the "Current state" block at the top of
+When a result lands: update `docs/RESULTS.md` (numbers) and the "Current state" block at the top of
 `docs/PAPER_STATE.md`. When a decision is made: add it to the rules above. Date every entry.

@@ -1,5 +1,5 @@
 """
-PAPER_EXPERIMENTS_PLAN.md's Step 2, phase 1: measure how much of Winoground
+docs/plans/paper_experiments_plan.md's Step 2, phase 1: measure how much of Winoground
 is reachable with ARO's trained vocabulary, and classify every pair.
 
 A word is "covered" only if BOTH its base word AND its exact CCG-type
@@ -12,7 +12,7 @@ full Symbol, not by word alone). Three outcomes per blocking word:
 - covered: (word, type) already in ARO's vocabulary.
 - type_mismatch: the WORD exists in ARO's vocabulary under some type(s),
   but never under this exact type -- e.g. a noun usage of a word ARO only
-  ever saw as a verb. Per PAPER_EXPERIMENTS_PLAN.md's D3, these are
+  ever saw as a verb. Per docs/plans/paper_experiments_plan.md's D3, these are
   DROPPED, not repaired: initialising the new-type symbol from the word's
   other-type tensor asserts a word means the same thing regardless of
   grammatical role, which a DisCoCat model denies by construction.

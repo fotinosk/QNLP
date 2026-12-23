@@ -1,12 +1,12 @@
 > **This is a chronological run log, not a results table. It contains figures
 > that were later withdrawn (SVO 91.71, 71.23, 56.64 among them). Do not quote
-> from this file. `COLING_RESULTS_STATUS.md` is the SOURCE OF TRUTH for every
+> from this file. `docs/RESULTS.md` is the SOURCE OF TRUTH for every
 > number that goes in the paper, and lists what is still pending.**
 
 # COLING definitive campaign — run log
 
-Plan: `COLING_EXPERIMENT_PLAN.md`. Earlier exploratory results:
-`ACL_RESULTS_LOG.md`. This file records only the definitive campaign, in order,
+Plan: `docs/plans/coling_experiment_plan.md`. Earlier exploratory results:
+`docs/logs/acl_results_log.md`. This file records only the definitive campaign, in order,
 with job ids.
 
 Targets (DisCoCLIP Compact, their Table 2): SVO-Probes **83.55**, SVO-Swap
@@ -692,7 +692,7 @@ on the mean but unestablished and its swap is worse. All checkpoints distinct.
 image_as_anchor 73.58 +/- 0.49 / 79.65 +/- 8.76; trilinear_gated 72.80 +/- 0.12
 / 78.95 +/- 7.59; both 73.21 +/- 0.00 / 78.94 +/- 10.04. The single-seed highs
 (swap 89.47, overall 76.68) were seed-42 noise; validation had flagged both.
-No ARO port needed. See COLING_RESULTS_STATUS.md 1g for the full change table.
+No ARO port needed. See docs/RESULTS.md 1g for the full change table.
 
 ### Negative-image resampling: ruled out (2026-10-09, jobs 7500992-7501001)
 Mined role-level hard negatives (captions differing in exactly one role), 99.9%

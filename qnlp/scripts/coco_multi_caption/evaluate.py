@@ -48,7 +48,7 @@ ARO_MANIFEST = constants.atlases_path / "aro" / "data_manifest.parquet"
 
 
 def _pair_compiled_columns() -> list[tuple]:
-    """PAPER_EXPERIMENTS_PLAN.md's M3-aware compiled_columns for a true/false
+    """docs/plans/paper_experiments_plan.md's M3-aware compiled_columns for a true/false
     caption pair (ARO, SugarCREPE, SVO-Swap all share this shape)."""
     return [
         caption_compiled_columns("true_diagram", "true_symbols", "true_processed_text", "true_caption", "true_path"),
@@ -63,7 +63,7 @@ def _svo_probes_compiled_columns() -> list[tuple]:
 
 
 def _known_symbols(model: ContrastiveVLM) -> set | None:
-    """None means "no fixed vocabulary" (PAPER_EXPERIMENTS_PLAN.md's M3:
+    """None means "no fixed vocabulary" (docs/plans/paper_experiments_plan.md's M3:
     frozen CLIP text) -- every caller's OOV filter should treat every row
     as valid in that case, since sym2weight-style membership doesn't apply
     to a model that can embed any string."""

@@ -1,0 +1,55 @@
+\section{Introduction}
+\label{sec:intro}
+
+In order to align images with text, contrastive vision--language models  (VLMs) such as OpenAI's CLIP \citep{radford2021learning} use transformers to encode  images and text into a shared latent space and compare their vicinity by cosine similarity. Neither the text or the image transformer takes the semantic structure of its inputs into account,  making VLMs  act similar to bag-of-word models, with the difference that  structure is expected to emerge from training on a large quantity of  data including benchmark-dependent hard negatives. A set of compositional benchmarks has thus emerged showcasing this weakness: ARO \citep{yuksekgonul2023when}, SVO-Probes  \citep{hendricks2021probing}, SugarCrepe \citep{hsieh2023sugarcrepe} and Winoground \citep{thrush2022winoground}.
+
+% A theory emerging from many body physics called \emph{tensor networks} offer a different route GIVE REFERENCES ON GENERAL APPLICATIONS OF TENSOR NETWORKS TO DATA, E.G. BOTH TEXT AND IMAGES. It constitutes of a set of \emph{tensors} and a series of \emph{tensor contractions} that composes them, according to a specific \emph{layout}. Tensors are higher order vectors, they can also be thought of multilinear maps.  Individual tensors encode the meaning of individual entities, based on their  roles. Tensor contractions model the interactions between them by composing the tensors with each other according to a given layout. Two major  layouts are tensor tensor trains, where the interactions form a sequence  and tensor trees, where the interactions form a hierarchy.
+%Wired to follow the structure of their input, they compose by construction: which parts combine, and in what order, is set by the architecture rather than learned from data.
+
+A theory called \emph{tensor networks} \citep{white1992dmrg,orus2014practical}  offers a different route.
+ Although structurally distinct from neural networks, tensor networks possess immense expressive power as universal approximators, offering the unique advantage of exact mathematical interpretability and highly efficient parameterization when modeling complex, hierarchically structured data. \citep{cohen2016expressive,stoudenmire2016}.  They consists of a set of
+\emph{tensors} and a series of \emph{tensor contractions} performed
+according to a specific \emph{network layout}. Tensors are higher order vectors; in finite dimensions they are equivalent to multilinear maps. Individual tensors encode the meaning of individual entities. Tensor contractions model the interactions between these entities by composing the tensors with each other according to a given layout. The two oft-used tensor network layouts are tensor trains
+\citep{oseledets2011tt}, where the interactions are performed in a sequence, and tensor
+trees \citep{shi2006tree}, where the interactions form a hierarchy.
+%
+Tensor networks have
+been applied to a wide range of applications, from compressing neural networks
+\citep{novikov2015tensorizing} and  transformer attention
+\citep{ma2019tensorized}, to images classification \citep{stoudenmire2016}, to term and
+document meaning in retrieval \citep{zhang2018quantum}, to molecular
+electronic structure \citep{chan2002dmrg}.
+%, and to simulating quantum circuits
+\citep{markov2008simulating,pan2022sycamore}.
+% motivate that TN have a varied range of application, such as word, sentence and document meaning - no structure. Langugate, image, and other (biology, etc). Find well cited ones.
+
+
+Compositional Distributional Semantics (DisCoCat) \citep{discocat,Grefenstette2013,MaillardClarkGrefenstette2014,Grefenstette2013} takes advantage of tensor network theory for natural language processing. Herein,  each word is a tensor whose shape is set by its grammatical type, e.g. a noun is a rank-1 tensor (i.e. a vector), an adjective a rank-2 tensor (i.e. a matrix), and a transitive verb a rank-3 tensor (i.e. a cube).  A sentence is formed by contracting the tensors of  words according to the hierarchal layout of the  CCG parse tree  of the sentence \citep{steedman2000}. DisCoCat focuses on text-only tasks such as similarity, disambiguation and inference \cite{Kartsaklisetal2014,Sadrzadehetal2018,wijnholds2020}. More recently, a VLM model called DisCoCLIP \citep{discoclip} uses this framework for vision--language modelling,  by effectively replacing CLIP's text transformer with a DisCoCat model and achieves better results on ARO and SVO-Probes.
+
+DisCoCLIP does not consider the image structure and images  are still encoded by a pretrained transformer. On the other hand, tensor networks are also established image models\citep{stoudenmire2016,ttn_images}. They  classify images by contracting local pixel features. In a tensor train, this is over a sequence, in a tensor tree,  over a quadtree of neighbouring regions level by level according to the geometry of the image.
+
+In this paper, we build a vision--language model in which both text and images are modelled by tensor networks. Text is contracted according its CCG parse, as in DisCoCLIP%\footnote{More specifically, in this paper we focus on the Compact structure of DisCoCLIP which has shown the best results};
+images are contracted along their spatial quadtree. The two systems are trained jointly from scratch with a contrastive objective. On its own, the image tensor model reaches 98.9\% on MNIST\cite{lecun1998gradient}  and outperforms  CLIP features on CLEVR \cite{johnson2017clevr}. When trained on vision--language benchmarks,  it outperforms DisCoCLIP on ARO by 7.6 points on attribution and 4.6 on relation. On SVO-Probes dataset newly introduced in\cite{discoclip},  it trails DisCoCLIP due to training from scratch and a small training size  (5,286 for SVO-Probes vs 32,000 for ARO).
+
+% Our contributions are:
+% % list takes more room than it needs.
+% \begin{itemize}
+%   \item A fully tensorial vision--language model, pairing a grammar-guided
+%         text network with a quadtree tree tensor network over images, trained
+%         jointly from scratch.
+%   \item An evaluation of the image tower in isolation against frozen CLIP
+%         features. This involves: MNIST classification, and CLEVR
+%         \citep{johnson2017clevr} attribute, spatial
+%         relation and attribute--position binding probes with a patch-shuffled
+%         control.
+%   \item An investigation of how far frozen CLIP's image embedding moves when the
+%         objects in a scene are rearranged rather than replaced, probing the
+%         arrangement information a frozen vision tower makes available.
+%   \item An evaluation of the full model on DisCoCLIP's own data and splits,
+%         on ARO \citep{yuksekgonul2023when} and SVO-Probes
+%         \citep{hendricks2021probing}, with each tower swapped for its CLIP
+%         counterpart to isolate where the behaviour originates.
+%   \item A diagnosis of the SVO-Probes shortfall: embedding-spread and
+%         caption-swap diagnostics establish that the image tower is not
+%         collapsed, while sweeps over contraction rank, rule out capacity and the objective, pointing to training-set size instead.
+% \end{itemize}

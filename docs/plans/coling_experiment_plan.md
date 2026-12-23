@@ -1,7 +1,7 @@
 # Final experiment plan — COLING short paper
 
 **Status:** proposed 2026-10-07. This is the definitive run; everything before it
-becomes appendix or is discarded. Results land in `ACL_RESULTS_LOG.md`.
+becomes appendix or is discarded. Results land in `docs/logs/acl_results_log.md`.
 
 **Principle:** every number must be directly comparable to the DisCoCLIP paper.
 Their protocol is the reference frame. Our changes are introduced as one labelled

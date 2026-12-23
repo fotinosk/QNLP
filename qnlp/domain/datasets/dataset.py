@@ -92,7 +92,7 @@ class VLMDataset(Dataset):
 
         # Bundle compiled (diagram, symbols[, path]) tuples, or (2-tuple form)
         # pass a raw column through verbatim under a renamed key -- used by
-        # PAPER_EXPERIMENTS_PLAN.md's M3 (frozen CLIP text has no diagram/
+        # docs/plans/paper_experiments_plan.md's M3 (frozen CLIP text has no diagram/
         # symbols at all, just the raw caption string).
         for spec in self.compiled_columns:
             if len(spec) == 2:

@@ -1,10 +1,10 @@
 """
-PAPER_EXPERIMENTS_PLAN.md's Step 5: construct an SVO split whose measured
+docs/plans/paper_experiments_plan.md's Step 5: construct an SVO split whose measured
 train/test overlap matches the reference DisCoCLIP paper's own split
 (~39.6% of test positive images, ~39.4% of test (caption, image) pairs also
 appear in train), rather than either of our two existing splits (`grouped`:
 0% overlap, too strict; `row`: ~86% overlap, too leaky -- see
-PAPER_EXPERIMENTS_PLAN.md's Step 5 "What the difference actually is").
+docs/plans/paper_experiments_plan.md's Step 5 "What the difference actually is").
 
 Starts from the existing strict grouped, threshold-150 split
 (svo_{train,val,test}_probes_thresh150_lemmafix.parquet -- zero image
@@ -36,7 +36,7 @@ logger = setup_logger(log_name="svo_overlap_matched_split")
 
 BASE_SUFFIX = "_thresh150_lemmafix"
 OUT_SUFFIX = "_thresh150_overlapmatched"
-TARGET_OVERLAP_FRAC = 0.396  # PAPER_EXPERIMENTS_PLAN.md Step 5: reference's measured 39.6%
+TARGET_OVERLAP_FRAC = 0.396  # docs/plans/paper_experiments_plan.md Step 5: reference's measured 39.6%
 SEED = 42
 
 

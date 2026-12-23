@@ -1,0 +1,45 @@
+# Claims ledger
+
+One row per number or claim in `next/`. Source of truth for the numbers is `docs/RESULTS.md`; this file
+maps each paper cell to its job id and file. **Status** is `ok`, `decision` (user must choose), or `unverified`.
+Audit date 2026-12-23. Problems are explained in `docs/PAPER_STATE.md` §3.
+
+## Vision–language (`tables/vl.tex`, `tables/svo_subsets.tex`)
+
+| cell | value in draft | source | status |
+|---|---|---|---|
+| TTN⊗DisCoCat ARO attr / rel | 77.63 / 60.41 | single seed 42; 3-seed mean 74.75 / 60.00; same-seed rerun job 7500274: 76.70 / 57.89 | decision |
+| TTN⊗DisCoCat SVO overall / swap | 74.30 / 85.26 | job 7501001, seed 42, does not replicate (3-seed config mean 73.49 / 81.40). Plain config 3-seed: 73.94±0.23 / 80.35±4.97; seed 43 job 7500282: 74.19 / 84.21 | decision |
+| TTN⊗DisCoCat SVO subj / verb / obj | 72.16 / 72.68 / 78.82 | job 7501001 | decision (follows row above) |
+| TTN⊗CLIP ARO attr / rel | 46.55 / 47.89 | `docs/RESULTS.md` §1 | ok |
+| TTN⊗CLIP SVO overall | 56.31 | stale: final 3-seed 57.65±2.40, swap 45.96±10.11 (`docs/RESULTS.md` §1e) | stale |
+| DisCoCLIP Compact ARO / SVO / swap | 70.01 / 55.81 / 83.55 / 93.68 | published (DisCoCLIP paper) | ok |
+| DisCoCLIP SVO subsets | 80.74 / 82.42 / 87.79 | published | ok |
+| CLIP, OpenCLIP rows | 61.00 / 51.53 / 82.36; 59.13 / 50.71 / 85.71 | copied from DisCoCLIP paper, not in repo | unverified |
+
+## Vision (`tables/vision.tex`, `sections/image_tasks.tex`)
+
+| cell | value | source | status |
+|---|---|---|---|
+| CLEVR TTN vs frozen CLIP, 5 seeds | colour 92.2/89.5, shape 48.6/77.0, material 63.7/85.6, size 97.8/97.7, relation 63.6/53.5 | `qnlp/image_tower/classification/quantum/results/c9_bigger_tree.json`, `c8_clip_probe.json`; `docs/analysis/clevr_clip_vs_tree.md` | ok |
+| TTN parameters | 1,247 (attributes), 1,148 (relation) | same | ok |
+| Binding probe | 93.2; shuffled 49.3 | thesis only, no results file | unverified |
+| MNIST TTN / frozen CLIP | 98.9 / 89.0; cosine 0.001 / 0.94 | jobs 7491351–53; `docs/logs/acl_results_log.md` | ok (not parameter-matched) |
+| CIFAR-10 | 97.2 MNIST learned embedding, 15.7 CIFAR; 51.7 with fixed map | `docs/logs/ttn_cifar_experiments.md` | ok |
+
+## Discussion
+
+| claim | source | status |
+|---|---|---|
+| gated GELU +2.5 attr / +0.7 rel | thesis, "Non-Linear Contractions" (77.65→80.13, 59.78→60.44) | unverified (no results file) |
+| CLIP embedding 13× less sensitive to rearrangement (0.0654 vs 0.0050) | `qnlp/image_tower/classification/clevr/run_c7_clip_geometry.py` | sentence is garbled in draft |
+| ARO image-blind (68.60 → 68.62, cosine 1.0000) | `qnlp/discoviz/diagnostic/image_ablation.py`; `docs/RESULTS.md` §1 | not yet in draft |
+| frozen random tower 69.58 / 60.30 vs trained 77.63 / 60.41 | jobs 7491356, 7495277 | not yet in draft |
+| SVO grounded: caption swap 72.08 → 51.95, image cosine 0.03 vs 0.73 | `docs/RESULTS.md` §1; ablation is a 512-row sample | not yet in draft |
+
+## Appendix (`tables/hparams.tex`)
+
+| cell | value in draft | correct value | status |
+|---|---|---|---|
+| SVO image lr / batch | 1e-3 / 128 | 3e-4 / 64 (`docs/RESULTS.md` §1b) | wrong |
+| ARO column | batch 128, image lr 5e-5, triplet 40,000 | matches `aro_contrastive/config.py` defaults; confirm in the run log | unverified |

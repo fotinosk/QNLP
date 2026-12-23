@@ -1,6 +1,6 @@
 """
 Structured scoring heads for ContrastiveVLM — Routes B and A from
-TTN_CIFAR_EXPERIMENTS.md's "Implementation spec: Routes N, B, A".
+docs/logs/ttn_cifar_experiments.md's "Implementation spec: Routes N, B, A".
 
 Both replace the default pooled-vector cosine comparison with a comparison
 that keeps image regions (from TTNImageModel.forward_regions, P1) separate,
@@ -197,7 +197,7 @@ class GatedResidualTrilinearScoreHead(TrilinearScoreHead):
     B1 (plain TrilinearScoreHead) *replaced* the cosine comparison outright,
     discarding the 0.5323 baseline behaviour instead of building on it — a
     real result (SVO-Probes 0.5168) diagnosed as memorising an absolute
-    region index (see TTN_CIFAR_EXPERIMENTS.md's "Route B variations").
+    region index (see docs/logs/ttn_cifar_experiments.md's "Route B variations").
     Every change that has worked in this project has instead been a strict
     generalisation of the working model, gate-initialised to recover it
     exactly (A1's isometric init, B1's opt-in flag, Route N's gate-init-0).

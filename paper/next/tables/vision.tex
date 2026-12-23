@@ -1,0 +1,20 @@
+\begin{table}[t]
+  \centering
+  \small
+  \begin{tabular}{lccc}
+    \toprule
+    task             & TTN            & CLIP (frozen)  & floor \\
+    \midrule
+    colour           & \textbf{92.2}  & 89.5           & 15.2 \\
+    shape            & 48.6           & \textbf{77.0}  & 35.4 \\
+    material         & 63.7           & \textbf{85.6}  & 50.2 \\
+    size             & \textbf{97.8}  & 97.7           & 50.6 \\
+    \quad parameters & 1,247          & 87M            &      \\
+    \midrule
+    relation         & \textbf{63.6}  & 53.5           & 26.6 \\
+    \quad parameters & 1,148          & 87M            &      \\
+    \bottomrule
+  \end{tabular}
+  \caption{CLEVR accuracy. The floor is the majority class. CLIP's parameters are pretrained and frozen with only its readout heads are trained.}
+  \label{tab:vision}
+\end{table}

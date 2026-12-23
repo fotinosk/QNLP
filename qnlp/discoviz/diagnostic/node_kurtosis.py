@@ -1,5 +1,5 @@
 """
-NODE_ARCHITECTURE_PLAN.md's prerequisite measurement (no cluster job):
+docs/plans/node_architecture_plan.md's prerequisite measurement (no cluster job):
 excess kurtosis of `merged` (the 4-way Hadamard product inside
 CPQuadRankLayer.forward), per layer, on a trained checkpoint.
 

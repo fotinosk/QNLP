@@ -4,13 +4,13 @@
 
 | Document | Purpose |
 |---|---|
-| `llm/spec.md` | Full architecture specification and design decisions |
-| `llm/context.md` | Codebase layout, implementation status, active vs legacy directories |
-| `llm/model_evolution.md` | Complete history of every model version (v1–v7+) with results |
-| `llm/next_steps.md` | Prioritised list of future work |
-| `llm/improvements.md` | Recent fixes and incremental improvements |
+| `docs/legacy/llm/spec.md` | Full architecture specification and design decisions |
+| `docs/legacy/llm/context.md` | Codebase layout, implementation status, active vs legacy directories |
+| `docs/legacy/llm/model_evolution.md` | Complete history of every model version (v1–v7+) with results |
+| `docs/legacy/llm/next_steps.md` | Prioritised list of future work |
+| `docs/legacy/llm/improvements.md` | Recent fixes and incremental improvements |
 
-Read `llm/spec.md` first. Everything in this document assumes you have read it.
+Read `docs/legacy/llm/spec.md` first. Everything in this document assumes you have read it.
 
 ---
 
@@ -252,7 +252,7 @@ captions → EinsumModel → AlignmentHead (Linear → L2Norm) → text_emb [B, 
 - Warmup: `alignment_weight=0.5` for first 5 epochs to push embeddings into same hemisphere, then 0.0
 - Best result so far: ~3.3% hard_neg_accuracy on test (random baseline: 0.2% with B=512)
 
-For a complete history of every architecture change, failure mode, and result, see `llm/model_evolution.md`.
+For a complete history of every architecture change, failure mode, and result, see `docs/legacy/llm/model_evolution.md`.
 
 ---
 

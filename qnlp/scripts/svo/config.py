@@ -22,13 +22,13 @@ class SVOExperimentConfig(BaseSettings):
     # the validated 78% hard_neg_accuracy run.
     use_non_linear_contractions: bool = False
 
-    # DISCOCLIP_REPRODUCTION_PLAN.md's structural comparison: the reference
+    # docs/logs/discoclip_reproduction.md's structural comparison: the reference
     # EinsumModel has no equivalent of this per-symbol Frobenius-norm
     # rescaling at all. Default True preserves every existing run; False
     # matches the reference's unconstrained scaling exactly.
     use_weight_norm: bool = True
 
-    # DISCOCLIP_REPRODUCTION_PLAN.md's line-by-line diff: their (byte-
+    # docs/logs/discoclip_reproduction.md's line-by-line diff: their (byte-
     # identical) InfoNCE is called with images as the anchor/query row;
     # ours has always called it with captions as anchor. Default False
     # preserves every existing run; True reproduces their direction.
@@ -64,7 +64,7 @@ class SVOExperimentConfig(BaseSettings):
     # embedding_dim/bond_dim) to warm-start from, instead of training from
     # random init. Motivation: ARO's own training set (36,585 rows) is ~4x
     # SVO's (~8,600), and the same loss/step design reproduces the documented
-    # legacy ARO result almost exactly (see SVO_EXPERIMENTS.md's "ARO sanity
+    # legacy ARO result almost exactly (see docs/logs/svo_experiments.md's "ARO sanity
     # check") — so a model that has already learned ARO's hard-negative
     # image/text discrimination may need much less of SVO's small training
     # set to adapt, versus learning discrimination from scratch. The
@@ -75,7 +75,7 @@ class SVOExperimentConfig(BaseSettings):
     # disables this and trains from scratch as before.
     pretrained_checkpoint: str | None = None
 
-    # Routes A/B (TTN_CIFAR_EXPERIMENTS.md's "Implementation spec: Routes N,
+    # Routes A/B (docs/logs/ttn_cifar_experiments.md's "Implementation spec: Routes N,
     # B, A", then "Route B variations"). "cosine" (default) reproduces every
     # existing run bit-for-bit — image_head/text_head/ImageContrastiveLoss,
     # no score head at all. All others need P1 (TTNImageModel.forward_regions)
@@ -103,7 +103,7 @@ class SVOExperimentConfig(BaseSettings):
     tie_uv: bool = False
     normalize_terms: bool = False
 
-    # F1/F2 (TTN_CIFAR_EXPERIMENTS.md's "Route B variations" — Orthogonal:
+    # F1/F2 (docs/logs/ttn_cifar_experiments.md's "Route B variations" — Orthogonal:
     # freeze a CIFAR-pretrained image tower). Path to a checkpoint saved by
     # qnlp/discoviz/diagnostic/ttn_supervised_probe.py (a real,
     # image-grounded TTNImageModel backbone, not random init). None trains
@@ -113,7 +113,7 @@ class SVOExperimentConfig(BaseSettings):
     pretrained_image_tower_checkpoint: str | None = None
     freeze_pretrained_image_tower: bool = True
 
-    # DISCOCLIP_REPRODUCTION_PLAN.md's R1: selects which prepare_datasets.py
+    # docs/logs/discoclip_reproduction.md's R1: selects which prepare_datasets.py
     # output variant to train/eval on (see its SVO_PREP_OUTPUT_SUFFIX). ""
     # (default) is the standard threshold-10 pipeline every other experiment
     # in this project uses, untouched.

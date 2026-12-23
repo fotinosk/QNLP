@@ -5,7 +5,7 @@ Task: SVO-Probes benchmark (DeepMind) — a caption paired with a correct
 object. Also SVO-Swap: subject/object-swapped captions for pairs where both
 referents are human/animal, evaluated against the fixed positive image.
 
-Same architecture as the COCO campaign (see `COCO_EXPERIMENTS.md`):
+Same architecture as the COCO campaign (see `docs/logs/coco_experiments.md`):
 DisCoCat/lambeq text encoder (`EinsumModel`), TTN image encoder
 (`TTNImageModel`), symmetric InfoNCE loss, fixed temperature 0.07. Trained
 and evaluated **independently of the COCO pipeline** — own dataset, own
@@ -292,7 +292,7 @@ problem is architectural, not tuning: training so far has only ever used
 plain in-batch InfoNCE, i.e. *zero explicit hard negatives during
 training* despite SVO-Probes being a hard-negative benchmark by
 construction. The legacy ARO pipeline (`qnlp/scripts/aro_contrastive/`,
-78% hard_neg_accuracy reported in `llm/model_evolution.md`) trains directly
+78% hard_neg_accuracy reported in `docs/legacy/llm/model_evolution.md`) trains directly
 on `(anchor, positive, negative)` triples via InfoNCE + a heavily-weighted
 (`triplet_weight=40000`) triplet margin loss — COCO's config was never
 built for this since COCO has no hard negatives.
@@ -714,7 +714,7 @@ overfitting gap present, but nothing like SVO's complete train/val
 divergence (val never stopped tracking train reasonably here).
 **Results (ARO held-out test set, N=8,088), compared against the
 documented per-task targets (attribution 78%, relation 59% — the
-"78% hard_neg_accuracy" figure in `llm/model_evolution.md` is the
+"78% hard_neg_accuracy" figure in `docs/legacy/llm/model_evolution.md` is the
 attribution-task number, not an aggregate; the earlier version of this
 entry incorrectly compared our aggregate against it):**
 
@@ -849,7 +849,7 @@ any loss, any triplet_weight, any capacity, any dataset size. SVO-Probes is
 the first task in this project that requires the image tower to work at
 all — and the rest of the project's history is consistent with it never
 having worked: COCO retrieval was always "zero retrieval"
-(`COCO_EXPERIMENTS.md`), and experiment 17's ARO warm start helped
+(`docs/logs/coco_experiments.md`), and experiment 17's ARO warm start helped
 SVO-**Swap** (caption-side, +8pts) while doing nothing for SVO-Probes
 (image-side).
 
@@ -909,7 +909,7 @@ cannot.
    `TTNImageModel` features for SVO's object/verb class at 64×64. Converts
    "SVO-Probes failed" into a quantified statement about the encoder, and
    connects to the 16×16 training ceiling already documented on the quantum
-   side (`llm/research_log.md`).
+   side (`docs/legacy/llm/research_log.md`).
 3. ✅ Implemented (2026-09-18), launch pending: `qnlp/scripts/svo/run_frozen.py`
    + `scripts/submit_svo_frozen.sh`. Frozen CLIP ViT-B/32 image tower (reuses
    `CLIPImageCache` from `coco_multi_caption/run_frozen.py`, 512-dim, matching
@@ -1118,17 +1118,17 @@ actioned; this replaces the architectural part of item 4):
 Still ruled out, unchanged: wider `bond_dim`, and further sweeps of the
 kind experiments 1-15 already covered.
 
-## Supervised capacity probe (2026-09-18) — ⚠ see TTN_CIFAR_EXPERIMENTS.md correction below
+## Supervised capacity probe (2026-09-18) — ⚠ see docs/logs/ttn_cifar_experiments.md correction below
 
 **Correction (2026-09-18, same day):** the CIFAR-10 result logged in this
 section was measured with `TTNClassifier` reading `TTNImageModel`'s
 **L2-normalised** output before the linear classifier head — a real defect
 (a TN classifier's output magnitude can carry class signal that L2-norm
-discards) caught during `TTN_CIFAR_EXPERIMENTS.md` Stage 0.2 and fixed
+discards) caught during `docs/logs/ttn_cifar_experiments.md` Stage 0.2 and fixed
 there (`TTNImageModel.forward` gained `normalize: bool`, `TTNClassifier`
 now reads the raw pre-norm output). The "decisive" framing below and its
 conclusion should be treated as **provisional pending re-measurement**,
-tracked in `TTN_CIFAR_EXPERIMENTS.md` rather than duplicated here — that
+tracked in `docs/logs/ttn_cifar_experiments.md` rather than duplicated here — that
 document is now the source of truth for the image-tower capacity
 investigation and its follow-up (Stages 0-D). This section is left as the
 original entry for the historical record of when/why the probe was built.

@@ -1,7 +1,7 @@
 # Node architecture plan: four candidates plus DTTN
 
 **Audience: an implementing agent with no prior context.** Self-contained
-except for DTTN, which has its own document (`DTTN_IMPLEMENTATION_GUIDE.md`).
+except for DTTN, which has its own document (`docs/plans/dttn_implementation_guide.md`).
 
 ## Context and baselines
 
@@ -211,7 +211,7 @@ before launching.
 The saving grace is that small-`r`-plus-rich-core is exactly the
 "smaller but more expressive" trade this batch is testing.
 
-## DTTN — see `DTTN_IMPLEMENTATION_GUIDE.md`
+## DTTN — see `docs/plans/dttn_implementation_guide.md`
 
 A separate, validated architecture rather than a node variant: a 4-stage
 stack of Antisymmetric Interaction Modules, fully free of nonlinear

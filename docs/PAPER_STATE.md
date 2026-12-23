@@ -1,31 +1,31 @@
 # Paper state
 
-Audit date: 2026-12-23. Compares `coling/acl_latex.tex` (last edited 2026-10-13) against
-`COLING_RESULTS_STATUS.md` (source of truth, last updated 2026-10-08) and `COLING_SHORT_PAPER_PLAN.md`.
+Audit date: 2026-12-23. Compares `paper/submissions/coling2027/acl_latex.tex` (last edited 2026-10-13) against
+`docs/RESULTS.md` (source of truth, last updated 2026-10-08) and `docs/plans/coling_short_paper_plan.md`.
 Nothing here has been edited in the paper. Every item is a finding for the user to decide on.
 
 ## 1. Current state
 
 - **Submission:** COLING 2027 short paper, desk-rejected. **Reason unknown** (not in the repo; ask the user, and ask what the new target venue, page limit and deadline are).
 - **Title:** *Structure-Informed Vision-Language: Towards a Fully Tensorial Vision Language Model.* Authors: Kyriakides, Sadrzadeh.
-- **Template:** ACL style (`coling/acl.sty`, `[review]` option), 11pt. The last local build `coling/acl_latex.pdf` is 7 pages in total
+- **Template:** ACL style (`paper/submissions/coling2027/acl.sty`, `[review]` option), 11pt. The last local build `paper/submissions/coling2027/acl_latex.pdf` is 7 pages in total
   (body + Limitations + references + appendix; the split is not recoverable without opening it). Whether the body met the 4-page limit is **unverified**.
   Possible desk-reject causes to check against the desk-reject email: length, format/anonymity, a mandatory section, scope. These are hypotheses, not findings.
 - **Sections in the tex:** Intro; Tensors for Text; Tensors for Images; Tensors for Image-Text Alignment; Image-Only Tasks (MNIST, CLEVR, Table 1);
   Vision–Language Tasks (Setup, Results, Tables 2–3); Discussion; Conclusion; Limitations; Appendix (hyperparameters, MNIST, CLEVR, CIFAR).
 - **Writing workflow:** Overleaf. Never compile. Draft in chat, write the file only on "write it".
-- **Bibliography:** `coling/custom.bib` (32 entries cited in the last build).
+- **Bibliography:** `paper/submissions/coling2027/custom.bib` (32 entries cited in the last build).
 
 ## 2. What the paper claims, and the evidence behind each claim
 
 | claim in the paper | evidence | status |
 |---|---|---|
-| TTN reaches 98.9% on MNIST; frozen CLIP + linear probe 89.0% (cosine 0.001 vs 0.94) | `mnist_probe.py`, jobs 7491351–53, `ACL_RESULTS_LOG.md` | solid. Not parameter-matched (7.11M vs 5,130 trainable); the paper does not say so. |
-| CLEVR: TTN beats CLIP on colour, size, **relation (+10)**; loses on shape, material | `CLEVR_CLIP_VS_TREE.md`, `c8/c9_*.json`, 5 seeds | solid for relation. See §3 item 7 on the abstract's wording. |
+| TTN reaches 98.9% on MNIST; frozen CLIP + linear probe 89.0% (cosine 0.001 vs 0.94) | `mnist_probe.py`, jobs 7491351–53, `docs/logs/acl_results_log.md` | solid. Not parameter-matched (7.11M vs 5,130 trainable); the paper does not say so. |
+| CLEVR: TTN beats CLIP on colour, size, **relation (+10)**; loses on shape, material | `docs/analysis/clevr_clip_vs_tree.md`, `c8/c9_*.json`, 5 seeds | solid for relation. See §3 item 7 on the abstract's wording. |
 | Binding probe 93.2%, 49.3% when patches shuffled | **thesis only**, no results file in the repo | unverifiable from the repo. Confirm it was the `classical_full` tower. |
 | ARO attribution +7.6, relation +4.6 over DisCoCLIP | 77.63/60.41 vs published 70.01/55.81 | single seed. See §3 items 1–2. |
 | SVO trails DisCoCLIP by 9.3 overall and on every subset | 74.30 vs 83.55 | direction solid; the figure is not. See §3 item 3. |
-| CIFAR-10: 97.2% MNIST but 15.7% CIFAR with learned patch embedding; fixed feature map recovers 51.7% | `TTN_CIFAR_EXPERIMENTS.md` | the 15.7 differs from the log's 0.1574 by rounding; fine. |
+| CIFAR-10: 97.2% MNIST but 15.7% CIFAR with learned patch embedding; fixed feature map recovers 51.7% | `docs/logs/ttn_cifar_experiments.md` | the 15.7 differs from the log's 0.1574 by rounding; fine. |
 | Gated GELU adds +2.5 attr / +0.7 rel | thesis, §"Non-Linear Contractions" (77.65→80.13, 59.78→60.44) | from the thesis, not from a results file. Do not take the number from the 10-epoch jobs 7450001–3. |
 
 ## 3. Problems found in the current draft
@@ -46,7 +46,7 @@ Ordered by how much they matter.
 5. **Discussion attributes the ARO gain to the image tower.** "Using the TTN improves results over the CLIP image vectors … adding the TTN improved DisCoCLIP by 7.6%".
    The paper's own evidence says otherwise: a blank image scores the same on ARO (68.60 → 68.62), and ARO cannot compare image towers. The defensible version is the one in
    STATUS §5 / PLAN §4: the grammar tower carries ARO; the trained image tower helps only through training (frozen random tower: 69.58 / 60.30 vs trained 77.63 / 60.41).
-   `COLING_SHORT_PAPER_PLAN.md` §5 lists "any ARO gain attributed to the vision tower" as a claim to avoid.
+   `docs/plans/coling_short_paper_plan.md` §5 lists "any ARO gain attributed to the vision tower" as a claim to avoid.
 6. **Planned content is missing from the draft.** The plan has a Discussion on ARO image-blindness, the frozen-random-tower control and SVO grounding
    (caption swap 72.08 → 51.95; image cosine 0.03 vs 0.73), plus a Table 3 of grounding evidence. The tex Table 3 is the SVO subset breakdown instead.
    The Limitations section lacks the **SVO split-overlap disclosure** (51.6% test-image / 39.4% pair overlap on DisCoCLIP's own release), which the plan marks as mandatory,
@@ -64,7 +64,7 @@ Ordered by how much they matter.
 
 SVO **91.71** (leaky split, 83.9% overlap), **71.23** and **56.64** (checkpoint collision), the SVO-Swap 88.89 from the leaky split,
 `alignment head worth +12.7`, the frozen-both-towers results, any SVO number from jobs 7498302–03, 05–07, 13–18, 7499808–13, 7500246–54.
-Full list: `COLING_RESULTS_STATUS.md` §3.
+Full list: `docs/RESULTS.md` §3.
 
 ## 5. Open questions for the user
 
@@ -74,7 +74,7 @@ Full list: `COLING_RESULTS_STATUS.md` §3.
 4. Is more compute wanted before resubmitting? Candidates: a full-test-set grounding ablation (current numbers are 512-row samples, see §6 item 1), and more ARO/SVO seeds if the headline stays a mean. Figure 1 (two contraction trees side by side) is not drawn yet.
 5. Should the uncommitted work be committed, and on which branch?
 
-## 6. Remaining work from the plan that is still open (`COLING_SHORT_PAPER_PLAN.md` §7)
+## 6. Remaining work from the plan that is still open (`docs/plans/coling_short_paper_plan.md` §7)
 
 1. Ablation numbers are 512-row samples while Table 2 is full-test. Re-run on all rows or label as sampled.
 2. Overlap denominators: 51.6% (STATUS) vs 39.6% (plan table). Decide and cite once.

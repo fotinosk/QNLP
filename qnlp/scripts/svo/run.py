@@ -104,7 +104,7 @@ def _warm_start_from_aro(text_model: EinsumModel, image_model: torch.nn.Module, 
 
 
 def _load_pretrained_image_tower(image_model: torch.nn.Module, checkpoint_path: str, freeze: bool, device) -> None:
-    """F1/F2 (TTN_CIFAR_EXPERIMENTS.md's "Route B variations" — Orthogonal:
+    """F1/F2 (docs/logs/ttn_cifar_experiments.md's "Route B variations" — Orthogonal:
     freeze a CIFAR-pretrained image tower). SVO has ~8,600 training rows
     against a ~2.3M-parameter image tower — most of B1's memorisation
     capacity is plausibly in the backbone, not the ~8K-parameter score
@@ -149,7 +149,7 @@ def _load_pretrained_image_tower(image_model: torch.nn.Module, checkpoint_path: 
 
 
 def _build_score_head(cfg: SVOExperimentConfig, image_model: torch.nn.Module) -> ScoreHead | None:
-    """Routes A/B (TTN_CIFAR_EXPERIMENTS.md). None reproduces every existing
+    """Routes A/B (docs/logs/ttn_cifar_experiments.md). None reproduces every existing
     run bit-for-bit (cosine head, ImageContrastiveLoss)."""
     if cfg.score_head == "cosine":
         return None
@@ -231,7 +231,7 @@ def run():
     size = image_model_hyperparams.image_size
     # Train/val previously used the IDENTICAL transform (no augmentation at all) — a
     # real gap, not a deliberate legacy-matching choice: ARO's own image tower never
-    # needed to learn anything (see SVO_EXPERIMENTS.md's "image tower is the
+    # needed to learn anything (see docs/logs/svo_experiments.md's "image tower is the
     # bottleneck" finding), so its transform was never a validated reference either
     # way. RandomResizedCrop handles SVO's widely varying native image sizes
     # (173x160 to 1067x900+) directly, forcing the tower to learn features robust to

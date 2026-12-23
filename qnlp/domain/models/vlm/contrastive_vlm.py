@@ -91,7 +91,7 @@ class ContrastiveVLM(nn.Module):
             head_cls = MLPProjectionHead if use_mlp_head else AlignmentHead
         self.image_head = head_cls(embedding_dim)
         self.text_head = head_cls(embedding_dim)
-        # Routes A/B (TTN_CIFAR_EXPERIMENTS.md): a structured score head that
+        # Routes A/B (docs/logs/ttn_cifar_experiments.md): a structured score head that
         # replaces the pooled-vector cosine comparison. None (default) keeps
         # every existing SVO/ARO/COCO run bit-for-bit unchanged — image_head/
         # text_head/cosine stay the whole story in that case.

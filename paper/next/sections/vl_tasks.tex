@@ -1,0 +1,88 @@
+\section{Vision--Language Tasks}
+\label{sec:vl-tasks}
+
+The image tower is scaled up for vision--language images, which are larger
+than the image-only ones of \S\ref{sec:image-tasks}, and three components are
+added. The learned leaf embedding is replaced by the fixed local feature map
+of \citet{stoudenmire2016},
+$\phi(v) = (\cos\frac{\pi v}{2}, \sin\frac{\pi v}{2})$ for each pixel value
+$v \in [0,1]$. A gated positional embedding is added to the leaves, to
+supplement the position implied by the wiring, which in a deeper tree must
+survive more merges. The root then passes through a linear map into the shared
+space. Depths, dimensions and optimiser settings are given in
+Appendix~\ref{app:hparams}.
+
+\paragraph{Setup.}
+We evaluate on ARO \citep{yuksekgonul2023when} and  SVO-Probes
+\citep{hendricks2021probing} using DisCoCLIP's data and splits. ARO pairs a true caption
+with a hard negative that permutes it, either an attribute binding (``a red
+door and a blue wall'' against ``a blue door and a red wall'') or a relation
+(``a horse eating grass'' against ``grass eating a horse''). SVO-Probes reverses the roles: each caption
+comes with two images, one matching and one whose subject, verb or object
+differs, and the model must pick the matching image.
+%SVO-Swap is a 95-item caption-side set built from the same rows.
+
+\paragraph{Results.}
+With no pretrained parameters, the fully tensorial model is ahead of
+DisCoCLIP on both ARO subsets, by 7.6 points on attribution, and ahead of both
+zero-shot CLIP variants (Table~\ref{tab:vl}). On SVO-Probes it trails
+DisCoCLIP by 9.3 points overall and on every subset.
+%The two benchmarks therefore place the same model on opposite sides of its baseline, and \S\ref{sec:discussion} discusses why.
+
+\input{tables/vl}
+
+\input{tables/svo_subsets}
+
+% \section{Discussion}
+% \label{sec:discussion}
+
+% No part of this model is pretrained, that is a trade-off. It allows for representation that is shaped by the task: on MNIST our
+% tower's embeddings stay near-orthogonal where frozen CLIP's are almost
+% collinear (\S\ref{sec:image-tasks}). What it costs is that neither tower
+% has a space to map into at the start.
+
+% \paragraph{The source of the ARO gain.}
+% Replacing only the text tower with CLIP's text encoder, and leaving the image
+% tower and the training setup untouched, costs 31.1 points of ARO attribution
+% and puts the model below chance on both subsets (Table~\ref{tab:vl})
+% %; the same model sits at chance on SVO-Swap.
+% Most of the measured gain is therefore
+% attributable to contracting the caption along its parse. The image side
+% contributes something a frozen encoder cannot represent at all: on two-object
+% composites, CLIP's image embedding moves $0.0654$ when the objects in a scene
+% are replaced but only $0.0050$ when the same objects are rearranged, a factor
+% of thirteen, so arrangement is largely absent from the representation
+% DisCoCLIP's text model receives. Our tower separates the arrangements that
+% CLIP's metric does not (\S\ref{sec:image-tasks}).
+
+% \paragraph{The SVO-Probes shortfall.}
+% The shortfall is not a failure of the image tower to represent anything. Its
+% image embeddings stay near-orthogonal on this benchmark, at a mean pairwise
+% cosine of $0.034$, and replacing each caption with one from another test item
+% drops accuracy to chance, so the decision does rest on a caption--image
+% pair rather than on either input alone. Capacity is not the constraint
+% either: sweeping the CP rank over 32, 64 and 128 lowered validation accuracy.
+% Nor is it the hard-negative. The best triplet weight is
+% $\lambda = 0$, so penalising a negative that scores within $\alpha$ of the
+% positive does not help here, and DisCoCLIP reports the same for SVO-Probes. This means that we are effectively not using the hard-negatives. On ARO the best weight is non-zero, pointing to a learning asymmetry in the two tasks.
+% The subset pattern, meanwhile, is the same for
+% every model: object negatives are the easiest, ours scoring 78.8 on them
+% against 72.2 for subjects and 72.7 for verbs, and Compact 87.8 against 80.7
+% and 82.4 (Table~\ref{tab:svo-subsets}), so the object appears to be the most
+% visually salient of the three roles.
+
+% \paragraph{The cost of training both towers.}
+% DisCoCLIP freezes its image encoder, so its text tower has a fixed target, it
+% only has to map captions into a space that already exists. Both of our towers
+% are trained, so each tower's target moves as the other updates, and the two
+% must agree on a representation while both are still changing. Settling that
+% agreement takes examples, and the two benchmarks differ in that
+% respect: ARO supplies roughly 37k training pairs, SVO-Probes 5,286. The
+% crossover is visible with the text tower held fixed. On ARO, replacing frozen
+% CLIP with our tower on the image side raises attribution from 70.01 to 77.63;
+% on SVO-Probes the same replacement lowers accuracy from 83.55 to 74.30
+% (Table~\ref{tab:vl}). The same substitution helps where there is data to
+% settle the alignment and hurts where there is not, which is what the
+% preceding diagnostics point to: not capacity, not the objective, and not a
+% collapsed image representation, but the number of pairs available to
+% negotiate a shared space.
