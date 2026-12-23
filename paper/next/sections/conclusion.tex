@@ -1,12 +1,12 @@
 \section{Conclusion and Future Directions}
 
-We showed that a vision--language model can be  entirely built from tensor
-networks, with no pretrained parameters, by contracting text along their
-parse trees and images along a spatial relations on a quadtree. On ARO, which supplies roughly 37k
+We showed that a vision--language model can be  entirely built using  tensor
+networks, with no pretrained parameters, by contracting text along its
+parse tree and images along a spatial quadtree. On ARO, which supplies about 37,000
 training pairs, it outperforms a model built on a pretrained vision encoder;
-on SVO-Probes, which supplies 5,286, it does not. This is because training both towers from
+on SVO-Probes, which supplies 5,286 training pairs, it does not. This is because training both towers from
 scratch leaves no fixed target to align against, and settling that alignment
-takes data. Whether this model performs the same on general-purpose data, e.g. MSCoCo remains an open question. Our contraction is multilinear throughout, so making the tree's nodes unitary turns the model into a variational quantum circuit \citep{grant2018hierarchical}. The tower's expressive power grows with its bond dimension, and so does the cost of contracting it classically. On quantum hardware the bond dimension grows exponentially with the number of qubits, which makes it the natural longer-term direction for this architecture.
+takes data. Whether the model retains compositionality and keeps its  performance when trained on general purpose data and retrieval tasks is work in progress. Our contraction is multilinear throughout, so making the tree's nodes unitary turns the model into a variational quantum circuit \citep{grant2018hierarchical}. The tower's expressive power grows with its bond dimension, and so does the cost of contracting it classically. On quantum hardware the bond dimension grows exponentially with the number of qubits, which makes it the natural longer-term direction for this architecture.
 
 % ------------
 \newpage

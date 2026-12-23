@@ -12,7 +12,9 @@ parser produces.
 \paragraph{Image tower.}
 The tree is multilinear, which leaves the leaf embedding as the only layer
 introducing a non-linearity, and that embedding does not transfer across
-tasks. The learned patch embedding reaches 97.2\% on MNIST but near-chance
+tasks. The learned patch embedding (CP rank 32) reaches 97.2\% on MNIST,
+against 98.9\% for the fixed feature map with CP rank 128
+(\S\ref{sec:image-tasks}), but near-chance
 15.7\% on CIFAR-10; replacing it with the fixed local feature map recovers
 CIFAR-10 to 51.7\%. Choosing it is therefore a per-task decision rather than
 something attached to the architecture.

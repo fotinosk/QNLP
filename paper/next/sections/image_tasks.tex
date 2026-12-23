@@ -2,7 +2,7 @@
 \label{sec:image-tasks}
 
 \paragraph{MNIST.}
-We first check that the tensor network image model  is a viable image encoder by evaluating its performance on MNIST: a benchmark containing 70,000 grayscale images of handwritten digits (0-9) used to train and test image classification models.Trained as a
+We first check that the tensor network image model  is a viable image encoder by evaluating its performance on MNIST: a benchmark containing 70,000 grayscale images of handwritten digits (0-9) used to train and test image classification models. Trained as a
 classifier on MNIST \citep{lecun1998gradient}, in the configuration used in
 the vision--language model (\S\ref{sec:vl-model}), our model reaches 98.9\% after
 15 epochs, with near-orthogonal embeddings for different images (mean
@@ -11,7 +11,7 @@ pairwise cosine 0.001). A frozen CLIP ViT-B/32 with a linear probe reached 89.0\
 \paragraph{CLEVR.}
 We then test whether the tree captures relational and compositional
 information, using the image tower on three tasks built from CLEVR
-\citep{johnson2017clevr}: a  benchmark consisting of synthetic 3D scenes and complex compositional questions designed to evaluate the spatial, logical, and relational  reasoning abilities of image models. It has three subsets:   (1) \emph{attributes}, where a  single-object crops with four heads on the shared root predicting colour (8 classes), shape (3), material (2) and size (2),  (2) \emph{Relations}, where a two-object crops labelled left, right, front or behind,  and (3) \emph{Binding}, consisting of composites of one large and one small object, labelled by the side the large object is on.
+\citep{johnson2017clevr}: a  benchmark consisting of synthetic 3D scenes and complex compositional questions designed to evaluate the spatial, logical, and relational  reasoning abilities of image models. It has three subsets:   (1) \emph{attributes}, single-object crops with four heads on the shared root predicting colour (8 classes), shape (3), material (2) and size (2),  (2) \emph{relations}, two-object crops labelled left, right, front or behind,  and (3) \emph{binding}, composites of one large and one small object, labelled by the side the large object is on.
 %Both classes contain the same objects, so the task cannot be solved without binding size to position.
 %We compare our model with trained readout heads on frozen CLIP ViT-B/32 features, which see the same images upsampled to CLIP's input size (Table~\ref{tab:vision}).
 

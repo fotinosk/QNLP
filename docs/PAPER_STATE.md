@@ -38,7 +38,7 @@ Ordered by how much they matter.
    (job 7500282, 74.19 / 84.21, no dataset caveat). The subset numbers (72.16 / 72.68 / 78.82) come from the same single job.
    The paper does not describe the 4× repeated sampling, and the user's style rule says not to mention it.
    **Decision needed from the user before resubmission**: keep, switch to the 3-seed mean, or switch to seed 43.
-2. **The ARO headline is also single-seed.** 77.63 / 60.41 (seed 42). 3-seed mean 74.75 / 60.00. A same-seed re-run gave 76.70 / **57.89**,
+2. **The ARO headline is also single-seed.** 77.63 / 60.41 (seed 42). mean of seeds 43 and 44 74.75 / 60.00 (RESULTS.md labels it 3-seed; `docs/logs/coling_run_log.md` "Reporting decision" lists seeds 43, 44 only). A same-seed re-run gave 76.70 / **57.89**,
    which cuts the relation margin over published to +2.1 and makes 60.41 the least supported cell. The claim "ahead of DisCoCLIP" survives every variant.
 3. **Mirror row is out of date.** Paper: TTN ⊗ CLIP SVO 56.31 (2 seeds). Final 3-seed: **57.65±2.40 overall, 45.96±10.11 swap** (STATUS §1e).
 4. **Appendix hyperparameter table is wrong for SVO.** It lists image lr 1e-3 and batch 128. The selected configuration is **image lr 3e-4, batch 64**
@@ -59,6 +59,25 @@ Ordered by how much they matter.
 11. **Quantum text in the Conclusion** is allowed by the 2026-10-10 revocation of the no-quantum rule, for COLING. Revisit for a new venue.
 12. **Zero-shot vs trained rows.** The table separates them with a subheading; STATUS §2 asks for a rule and a caption sentence. Keep that.
 13. **Reproduction rows are not published** (user instruction). The paper therefore compares to *published* DisCoCLIP numbers while our own pipeline reproduction landed 3–4 points below them (80.53 vs 83.55 SVO; 62.35 vs 70.01 ARO attribution under their exact protocol). A reviewer who re-runs their code may not get 70.01 either way; be ready to say how the comparison was built.
+
+## 3b. Supervisor's edits (Overleaf download, 2026-12-23) — now the base of `paper/next/`
+
+Title is now *Structure-Informed Multimodal AI: Towards a Fully Tensorial Vision Language Model*. Text edits only; template, bib and tables are unchanged.
+
+**Resolved by their edits** (items in §3): #7 abstract now says CLIP is beaten on "colour, size and relation" only (size is a 0.1-point tie: 97.8 vs 97.7);
+#8 SVO-Probes is no longer "newly introduced" by DisCoCLIP ("using the splits of DisCoCLIP"); #9 the CLIP-geometry sentence is rewritten correctly
+(0.0654 vs 0.0050, 13×) but its number still comes from the thesis (`run_c7_clip_geometry.py`), not a results file.
+Also: gated GELU is now a Discussion paragraph ("we experimented with…, +2.5 attr / +0.7 rel"); the COCO mention in the Conclusion is replaced by "work in progress"; "%" → "points" throughout; Table 3 (SVO subsets) moved into the Discussion.
+
+**Still open:** #1–#6, #10–#13 unchanged. SVO table still uses the single-seed 74.30 / 85.26, and the hyperparameter table is still wrong for SVO.
+
+**New conflicts with the evidence in `docs/RESULTS.md`:**
+1. Abstract, Introduction, Discussion and Conclusion attribute the SVO shortfall to the 5,286-row training set ("settling on a compromise … takes many samples. This is not possible in SVO-Probes").
+   The data-scale sweep contradicts this: growing the training set 2.8× (5,286 → 14,612 rows, six thresholds) moved SVO between 71.7 and 75.2, flat (RESULTS §1d, §4b). A reviewer who sees the sweep will not accept "more data would fix it".
+   The supported statements are: capacity reduction hurts, capacity via vocabulary does nothing, the image tower is sound in isolation; what binds is a from-scratch tower against a frozen CLIP pretrained on 400M pairs (RESULTS §1g). That is a claim about pretraining, not about the 5,286 rows.
+2. "Recall that the model did well in ARO, which had 37,000 samples" uses ARO as evidence of successful alignment. ARO is passable with a blank image (68.60 → 68.62), so it says nothing about image–text alignment.
+3. "the only other candidate for its low performance is the failure of text-image alignment" is stated as exhaustive. RESULTS §1g lists the levers that were ruled out; the sentence does not follow from what the paper shows.
+4. Discussion: "using the TTN improves the results over the CLIP image vectors when there is enough training data" attributes the ARO gain to the image tower; see #5.
 
 ## 4. Numbers that must not appear (withdrawn)
 

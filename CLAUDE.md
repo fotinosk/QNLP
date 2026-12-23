@@ -16,6 +16,7 @@ recorded anywhere in the repo — ask the user. The next venue is not yet decide
 3. `docs/PAPER_STATE.md` — what the paper claims, where each number comes from, known problems, what to do next.
 4. `docs/RESULTS.md` — **source of truth for every citable number.**
 5. `docs/CLUSTER_RUNBOOK.md` — before touching the cluster.
+6. `docs/NEXT_STEPS.md` — what the author is doing now and the ACL 2027 deadline.
 
 Everything else is a log or a plan. Look in `docs/PROJECT_CONTEXT.md` §8 for the document map and
 which ones are stale. **Do not quote numbers from chronological logs** (`docs/logs/coling_run_log.md`,
@@ -60,11 +61,14 @@ Every number in `paper/next/` must have a row in `paper/claims.md`. Paper projec
 - Never explain a result away by "too few seeds". Report seeds and error bars, but do not use them as the verdict.
 - Do flag withdrawn or unsupported numbers. That is wanted.
 
+**Frozen:** `paper/thesis/` and `paper/submissions/` are never edited (author's decision, 2026-12-23). Thesis-sourced numbers are cited as they stand.
+
 **Paper scope (COLING framing; check with the user whether it carries over to the next venue)**
 - Never mention: quantum (except the Conclusion), COCO (except the Limitations scale paragraph),
   our own training of DisCoCLIP ("our reproduction" rows are not published), synthetic shapes, `classical_bare`.
 - Non-linear contractions: allowed in the Discussion only (gated GELU), with the controlled comparison from the thesis.
 - No error bars in tables, point estimates only, because VLM runs are single-run. Do not call small gaps wins or losses.
+- **The paper never mentions seeds** (no seed counts, "single seed", "mean of N", or error bars) — a deliberate choice by the author, 2026-12-23. Seed provenance lives in `paper/claims.md` and `docs/RESULTS.md`, not in the paper. Any new number must be consistent in kind with the existing ones, and a number is replaced only if its run is identified beyond doubt and it is a clear improvement.
 
 **Experiments**
 - Wider bond dimension was tried and does not help. Do not suggest it.

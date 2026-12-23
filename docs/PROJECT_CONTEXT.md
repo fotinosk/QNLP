@@ -104,7 +104,7 @@ Our own row-split had 83.9% and produced the withdrawn 91.71. We now train on Di
 | TTN image + frozen CLIP text | 46.55 | 47.89 | 56.31 | 50.52 | — |
 | frozen CLIP image (linear probe) | — | — | — | — | 89.01 |
 
-ᵃ Single seed (42). The 3-seed mean is 74.75 / 60.00. A same-seed cross-check gave 76.70 / 57.89.
+ᵃ Single seed (42). Wave B mean of seeds 43 and 44 is 74.75 / 60.00 (docs/RESULTS.md calls it a 3-seed mean; the run log's reporting decision lists only seeds 43, 44). A same-seed cross-check gave 76.70 / 57.89.
 ᵇ Single run, **measured not to replicate**: the same config over 3 seeds is 73.49±1.22 / 81.40±5.79, and the plain
 config over 3 seeds is **73.94±0.23 / 80.35±4.97**. The user chose 74.30 knowingly. See `docs/PAPER_STATE.md` §3.
 
