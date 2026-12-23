@@ -30,3 +30,24 @@ data/atlases/*
 *.mdb
 data/datasets/*
 data/svo/discoclip_reference/*
+
+# LaTeX build artefacts and local data snapshots
+writeup/_minted/
+writeup/*.aux
+writeup/*.bbl
+writeup/*.blg
+writeup/*.fdb_latexmk
+writeup/*.fls
+writeup/*.out
+writeup/*.toc
+writeup/*.log
+writeup/*.pdf
+coling/*.aux
+coling/*.bbl
+coling/*.blg
+coling/*.fdb_latexmk
+coling/*.fls
+coling/*.out
+coling/*.log
+coling/*.pdf
+data/datasets_relations_pre_nn/
