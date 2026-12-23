@@ -33,6 +33,14 @@ class ExperimentConfig(BaseSettings):
     triplet_margin: float = 0.2
     distance: Literal["cosine", "euclidean"] = "cosine"
 
+    # Control for "does the image tower contribute to the ARO score at all?"
+    # (ACL_RESULTS_LOG.md). True freezes the image tower at its random
+    # initialisation, so the only thing that can learn on the image side is the
+    # projection head. If ARO accuracy is unchanged against a trained tower, the
+    # tower contributes nothing even through training dynamics -- which is the
+    # one reading the all-zero-image ablation cannot rule out on its own.
+    freeze_image_tower: bool = False
+
     # Default True preserves existing behavior for this pipeline's ongoing
     # work (dataset-suffix path ablations etc). The TRUE legacy script that
     # produced the documented 78% hard_neg_accuracy

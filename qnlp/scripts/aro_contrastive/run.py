@@ -55,7 +55,12 @@ def run():
 
     # Checkpoint dir includes the suffix and PID so concurrent runs (e.g. _rtl and
     # _random launched in the same second) never collide on the same path.
-    ts = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
+    # Second-resolution timestamps alone collide: jobs dispatched together as a
+    # cluster batch start within the same second and then share one
+    # best_model.pt, each clobbering the other's saved best and reloading the
+    # wrong weights for the final test evaluation. Shape-compatible runs do this
+    # silently. The scheduler job id (unique per run) disambiguates.
+    ts = datetime.now().strftime("%Y-%m-%d_%H-%M-%S") + f"_{os.environ.get('JOB_ID', os.getpid())}"
     run_tag = f"{ts}{suffix or '_optimal'}_pid{os.getpid()}"
     checkpoint_path = constants.checkpoints_path / EXPERIMENT_NAME / run_tag / "best_model.pt"
     checkpoint_path.parent.mkdir(parents=True, exist_ok=True)
@@ -108,6 +113,14 @@ def run():
         cfg.embedding_dim, symbols, sizes, non_linear_contractions=nlc, use_weight_norm=True
     ).to(device)
     image_model = build_image_model(cfg.embedding_dim).to(device)
+    if cfg.freeze_image_tower:
+        image_model.requires_grad_(False)
+        image_model.eval()
+        logger.info(
+            "FROZEN RANDOM IMAGE TOWER: image tower held at its random initialisation "
+            f"({sum(p.numel() for p in image_model.parameters())} params, none trainable). "
+            "Control run -- see ACL_RESULTS_LOG.md."
+        )
     model = ContrastiveVLM(
         text_model, image_model, embedding_dim=cfg.embedding_dim, use_projection_head=cfg.use_alignment_head
     ).to(device)

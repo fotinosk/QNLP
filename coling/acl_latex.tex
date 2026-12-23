@@ -1,0 +1,479 @@
+\documentclass[11pt]{article}
+
+% Change "review" to "final" to generate the final (sometimes called camera-ready) version.
+% Change to "preprint" to generate a non-anonymous version with page numbers.
+\usepackage[review]{acl}
+
+\usepackage{times}
+\usepackage{latexsym}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+
+\title{Structure-Informed Vision-Language: Towards a Fully Tensorial Vision Language Model}
+
+
+\author{Fotinos Kyriakides  \and Mehrnoosh Sadrzadeh\\
+        University College London}
+
+
+\begin{document}
+\maketitle
+\begin{abstract}
+By treating text and images as unstructured sequences, standard transformer-based vision-language models fail to capture hierarchical relationships, resulting in poor performance on compositional benchmarks such as ARO and SVO-Probes.
+Compositional Distributional Semantics (DisCoCat) offers an alternative by encoding the semantic structure of text into a series of tensors and tensor contractions.
+Until recently, DisCoCat was only applied to text-only benchmarks such as  semantic similarity and inference. Recent work combines it with Open AI's CLIP vision--language architecture, resulting in a model called DisCoCLIP that outperforms CLIP on  ARO and SVO-Probes.
+Tensors have  been applied to modeling the structure of images, by merging image regions along a spatial quadtree.  In this paper we use tensors for both text and images and make DisCoCLIP  fully compositional. On its own, our image tensor model reaches 98.9\% on MNIST and outperforms  CLIP on CLEVR. When trained on vision--language benchmarks,  it outperforms DisCoCLIP on ARO by 7.6\% on attribution and 4.6\% on relation.
+\end{abstract}
+
+
+\section{Introduction}
+\label{sec:intro}
+
+In order to align images with text, contrastive vision--language models  (VLMs) such as OpenAI's CLIP \citep{radford2021learning} use transformers to encode  images and text into a shared latent space and compare their vicinity by cosine similarity. Neither the text or the image transformer takes the semantic structure of its inputs into account,  making VLMs  act similar to bag-of-word models, with the difference that  structure is expected to emerge from training on a large quantity of  data including benchmark-dependent hard negatives. A set of compositional benchmarks has thus emerged showcasing this weakness: ARO \citep{yuksekgonul2023when}, SVO-Probes  \citep{hendricks2021probing}, SugarCrepe \citep{hsieh2023sugarcrepe} and Winoground \citep{thrush2022winoground}.
+
+% A theory emerging from many body physics called \emph{tensor networks} offer a different route GIVE REFERENCES ON GENERAL APPLICATIONS OF TENSOR NETWORKS TO DATA, E.G. BOTH TEXT AND IMAGES. It constitutes of a set of \emph{tensors} and a series of \emph{tensor contractions} that composes them, according to a specific \emph{layout}. Tensors are higher order vectors, they can also be thought of multilinear maps.  Individual tensors encode the meaning of individual entities, based on their  roles. Tensor contractions model the interactions between them by composing the tensors with each other according to a given layout. Two major  layouts are tensor tensor trains, where the interactions form a sequence  and tensor trees, where the interactions form a hierarchy.
+%Wired to follow the structure of their input, they compose by construction: which parts combine, and in what order, is set by the architecture rather than learned from data.
+
+A theory called \emph{tensor networks} \citep{white1992dmrg,orus2014practical}  offers a different route.
+ Although structurally distinct from neural networks, tensor networks possess immense expressive power as universal approximators, offering the unique advantage of exact mathematical interpretability and highly efficient parameterization when modeling complex, hierarchically structured data. \citep{cohen2016expressive,stoudenmire2016}.  They consists of a set of
+\emph{tensors} and a series of \emph{tensor contractions} performed
+according to a specific \emph{network layout}. Tensors are higher order vectors; in finite dimensions they are equivalent to multilinear maps. Individual tensors encode the meaning of individual entities. Tensor contractions model the interactions between these entities by composing the tensors with each other according to a given layout. The two oft-used tensor network layouts are tensor trains
+\citep{oseledets2011tt}, where the interactions are performed in a sequence, and tensor
+trees \citep{shi2006tree}, where the interactions form a hierarchy.
+%
+Tensor networks have
+been applied to a wide range of applications, from compressing neural networks
+\citep{novikov2015tensorizing} and  transformer attention
+\citep{ma2019tensorized}, to images classification \citep{stoudenmire2016}, to term and
+document meaning in retrieval \citep{zhang2018quantum}, to molecular
+electronic structure \citep{chan2002dmrg}.
+%, and to simulating quantum circuits
+\citep{markov2008simulating,pan2022sycamore}.
+% motivate that TN have a varied range of application, such as word, sentence and document meaning - no structure. Langugate, image, and other (biology, etc). Find well cited ones.
+
+
+Compositional Distributional Semantics (DisCoCat) \citep{discocat,Grefenstette2013,MaillardClarkGrefenstette2014,Grefenstette2013} takes advantage of tensor network theory for natural language processing. Herein,  each word is a tensor whose shape is set by its grammatical type, e.g. a noun is a rank-1 tensor (i.e. a vector), an adjective a rank-2 tensor (i.e. a matrix), and a transitive verb a rank-3 tensor (i.e. a cube).  A sentence is formed by contracting the tensors of  words according to the hierarchal layout of the  CCG parse tree  of the sentence \citep{steedman2000}. DisCoCat focuses on text-only tasks such as similarity, disambiguation and inference \cite{Kartsaklisetal2014,Sadrzadehetal2018,wijnholds2020}. More recently, a VLM model called DisCoCLIP \citep{discoclip} uses this framework for vision--language modelling,  by effectively replacing CLIP's text transformer with a DisCoCat model and achieves better results on ARO and SVO-Probes.
+
+DisCoCLIP does not consider the image structure and images  are still encoded by a pretrained transformer. On the other hand, tensor networks are also established image models\citep{stoudenmire2016,ttn_images}. They  classify images by contracting local pixel features. In a tensor train, this is over a sequence, in a tensor tree,  over a quadtree of neighbouring regions level by level according to the geometry of the image.
+
+In this paper, we build a vision--language model in which both text and images are modelled by tensor networks. Text is contracted according its CCG parse, as in DisCoCLIP%\footnote{More specifically, in this paper we focus on the Compact structure of DisCoCLIP which has shown the best results};
+images are contracted along their spatial quadtree. The two systems are trained jointly from scratch with a contrastive objective. On its own, the image tensor model reaches 98.9\% on MNIST\cite{lecun1998gradient}  and outperforms  CLIP features on CLEVR \cite{johnson2017clevr}. When trained on vision--language benchmarks,  it outperforms DisCoCLIP on ARO by 7.6 points on attribution and 4.6 on relation. On SVO-Probes dataset newly introduced in\cite{discoclip},  it trails DisCoCLIP due to training from scratch and a small training size  (5,286 for SVO-Probes vs 32,000 for ARO).
+
+% Our contributions are:
+% % list takes more room than it needs.
+% \begin{itemize}
+%   \item A fully tensorial vision--language model, pairing a grammar-guided
+%         text network with a quadtree tree tensor network over images, trained
+%         jointly from scratch.
+%   \item An evaluation of the image tower in isolation against frozen CLIP
+%         features. This involves: MNIST classification, and CLEVR
+%         \citep{johnson2017clevr} attribute, spatial
+%         relation and attribute--position binding probes with a patch-shuffled
+%         control.
+%   \item An investigation of how far frozen CLIP's image embedding moves when the
+%         objects in a scene are rearranged rather than replaced, probing the
+%         arrangement information a frozen vision tower makes available.
+%   \item An evaluation of the full model on DisCoCLIP's own data and splits,
+%         on ARO \citep{yuksekgonul2023when} and SVO-Probes
+%         \citep{hendricks2021probing}, with each tower swapped for its CLIP
+%         counterpart to isolate where the behaviour originates.
+%   \item A diagnosis of the SVO-Probes shortfall: embedding-spread and
+%         caption-swap diagnostics establish that the image tower is not
+%         collapsed, while sweeps over contraction rank, rule out capacity and the objective, pointing to training-set size instead.
+% \end{itemize}
+
+
+\section{Tensors for Text}
+\label{sec:text-tower}
+
+The text tower follows DisCoCLIP \citep{discoclip}; it encodes the Combinatory Categorial Grammar (CCG) \citep{steedman2000} parse tree of the text into a tensor network using the BobcatParser \citep{clark2021bobcat,kartsaklis2021lambeq}. CCG
+ assigns each word a category that is either atomic, such
+as noun phrase $NP$ or sentence $S$, or functional. A functional category
+$Y/X$ or $Y\backslash X$ expects an argument of type $X$ to its right or left
+and yields $Y$, so adjectives have type $NP/NP$, intransitive verbs
+$S\backslash NP$ and transitive verbs $(S\backslash NP)/NP$. CCG has a set of rules such as forward and
+backward application that applies a functional types to its argument.
+
+
+A  compositional distributional (DisCoCat) semantics for CCG
+\citep{maillard2014,wijnholds2020} assigns a multilinear map
+$f_w : V_1 \times \dots \times V_n \to V_{n+1}$ to a word $w$ that has $n$ atomic types in its category. In finite dimensions, this map is equivalent to a tensor in
+$V_1 \otimes \dots \otimes V_{n+1}$. A noun is
+therefore a vector, an adjective a matrix and a transitive verb a rank-three
+tensor. Each reduction in the parse contracts the corresponding indices of the adjacent tensors, which
+recursively composes the word tensors into a single sentence vector. Tensors
+of rank-2 or more are decomposed into matrix product states with a set of joint indices of size $D$ (known as bond dimension), to avoid exponential parameter growth.
+
+\section{Tensors for Images}
+\label{sec:image-tower}
+
+The image tower is a tree tensor network over a spatial quadtree. An image is
+cut into a $2^L \times 2^L$ grid of patches, and each patch is encoded as a
+vector in $\mathbb{R}^{D}$. The tower  contracts the grid level by level:
+each node merges the four vectors of a $2 \times 2$ block into one, so that
+after $L$ levels a single root vector remains. Which patches meet, and at what
+depth, is fixed by the wiring.
+
+
+A node maps four children $x_1, \dots, x_4 \in \mathbb{R}^{d}$ to
+$y \in \mathbb{R}^{d'}$ through a rank-5 tensor. Stored densely it would need
+$d^4 d'$ parameters, so we use a  CP decomposition to $R$ smaller tensors
+\citep{cp_decomposition},
+$y = B^{\top} ( A_1 x_1 \odot A_2 x_2 \odot A_3 x_3 \odot A_4 x_4 )$,
+with $A_k \in \mathbb{R}^{R \times d}$, $B \in \mathbb{R}^{R \times d'}$, and
+$\odot$ the elementwise product. The output is linear in each child
+separately, so a node captures multiplicative interactions between the four
+quadrants of its block at a cost of $R(4d + d')$ parameters. Every node has
+its own factors. To keep the product well scaled, each projection $A_k x_k$ is
+RMS-normalised and the product is multiplied by a learned per-node gain; we
+also apply dropout to the rank-$R$ product and add a residual linear
+projection of the mean of the children.
+
+
+Each patch is flattened and mapped to $\mathbb{R}^{D}$ by a learned linear
+layer followed by $\tanh$. Every learned map in the tower is therefore linear
+or multilinear; the only non-linear operations are the leaf $\tanh$, the
+normalisations and dropout.
+
+
+
+
+\section{Tensors for Image-Text Alignment}
+\label{sec:vl-model}
+
+A caption and an image are encoded independently: the caption by contracting
+its word tensors along its CCG parse (\S\ref{sec:text-tower}), the image by
+contracting its patch vectors up the quadtree (\S\ref{sec:image-tower}). Both
+contractions end in a single vector, which is L2-normalised, so the two
+representations lie in one shared space and are compared by cosine similarity
+$s(I, T)$. Training draws matching pairs together and pushes non-matching ones
+apart through an InfoNCE loss \citep{infonce} from each caption to the images
+in its batch,
+$\mathcal{L} = -\frac{1}{B} \sum_{i} \log \big( e^{s(I_i, T_i)/\tau} \big/
+\sum_{j} e^{s(I_j, T_i)/\tau} \big)$,
+where $B$ is the batch size and $\tau$ the temperature, so the images of the other pairs in the batch act as negatives. For datasets with hard-negative captions $T^-$, we add a triplet term $\lambda \max(0, s(I, T^-) - s(I, T) + \alpha)$.
+
+\section{Image-Only Tasks}
+\label{sec:image-tasks}
+
+\paragraph{MNIST.}
+We first check that the tensor network image model  is a viable image encoder by evaluating its performance on MNIST: a benchmark containing 70,000 grayscale images of handwritten digits (0-9) used to train and test image classification models.Trained as a
+classifier on MNIST \citep{lecun1998gradient}, in the configuration used in
+the vision--language model (\S\ref{sec:vl-model}), our model reaches 98.9\% after
+15 epochs, with near-orthogonal embeddings for different images (mean
+pairwise cosine 0.001). A frozen CLIP ViT-B/32 with a linear probe reached 89.0\% (pairwise cosine 0.94).
+
+\paragraph{CLEVR.}
+We then test whether the tree captures relational and compositional
+information, using the image tower on three tasks built from CLEVR
+\citep{johnson2017clevr}: a  benchmark consisting of synthetic 3D scenes and complex compositional questions designed to evaluate the spatial, logical, and relational  reasoning abilities of image models. It has three subsets:   (1) \emph{attributes}, where a  single-object crops with four heads on the shared root predicting colour (8 classes), shape (3), material (2) and size (2),  (2) \emph{Relations}, where a two-object crops labelled left, right, front or behind,  and (3) \emph{Binding}, consisting of composites of one large and one small object, labelled by the side the large object is on.
+%Both classes contain the same objects, so the task cannot be solved without binding size to position.
+%We compare our model with trained readout heads on frozen CLIP ViT-B/32 features, which see the same images upsampled to CLIP's input size (Table~\ref{tab:vision}).
+
+Table~\ref{tab:vision} presents the results. With a fraction of the parameters, our model outperforms CLIP on colour and
+size, and trails it on shape and material, the attributes that depend on
+appearance rather than layout. On relations it reaches 63.6\%, ten points
+above frozen CLIP (53.5\%). CLIP stays between 50\% and 54\% even at
+$32 \times 32$ and $64 \times 64$, so the gap is not a matter of resolution.
+On binding, the tower reaches \textbf{93.2\%} and falls to 49.3\%, the level of chance,
+when the image patches are shuffled, so its decisions depend on where each
+attribute sits in the image.
+
+\begin{table}[t]
+  \centering
+  \small
+  \begin{tabular}{lccc}
+    \toprule
+    task             & TTN            & CLIP (frozen)  & floor \\
+    \midrule
+    colour           & \textbf{92.2}  & 89.5           & 15.2 \\
+    shape            & 48.6           & \textbf{77.0}  & 35.4 \\
+    material         & 63.7           & \textbf{85.6}  & 50.2 \\
+    size             & \textbf{97.8}  & 97.7           & 50.6 \\
+    \quad parameters & 1,247          & 87M            &      \\
+    \midrule
+    relation         & \textbf{63.6}  & 53.5           & 26.6 \\
+    \quad parameters & 1,148          & 87M            &      \\
+    \bottomrule
+  \end{tabular}
+  \caption{CLEVR accuracy. The floor is the majority class. CLIP's parameters are pretrained and frozen with only its readout heads are trained.}
+  \label{tab:vision}
+\end{table}
+
+\section{Vision--Language Tasks}
+\label{sec:vl-tasks}
+
+The image tower is scaled up for vision--language images, which are larger
+than the image-only ones of \S\ref{sec:image-tasks}, and three components are
+added. The learned leaf embedding is replaced by the fixed local feature map
+of \citet{stoudenmire2016},
+$\phi(v) = (\cos\frac{\pi v}{2}, \sin\frac{\pi v}{2})$ for each pixel value
+$v \in [0,1]$. A gated positional embedding is added to the leaves, to
+supplement the position implied by the wiring, which in a deeper tree must
+survive more merges. The root then passes through a linear map into the shared
+space. Depths, dimensions and optimiser settings are given in
+Appendix~\ref{app:hparams}.
+
+\paragraph{Setup.}
+We evaluate on ARO \citep{yuksekgonul2023when} and  SVO-Probes
+\citep{hendricks2021probing} using DisCoCLIP's data and splits. ARO pairs a true caption
+with a hard negative that permutes it, either an attribute binding (``a red
+door and a blue wall'' against ``a blue door and a red wall'') or a relation
+(``a horse eating grass'' against ``grass eating a horse''). SVO-Probes reverses the roles: each caption
+comes with two images, one matching and one whose subject, verb or object
+differs, and the model must pick the matching image.
+%SVO-Swap is a 95-item caption-side set built from the same rows.
+
+\paragraph{Results.}
+With no pretrained parameters, the fully tensorial model is ahead of
+DisCoCLIP on both ARO subsets, by 7.6 points on attribution, and ahead of both
+zero-shot CLIP variants (Table~\ref{tab:vl}). On SVO-Probes it trails
+DisCoCLIP by 9.3 points overall and on every subset.
+%The two benchmarks therefore place the same model on opposite sides of its baseline, and \S\ref{sec:discussion} discusses why.
+
+\begin{table}[t]
+  \centering
+  \small
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    & \multicolumn{2}{c}{ARO} & \\
+    \cmidrule(lr){2-3}
+    image $\otimes$ text & attr. & rel. & SVO \\
+    \midrule
+    \multicolumn{4}{@{}l}{\emph{pretrained, zero-shot}} \\
+    CLIP $\otimes$ CLIP         & 61.00 & 51.53 & 82.36 \\
+    OpenCLIP $\otimes$ OpenCLIP & 59.13 & 50.71 & \textbf{85.71} \\
+    \midrule
+    \multicolumn{4}{@{}l}{\emph{trained on the benchmark}} \\
+      TTN $\otimes$ DisCoCat      & \textbf{77.63} & \textbf{60.41} & 74.30 \\
+    CLIP $\otimes$ DisCoCat     & 70.01 & 55.81 & 83.55 \\
+    TTN $\otimes$ CLIP          & 46.55 & 47.89 & 56.31 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Accuracy (\%) on ARO and SVO-Probes, with models named
+           \mbox{image tower $\otimes$ text tower}, e.g.  CLIP $\otimes$ DisCoCat is the CLIP image tower plus the DisCoCat text tower
+          \citep{discoclip}.
+          %All trained models use DisCoCLIP's data and splits, and every tensor network is trained from scratch. Published figures are from  \citet{discoclip} and \citet{radford2021learning}.
+          }
+  \label{tab:vl}
+\end{table}
+
+\begin{table}[t]
+  \centering
+  \small
+  \begin{tabular}{lcc}
+    \toprule
+    subset & TTN $\otimes$ DisCoCat & DisCoCat \\
+    \midrule
+    overall   & 74.30 & \textbf{83.55} \\
+    subj\_neg & 72.16 & \textbf{80.74} \\
+    verb\_neg & 72.68 & \textbf{82.42} \\
+    obj\_neg  & 78.82 & \textbf{87.79} \\
+    \midrule
+    SVO-Swap  & 85.26 & \textbf{93.68} \\
+    \bottomrule
+  \end{tabular}
+  \caption{SVO-Probes accuracy (\%) by negative type, against DisCoCLIP
+          \citep{discoclip}.}
+  \label{tab:svo-subsets}
+\end{table}
+
+% \section{Discussion}
+% \label{sec:discussion}
+
+% No part of this model is pretrained, that is a trade-off. It allows for representation that is shaped by the task: on MNIST our
+% tower's embeddings stay near-orthogonal where frozen CLIP's are almost
+% collinear (\S\ref{sec:image-tasks}). What it costs is that neither tower
+% has a space to map into at the start.
+
+% \paragraph{The source of the ARO gain.}
+% Replacing only the text tower with CLIP's text encoder, and leaving the image
+% tower and the training setup untouched, costs 31.1 points of ARO attribution
+% and puts the model below chance on both subsets (Table~\ref{tab:vl})
+% %; the same model sits at chance on SVO-Swap.
+% Most of the measured gain is therefore
+% attributable to contracting the caption along its parse. The image side
+% contributes something a frozen encoder cannot represent at all: on two-object
+% composites, CLIP's image embedding moves $0.0654$ when the objects in a scene
+% are replaced but only $0.0050$ when the same objects are rearranged, a factor
+% of thirteen, so arrangement is largely absent from the representation
+% DisCoCLIP's text model receives. Our tower separates the arrangements that
+% CLIP's metric does not (\S\ref{sec:image-tasks}).
+
+% \paragraph{The SVO-Probes shortfall.}
+% The shortfall is not a failure of the image tower to represent anything. Its
+% image embeddings stay near-orthogonal on this benchmark, at a mean pairwise
+% cosine of $0.034$, and replacing each caption with one from another test item
+% drops accuracy to chance, so the decision does rest on a caption--image
+% pair rather than on either input alone. Capacity is not the constraint
+% either: sweeping the CP rank over 32, 64 and 128 lowered validation accuracy.
+% Nor is it the hard-negative. The best triplet weight is
+% $\lambda = 0$, so penalising a negative that scores within $\alpha$ of the
+% positive does not help here, and DisCoCLIP reports the same for SVO-Probes. This means that we are effectively not using the hard-negatives. On ARO the best weight is non-zero, pointing to a learning asymmetry in the two tasks.
+% The subset pattern, meanwhile, is the same for
+% every model: object negatives are the easiest, ours scoring 78.8 on them
+% against 72.2 for subjects and 72.7 for verbs, and Compact 87.8 against 80.7
+% and 82.4 (Table~\ref{tab:svo-subsets}), so the object appears to be the most
+% visually salient of the three roles.
+
+% \paragraph{The cost of training both towers.}
+% DisCoCLIP freezes its image encoder, so its text tower has a fixed target, it
+% only has to map captions into a space that already exists. Both of our towers
+% are trained, so each tower's target moves as the other updates, and the two
+% must agree on a representation while both are still changing. Settling that
+% agreement takes examples, and the two benchmarks differ in that
+% respect: ARO supplies roughly 37k training pairs, SVO-Probes 5,286. The
+% crossover is visible with the text tower held fixed. On ARO, replacing frozen
+% CLIP with our tower on the image side raises attribution from 70.01 to 77.63;
+% on SVO-Probes the same replacement lowers accuracy from 83.55 to 74.30
+% (Table~\ref{tab:vl}). The same substitution helps where there is data to
+% settle the alignment and hurts where there is not, which is what the
+% preceding diagnostics point to: not capacity, not the objective, and not a
+% collapsed image representation, but the number of pairs available to
+% negotiate a shared space.
+
+\section{Discussion}
+\label{sec:discussion}
+
+% The results (Table~\ref{tab:vl}) show that using the tree tensor network (TTN)  improves the results over  the CLIP image vectors when there is enough training data available, as is the case for both subsets of ARO (37,000 entries). Adding the TTN model improved the performance of DisCoCLIP by 7.6\% on ARO attribute and 4.6\% on ARO relation. The gain over a full CLIP model when both towers are transformers is much more: 16.6\% for ARO attribute and 8.9\% for ARO relation. However, it is worth noting that replacing the DisCoCat text tower with CLIP's text transformer significantly decreases the performance: 31.1\% for ARO attribute and 12.5\% for ARO relation, moving both to below chance. This leads us to conclude that the text tower contributes more to these benchmarks than the image tower.
+% Relaxing the multilinearity of the text contraction improves it further: inserting a gated GELU, $x' = x + \gamma\,\mathrm{GELU}(x)$ with $\gamma$ learned, after each pairwise contraction adds 2.5\% on ARO attribute and 0.7\% on ARO relation. We keep the linear form, which stays associative and can therefore be reordered to bound the size of intermediate tensors.
+
+The results (Table~\ref{tab:vl}) show that using the tree tensor network (TTN)  improves the results over  the CLIP image vectors when there is enough training data available, as is the case for both subsets of ARO (37,000 entries). Adding the TTN model improved the performance of DisCoCLIP by 7.6\% on ARO attribute and 4.6\% on ARO relation. The gain over a full CLIP model when both towers are transformers is much more: 16.6\% for ARO attribute and 8.9\% for ARO relation. It is worth noting that replacing the DisCoCat text tower with CLIP's text transformer significantly decreases the performance: 31.1\% for ARO attribute and 12.5\% for ARO relation, moving both to below chance. Adding non-linearities to the text model improves performance: a gated GELU, $x' = x + \gamma\,\mathrm{GELU}(x)$ with $\gamma$ learned, inserted after each pairwise contraction adds 2.5\% on attribute and 0.7\% on relation, although we keep the linear form, which stays associative and can therefore be reordered to bound the size of intermediate tensors. This leads us to conclude that the text tower contributes more to these benchmarks than the image tower.
+
+
+
+It is also worth noting that CLIP's image embeddings move on average by $0.0654$ in cosine when replaced by the TTN  tower, but only when the objects in a scene
+are replaced. This distance decreases to $0.0050$ when the same objects are rearranged. This means that rearrangement is thirteen times less visible to CLIP than identity.
+
+% The situation is not the same for SVO-Probes,  but shortfall is not a failure of the image tower: its embeddings of the positive and negative images stay near-orthogonal, at a mean pairwise cosine of $0.034$, and replacing each caption with one from another test entry drops the accuracy to chance. Neither the capacity nor the objective are  to blame either, as sweeping the CP rank over 32, 64 and 128 lowered validation accuracy and the best triplet weight is $\lambda = 0$, leaving the hard negatives unused as they are in DisCoCLIP, while on ARO it is non-zero pointing to a learning asymmetry between the two tasks. The subset pattern is the same for both models, object negatives being the easiest (Table~\ref{tab:svo-subsets}), which suggests the object is the most visually salient of the three roles.
+
+% What remains is the alignment. DisCoCLIP freezes its image encoder, so its text tower only has to map captions into a space that already exists; both of ours move, so each tower's target shifts as the other updates and the two must agree while still changing. Settling that takes examples, and the benchmarks differ in exactly that: ARO supplies roughly 37k training pairs, SVO-Probes 5,286. With the text tower held fixed, swapping frozen CLIP for our tower on the image side raises ARO attribution and lowers SVO-Probes accuracy (Table~\ref{tab:vl}), it helps where there is data to settle the alignment and hurts where there is not.
+
+The model underperforms DisCoCLIP on SVO-probes in an interesting way. The positive and negative image pairs remain largely orthogonal, at a mean pairwise cosine of $0.034$. This indicates that the text tower successfully learn an efficient representation of the image. More impressively, it is found through sweeping, that the optimal weight for the triplet loss $\lambda = 0$, ie it learns near orthogonal image representations even without the loss term penalising the proximity positive and negative image pairs.
+
+Given that embedding-learning is successful in SVO-probes, the other failure candidate is text-image embedding space alignment. DisCoCLIP freezes the image encoder, so the text encoder is forced to map the captions into the existing CLIP-image space. In our model, both modalities are trained from scratch, so the alignment target changes: any update that improves either representation also moves the space it lives in, undoing an alignment already reached, and settling on a compromise between good representations and good alignment takes many samples. This is where SVO, with 5,286 training samples, trails ARO with 37,000.
+
+\section{Conclusion and Future Directions}
+
+We showed that a vision--language model can be  entirely built from tensor
+networks, with no pretrained parameters, by contracting text along their
+parse trees and images along a spatial relations on a quadtree. On ARO, which supplies roughly 37k
+training pairs, it outperforms a model built on a pretrained vision encoder;
+on SVO-Probes, which supplies 5,286, it does not. This is because training both towers from
+scratch leaves no fixed target to align against, and settling that alignment
+takes data. Whether this model performs the same on general-purpose data, e.g. MSCoCo remains an open question. Our contraction is multilinear throughout, so making the tree's nodes unitary turns the model into a variational quantum circuit \citep{grant2018hierarchical}. The tower's expressive power grows with its bond dimension, and so does the cost of contracting it classically. On quantum hardware the bond dimension grows exponentially with the number of qubits, which makes it the natural longer-term direction for this architecture.
+
+% ------------
+\newpage
+
+\section*{Limitations}
+
+\paragraph{Text tower.}
+Parameter count grows with the vocabulary, and faster than linearly: a word
+takes a separate tensor for each grammatical type it appears with, and the
+higher-order types are matrices or three-index tensors rather than vectors, so
+the cost is uneven across the vocabulary. A word absent from training cannot
+be processed at all, as there is no out-of-vocabulary path. The parse itself
+comes from an external CCG parser, and the contraction inherits whatever that
+parser produces.
+
+\paragraph{Image tower.}
+The tree is multilinear, which leaves the leaf embedding as the only layer
+introducing a non-linearity, and that embedding does not transfer across
+tasks. The learned patch embedding reaches 97.2\% on MNIST but near-chance
+15.7\% on CIFAR-10; replacing it with the fixed local feature map recovers
+CIFAR-10 to 51.7\%. Choosing it is therefore a per-task decision rather than
+something attached to the architecture.
+
+\paragraph{Scale.}
+Because each word carries its own tensor, the data the text tower needs scales
+with the vocabulary rather than with the corpus. A benchmark reuses a small
+vocabulary, so every word recurs often. A general-purpose corpus spreads a
+comparable number of captions across tens of thousands of words, most of them
+rare: COCO \citep{lin2014coco} supplies a few hundred thousand captions, which
+leaves much of its vocabulary seen a handful of times, and our initial
+trainings there reached chance. Covering a general vocabulary this way needs
+far more data than any single captioning dataset provides.
+
+
+\bibliography{custom}
+
+\appendix
+
+\section{Training Settings}
+\label{app:hparams}
+
+\paragraph{Vision--language model.}
+Table~\ref{tab:hparams} lists the settings for the two benchmarks. Both use
+DisCoCLIP's data and splits. Contractions are linear throughout, and no
+projection head is used beyond the image tower's output map
+(\S\ref{sec:vl-model}). The SVO settings were selected on validation accuracy
+from a sweep over the image learning rate, the triplet weight and the batch
+size.
+
+Images are $64 \times 64$. Patches of $4 \times 4$ pixels give a
+$16 \times 16$ grid and a four-level tree; the bond dimension doubles at each
+level from 64 to 1024, and residual connections are kept on the top two
+levels. The fixed local feature map is followed by one linear layer. Both
+towers are trained with AdamW \citep{loshchilov2019adamw}, with a separate
+learning rate for each, for up to 100 epochs with early stopping on validation
+accuracy.
+
+\begin{table}[h]
+  \centering
+  \small
+  \begin{tabular}{lcc}
+    \toprule
+                                   & ARO     & SVO-Probes \\
+    \midrule
+    batch size                     & 128     & 128 \\
+    text learning rate / decay     & $10^{-3}$ / $10^{-3}$ & $10^{-3}$ / $10^{-3}$ \\
+    image learning rate / decay    & $5 \times 10^{-5}$ / 0.05 & $10^{-3}$ / 0.05 \\
+    temperature                    & 0.07    & 0.07 \\
+    triplet weight $\lambda$ / margin $\alpha$ & 40{,}000 / 0.2 & 0 / -- \\
+    max.\ epochs / patience        & 100 / 10 & 100 / 10 \\
+    gradient-norm clip             & 1.0     & 1.0 \\
+    \midrule
+    text: wire dimension / MPS bond & 512 / 10 & 512 / 10 \\
+    image: leaf bond / CP rank     & 64 / 128 & 64 / 128 \\
+    image: dropout                 & 0.3     & 0.3 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Vision--language training settings. Optimiser: AdamW, one
+           parameter group per tower.}
+  \label{tab:hparams}
+\end{table}
+
+\paragraph{MNIST.}
+The vision--language image tower with a linear classification head, trained
+for 15 epochs with AdamW (learning rate $10^{-3}$, weight decay $10^{-4}$,
+one-cycle schedule) at batch size 256. Images are resized to $64 \times 64$ and
+replicated to three channels. The frozen CLIP baseline receives identical
+inputs and trains only the linear head.
+
+\paragraph{CLEVR.}
+The tower and the CLIP readout heads are trained for 30 epochs at batch size
+32 with AdamW (weight decay $10^{-4}$), on 1,024 training and 512 test images,
+scoring each run over its last five epochs. The tower uses bond dimension 8
+and CP rank 8 at a learning rate of 0.003, which gives 1,247 parameters for
+the four attribute heads and 1,148 for the single relation head. The CLIP
+baseline sees the same $16 \times 16$ images, upsampled bicubically to its
+$224 \times 224$ input, so it is not disadvantaged on pixels. Results are
+means over five seeds.
+
+\paragraph{CIFAR-10.}
+The CIFAR-10 feature-map comparison uses $32 \times 32$ inputs
+and CP rank 32, trained for up to 100 epochs with early-stopping patience 20.
+
+
+\end{document}

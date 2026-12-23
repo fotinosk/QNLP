@@ -30,6 +30,8 @@ Usage:
     python -m qnlp.scripts.svo.build_reference_dataset
 """
 
+import os
+
 import orjson
 import polars as pl
 
@@ -49,7 +51,16 @@ IMAGE_DIRS = [
     constants.atlases_path.parent / "svo" / "raw" / "images_old",
 ]
 REF_LMDB_PATH = constants.lmdb_path.parent / "sentence_mapping_e1_ref"
-OUTPUT_SUFFIX = "_e1_refdata"
+# Env-overridable so a variant build can sit alongside the original instead of
+# overwriting parquets that running jobs are reading.
+OUTPUT_SUFFIX = os.environ.get("REF_OUTPUT_SUFFIX", "_e1_refdata")
+# The reference parses the RAW sentence and relabels leaves with lemmas
+# afterwards; our LemmatizeStep finitises verbs BEFORE parsing (to force a
+# rank-1 "S" type). That ordering difference changes the CCG analysis of verb
+# phrases specifically -- which matches the measured reproduction gap
+# (verb_neg -5.24, subj_neg -2.18, obj_neg +0.08). Set this to skip the
+# pre-parse text lemmatisation and match their order.
+SKIP_TEXT_LEMMATIZE = os.environ.get("REF_SKIP_TEXT_LEMMATIZE", "").lower() in {"1", "true", "yes"}
 
 
 def _resolve_image_path(image_id: str) -> str | None:
@@ -88,7 +99,10 @@ def _compile(df: pl.DataFrame) -> pl.DataFrame:
     SymbolLemmatizeStep -> UnifyEinsumRankStep, matching svo_pipeline's
     exact step sequence, against a dedicated isolated LMDB."""
     df = RemoveTrailingDotsStep(text_column="processed_text").process(df)
-    df = LemmatizeStep(text_column="processed_text").process(df)
+    if not SKIP_TEXT_LEMMATIZE:
+        df = LemmatizeStep(text_column="processed_text").process(df)
+    else:
+        logger.info("SKIP_TEXT_LEMMATIZE: parsing raw text, matching the reference's parse-then-relabel order")
     ccg_step = CCGCompilerStep(
         lmdb_path=REF_LMDB_PATH,
         bond_dim=constants.bond_dim,
@@ -144,6 +158,10 @@ def _build_probes_split(df: pl.DataFrame) -> pl.DataFrame:
         "neg_local_image_path",
         "diagram",
         "symbols",
+        # Carried through for the frozen-CLIP text tower, which reads raw text
+        # rather than (diagram, symbols). Omitting it made every CLIP-text run on
+        # this dataset die with KeyError: 'processed_text' inside the DataLoader.
+        "processed_text",
         "subj_neg",
         "verb_neg",
         "obj_neg",
@@ -201,15 +219,25 @@ def _build_swap() -> None:
     true_df = df.select(["sample_id", "corrected_sentence"]).rename({"corrected_sentence": "processed_text"})
     false_df = df.select(["sample_id", "swapped_sentence"]).rename({"swapped_sentence": "processed_text"})
 
-    true_df = _extract_diagram_symbols(_compile(true_df)).rename({"diagram": "true_diagram", "symbols": "true_symbols"})
+    true_df = _extract_diagram_symbols(_compile(true_df)).rename(
+        {"diagram": "true_diagram", "symbols": "true_symbols", "processed_text": "true_processed_text"}
+    )
     false_df = _extract_diagram_symbols(_compile(false_df)).rename(
-        {"diagram": "false_diagram", "symbols": "false_symbols"}
+        {"diagram": "false_diagram", "symbols": "false_symbols", "processed_text": "false_processed_text"}
     )
 
     out = (
         df.select(["sample_id", "local_image_path"])
-        .join(true_df.select(["sample_id", "true_diagram", "true_symbols"]), on="sample_id", how="inner")
-        .join(false_df.select(["sample_id", "false_diagram", "false_symbols"]), on="sample_id", how="inner")
+        .join(
+            true_df.select(["sample_id", "true_diagram", "true_symbols", "true_processed_text"]),
+            on="sample_id",
+            how="inner",
+        )
+        .join(
+            false_df.select(["sample_id", "false_diagram", "false_symbols", "false_processed_text"]),
+            on="sample_id",
+            how="inner",
+        )
     )
     out_path = constants.datasets_path / f"svo_swap_eval{OUTPUT_SUFFIX}.parquet"
     out.write_parquet(out_path)

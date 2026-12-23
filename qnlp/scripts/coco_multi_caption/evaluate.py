@@ -404,6 +404,20 @@ def evaluate_sugarcrepe(
     loader = _make_loader(ds, batch_size, vlm_collate_fn)
     known = _known_symbols(model)
 
+    # Structured score heads (score_head != "cosine") make the image tower emit
+    # per-region representations, so raw cosine against a [B, D] caption vector
+    # fails with a shape mismatch ("size of tensor a (64) must match tensor b
+    # (4)") and this whole eval used to be skipped with only a warning. Mirror
+    # evaluate_svo_probes and score through the head when there is one.
+    score_head = getattr(model, "score_head", None)
+    if score_head is not None and score_head.needs_roles:
+        # role_grounded needs subj/verb/obj columns, which the caption-pair
+        # parquets do not carry. Fail loudly rather than report a wrong number.
+        raise ValueError(
+            "score_head needs subject/verb/object roles, which this caption-pair "
+            "eval set does not provide; cannot score it."
+        )
+
     correct: list[bool] = []
     pos_cos: list[float] = []
     neg_cos: list[float] = []
@@ -430,8 +444,12 @@ def evaluate_sugarcrepe(
             images = batch["local_image_path"][valid].to(device)
             outputs = model(images, [true_caps[i] for i in valid], [false_caps[i] for i in valid])
 
-            pos = F.cosine_similarity(outputs["true_caption_embeddings"], outputs["image_embeddings"])
-            neg = F.cosine_similarity(outputs["false_caption_embeddings"], outputs["image_embeddings"])
+            if score_head is not None:
+                pos = score_head.score_pairs(outputs["true_caption_embeddings"], outputs["image_embeddings"])
+                neg = score_head.score_pairs(outputs["false_caption_embeddings"], outputs["image_embeddings"])
+            else:
+                pos = F.cosine_similarity(outputs["true_caption_embeddings"], outputs["image_embeddings"])
+                neg = F.cosine_similarity(outputs["false_caption_embeddings"], outputs["image_embeddings"])
             finite = (torch.isfinite(pos) & torch.isfinite(neg)).tolist()
 
             for j in range(len(valid)):

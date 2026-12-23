@@ -19,6 +19,7 @@ Fully independent of the COCO pipeline: own dataset, own checkpoint dir, own
 benchmark battery. Not evaluated against Winoground/ARO/SugarCREPE.
 """
 
+import os
 from datetime import datetime
 
 import mlflow
@@ -340,7 +341,12 @@ def run():
         param_groups.append({"params": head_params, "lr": cfg.head_lr, "weight_decay": cfg.head_weight_decay})
     optimizer = torch.optim.AdamW(param_groups)
 
-    ts = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
+    # Second-resolution timestamps alone collide: jobs dispatched together as a
+    # cluster batch start within the same second and then share one
+    # best_model.pt, each clobbering the other's saved best and reloading the
+    # wrong weights for the final test evaluation. Shape-compatible runs do this
+    # silently. The scheduler job id (unique per run) disambiguates.
+    ts = datetime.now().strftime("%Y-%m-%d_%H-%M-%S") + f"_{os.environ.get('JOB_ID', os.getpid())}"
     checkpoint_path = constants.checkpoints_path / EXPERIMENT_NAME / ts / "best_model.pt"
     checkpoint_path.parent.mkdir(parents=True, exist_ok=True)
 
