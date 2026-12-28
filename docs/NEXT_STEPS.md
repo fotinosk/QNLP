@@ -39,5 +39,9 @@ A reviewer given only the paper text found five gaps. Responses, in review order
 4. **Under-specified method, three tower configurations under one name, CIFAR-10 only in Limitations.** Recorded, to be asked of the supervisor.
 5. **Framing broader than evidence (SugarCrepe/Winoground, "fully compositional", quantum paragraph).** Ignored for now.
 
+## MicroCLIP (2026-12-28): placeholder until the code arrives
+Everything about MicroCLIP in `paper/next/` is a placeholder: the intro sentence, the Setup paragraph, the Results sentence and the table row (50.85 / 51.05 / `???`). The author is waiting on the MicroCLIP code to run experiments and fill it in. Source of the original numbers: Limbäck-Stokin, Birdavade, Lo and Sadrzadeh (DMR 2026 @ LREC 2026, `https://aclanthology.org/2026.dmr-1.10/`): 50.85% is MicroCLIP's maximum on ARO-attribution, parameter-matched to that paper's quantum model, not to ours. That paper reports ARO and SVO-Swap, so an SVO-Probes number may need a new run. `\cite{Quclip}` is undefined in `custom.bib`; the entry is drafted in the chat log of 2026-12-28 and not yet added.
+When the experiments run, record: parameter count (to state "fewer/more than ours" correctly), data and splits (DisCoCLIP's), how settings were selected, and the SVO-Probes overall plus SVO-Swap scores. Add a row to `paper/claims.md`.
+
 ## Decided not to pursue now
 Headline-number choice (single seed vs mean) and the SVO-explanation rewrite: the SVO headline comes from the 5,286 raw rows processed into a larger training set, and the author is keeping it as is. All ACL logistics (service contributor, OpenReview profiles, template swap, checklist), the mirror-row update, the split-overlap disclosure, the Limitations relocation, adversarial-review seeding, length-cut candidates and the dated schedule: deferred while the author writes the paper.

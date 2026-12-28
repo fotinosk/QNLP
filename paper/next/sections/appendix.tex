@@ -19,6 +19,36 @@ accuracy.
 
 \input{tables/hparams}
 
+\paragraph{Parameter counts.}
+Table~\ref{tab:params} lists the trainable parameters of each tower. The CLIP
+baselines use a frozen pretrained ViT-B/32 image tower of 87M parameters, none
+of which is trained.
+
+\begin{table}[h]
+  \centering
+  \small
+  \begin{tabular}{lrr}
+    \toprule
+    setting                  & image tower & text tower \\
+    \midrule
+    ARO                      & 7.10M       & 15.93M \\
+    SVO-Probes               & 7.10M       & 1.66M \\
+    MNIST                    & 7.11M       & -- \\
+    CLEVR, attributes        & 1,247       & -- \\
+    CLEVR, relations         & 1,148       & -- \\
+    \bottomrule
+  \end{tabular}
+  \caption{Trainable parameters. MNIST includes the ten-way classification head,
+           and the CLEVR counts are those of the readout heads on the shared root.}
+  \label{tab:params}
+\end{table}
+
+\paragraph{SVO-Swap.}
+SVO-Swap was introduced by \citet{discoclip}. It is a 95-item evaluation set
+built from SVO-Probes rows, in which one image comes with two captions that
+swap subject and object, and the model must pick the matching caption. One item
+is worth 1.05 points.
+
 \paragraph{MNIST.}
 The vision--language image tower with a linear classification head, trained
 for 15 epochs with AdamW (learning rate $10^{-3}$, weight decay $10^{-4}$,

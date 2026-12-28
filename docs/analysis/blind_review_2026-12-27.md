@@ -103,7 +103,7 @@ demonstrated. No availability statement.
 - Per node cost = R(4d + d') with d' = 2d, i.e. 6Rd. Tree layers are 92% (layer 0 alone 44%); head 7%.
 - Other counts: plain tower (CP rank 32) 2.67M (SugarCREPE, 10-epoch ARO appendix runs); MNIST paper tower 7,108,256 (with 10-way head),
   plain about 2.68M; CLEVR paper tower 1,247 (attributes) / 1,148 (relation); CLIP ViT-B/32 image tower 87M frozen (full CLIP 151M).
-  CIFAR-10 rank-32 count not recorded (roughly 1.5M by inference from the "6x fewer than 9.18M" note). Text towers: ARO 15.93M, SVO 3.11M,
+  CIFAR-10 rank-32 count not recorded (roughly 1.5M by inference from the "6x fewer than 9.18M" note). Text towers: ARO 15.93M, SVO **1.66M** (the paper's run, 167 symbols; the earlier 3.11M / 260 symbols was the withdrawn split),
   SugarCREPE 20.20M.
 - The CLIP text tower in the mirror row (TTN image + CLIP text) is **frozen** (`clip_text_model.py`, `requires_grad_(False)`). The paper
   never says so. No smaller CLIP text or image model and no trainable transformer tower were ever run in the VL setting. Only frozen
