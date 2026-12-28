@@ -5,16 +5,15 @@ The text tower follows DisCoCLIP \citep{discoclip}; it encodes the Combinatory C
  assigns each word a category that is either atomic, such
 as noun phrase $NP$ or sentence $S$, or functional. A functional category
 $Y/X$ or $Y\backslash X$ expects an argument of type $X$ to its right or left
-and yields $Y$, so adjectives have type $NP/NP$, intransitive verbs
+and yields $Y$. Examples are adjectives, which have type $NP/NP$, intransitive verbs with type 
 $S\backslash NP$ and transitive verbs $(S\backslash NP)/NP$. CCG has a set of rules, such as forward and
-backward application, that apply a functional type to its argument.
+backward application that apply a functional type to its argument, and composition which composes them.
 
 
 A  compositional distributional (DisCoCat) semantics for CCG
-\citep{maillard2014,wijnholds2020} assigns a multilinear map
+\citep{MaillardClarkGrefenstette2014,wijnholds2020} assigns a multilinear map
 $f_w : V_1 \times \dots \times V_n \to V_{n+1}$ to a word $w$ that has $n$ atomic types in its category. In finite dimensions, this map is equivalent to a tensor in
 $V_1 \otimes \dots \otimes V_{n+1}$. A noun is
-therefore a vector, an adjective a matrix and a transitive verb a rank-three
-tensor. Each reduction in the parse contracts the corresponding indices of the adjacent tensors, which
+therefore a vector (rank-1 tensor), an adjective a matrix (rank-2 tensor) and a transitive verb a cube (a rank-3 tensor). Each reduction in the parse contracts the corresponding indices of the adjacent tensors, which
 recursively composes the word tensors into a single sentence vector. Tensors
 of rank-2 or more are decomposed into matrix product states with a set of joint indices of size $D$ (known as bond dimension), to avoid exponential parameter growth.

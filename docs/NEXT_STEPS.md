@@ -30,5 +30,14 @@ Working draft: `paper/next/` (supervisor's Overleaf version of 2026-12-23). Requ
 - **ARR resubmission status.** The COLING version was desk-rejected and the reason is not recorded in the repo. If it went through ARR, the previous submission must be linked or the new one is desk-rejected. Keep this in mind; check before submitting.
 - **Gap: ARO is passable without the image.** The Discussion uses ARO success as evidence of successful alignment ("Recall that the model did well in ARO"). A blank image scores the same on ARO (68.60 → 68.62), so ARO cannot show alignment. Open point in the argument; decide how to handle it.
 
+## Blind external review (2026-12-27), author's responses
+**Full write-up, with records and open checks: `docs/analysis/blind_review_2026-12-27.md`.** Short version below.
+A reviewer given only the paper text found five gaps. Responses, in review order:
+1. **ARO baseline fairness.** Author: DisCoCLIP's authors tuned with a sweep and so did we; the best result of each is compared. The repo records an SVO sweep for ours (selection on validation) but no ARO sweep. Appendix says only SVO settings were selected. Unverified in the repo: DisCoCLIP's own sweep.
+2. **SVO explanation untested.** Valid. The repo's data-scale runs (5,286 to 14,612 rows, flat 71.7-75.2) do not support it; see `docs/RESULTS.md` section 1d.
+3. **Image-only baselines.** Author believed naive-split SVO runs support the data hypothesis. Checked: the 91.71 runs are leakage (83.9% test-image overlap) and the same config on DisCoCLIP's split scores 72.71 (section 6). They do not support it.
+4. **Under-specified method, three tower configurations under one name, CIFAR-10 only in Limitations.** Recorded, to be asked of the supervisor.
+5. **Framing broader than evidence (SugarCrepe/Winoground, "fully compositional", quantum paragraph).** Ignored for now.
+
 ## Decided not to pursue now
 Headline-number choice (single seed vs mean) and the SVO-explanation rewrite: the SVO headline comes from the 5,286 raw rows processed into a larger training set, and the author is keeping it as is. All ACL logistics (service contributor, OpenReview profiles, template swap, checklist), the mirror-row update, the split-overlap disclosure, the Limitations relocation, adversarial-review seeding, length-cut candidates and the dated schedule: deferred while the author writes the paper.

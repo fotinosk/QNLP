@@ -19,14 +19,20 @@ with a hard negative that permutes it, either an attribute binding (``a red
 door and a blue wall'' against ``a blue door and a red wall'') or a relation
 (``a horse eating grass'' against ``grass eating a horse''). SVO-Probes reverses the roles: each caption
 comes with two images, one matching and one whose subject, verb or object
-differs, and the model must pick the matching image.
-%SVO-Swap is a 95-item caption-side set built from the same rows.
+differs. In each case,  the model  picks the matching image.  MicroCLIP \cite{discoclip} is a family of models trained
+from scratch using the same data and protocol and  matching the low parameter count of our model  (10K-100K) to achieve a fair comparison. It  compactifies the
+standard CLIP \begin{color}{red} Is this enough? text transformer encoder\end{color} by reducing the number of layers from 12 to 2, attention
+heads from 8 to 2, and embedding dimensions
+from 512 to 32.
+%SVO-Swap is a 95-item subset in which one image comes with two captions that swap subject and object.
+
 
 \paragraph{Results.}
 With no pretrained parameters, the fully tensorial model is ahead of
-DisCoCLIP on both ARO subsets, by 7.6 points on attribution and 4.6 on relation, and ahead of both
-zero-shot CLIP variants (Table~\ref{tab:vl}). On SVO-Probes it trails
-DisCoCLIP by 9.3 points overall and on every subset.
+DisCoCLIP on both ARO subsets, by 7.6 points on attribute and 4.6 on relation, and ahead of both
+zero-shot CLIP variants on ARO (Table~\ref{tab:vl}). On SVO-Probes it trails
+DisCoCLIP by 9.3 points overall and on every subset
+(Table~\ref{tab:svo-subsets}). Our model also  significantly outperforms MicroCLIP, which only reaches chance levels \begin{color}{red} but only on ARO\end{color},  while using an order of magnitude fewer parameters
 %The two benchmarks therefore place the same model on opposite sides of its baseline, and \S\ref{sec:discussion} discusses why.
 
 \input{tables/vl}
