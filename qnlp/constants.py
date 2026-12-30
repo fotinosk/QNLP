@@ -23,6 +23,10 @@ class Constants(BaseSettings):
     # the parser diskcache, and dataset output names.
     parser_version: str = ""
 
+    # Root of the parser diskcache. The default is the cluster path; set
+    # BOBCAT_CACHE_ROOT to run a CCG compile on another machine.
+    bobcat_cache_root: Path = Path("/SAN/intelsys/discoviz/fotinos/QNLP/.cache/lambeq")
+
     @property
     def _parser_suffix(self) -> str:
         return f"_{self.parser_version}" if self.parser_version else ""
@@ -47,7 +51,7 @@ class Constants(BaseSettings):
     @property
     def bobcat_cache_path(self) -> Path:
         """Parser-level diskcache (raw parse trees). Versioned alongside the rest."""
-        return Path(f"/SAN/intelsys/discoviz/fotinos/QNLP/.cache/lambeq/bobcat{self._parser_suffix}/diskcache")
+        return self.bobcat_cache_root / f"bobcat{self._parser_suffix}" / "diskcache"
 
 
 constants = Constants()

@@ -70,6 +70,12 @@ Every number in `paper/next/` must have a row in `paper/claims.md`. Paper projec
 - No error bars in tables, point estimates only, because VLM runs are single-run. Do not call small gaps wins or losses.
 - **The paper never mentions seeds** (no seed counts, "single seed", "mean of N", or error bars) — a deliberate choice by the author, 2026-12-23. Seed provenance lives in `paper/claims.md` and `docs/RESULTS.md`, not in the paper. Any new number must be consistent in kind with the existing ones, and a number is replaced only if its run is identified beyond doubt and it is a clear improvement.
 
+**Next paper draft (decisions, 2026-12-30)**
+- Framing in two steps: TTN vs frozen CLIP image tower (with grammar text), then fully tensorial vs fully transformer.
+- The paper does not mention that ARO can be solved without the image. It therefore must not use ARO as evidence of image understanding or image–text alignment.
+- The paper does not mention the SVO train/test overlap in DisCoCLIP's split: it is inherited and the same for all models.
+- Quantum material may appear in the Conclusion and Appendix (parameter-count estimate, labelled as untrained).
+
 **Experiments**
 - Wider bond dimension was tried and does not help. Do not suggest it.
 - Prefer training from scratch to transfer learning unless there is concrete evidence for warm-starting.

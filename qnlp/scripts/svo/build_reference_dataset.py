@@ -109,6 +109,8 @@ def _compile(df: pl.DataFrame) -> pl.DataFrame:
         embedding_dim=constants.embedding_dim,
         max_workers=4,
         worker_batch_size=200,
+        # The cluster built these on a CPU-only node. Left unset, a Mac would pick MPS.
+        device="cpu",
         cache_path=str(constants.bobcat_cache_path),
     )
     df = ccg_step.process(df)

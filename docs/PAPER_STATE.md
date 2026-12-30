@@ -6,6 +6,13 @@ Nothing here has been edited in the paper. Every item is a finding for the user 
 
 ## 1. Current state
 
+- **2026-12-28: small transformer controls run locally** (`docs/RESULTS.md` sections 7 and 7b; no learning-rate sweep, author's decision 2026-12-29). This contradicts
+  the draft in `paper/next/`: the small model is far above chance; the sizes are matched, not "an order of magnitude" apart;
+  a small image transformer with grammar text matches or beats TTN with grammar text on ARO, so the ARO gain over DisCoCLIP
+  is not specific to the tree network; against a *trained* small text transformer the grammar tower leads by 4.8 / 1.5, not 31.1 / 12.5.
+  On SVO the from-scratch scores are mostly recall of training pairs (39% of test rows repeat a training
+  (caption, positive image) pair). No paper edits made.
+  **Handoff for the paper changes: `docs/plans/paper_revision_after_controls.md`.**
 - **Submission:** COLING 2027 short paper, desk-rejected. **Reason unknown** (not in the repo; ask the user, and ask what the new target venue, page limit and deadline are).
 - **Title:** *Structure-Informed Vision-Language: Towards a Fully Tensorial Vision Language Model.* Authors: Kyriakides, Sadrzadeh.
 - **Template:** ACL style (`paper/submissions/coling2027/acl.sty`, `[review]` option), 11pt. The last local build `paper/submissions/coling2027/acl_latex.pdf` is 7 pages in total

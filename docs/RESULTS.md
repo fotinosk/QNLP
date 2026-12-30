@@ -620,3 +620,59 @@ points of leaked test images. But that is inference, not measurement. Two arms,
 
 Until these land, "91.71 was leakage" is **well-evidenced but not yet
 isolated**. Do not put a number on how much of it was leakage.
+
+---
+
+## 7. Small trainable transformer controls (2026-12-28, local runs on Apple M3 Pro, MPS)
+
+CLIP-architecture transformers, random init, trained from scratch, parameter-matched per tower.
+Test hard-negative accuracy, **single run, seed 42**, patience 10, max 100 epochs, best epoch by validation.
+Text lr 1e-3 only. No learning-rate sweep (author's decision, 2026-12-29).
+
+| image / text | ARO attr | ARO rel | ARO all | SVO | subj | verb | obj | SVO-Swap | val (ARO, SVO) | best epoch (ARO, SVO) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| TTN / small text | 72.80 | 58.90 | 66.53 | 73.27 | 66.82 | 69.99 | 84.16 | 71.58 | 66.08, 74.26 | 85, 48 |
+| small image / grammar text | 79.86 | 59.67 | 70.75 | 73.05 | 69.61 | 70.32 | 80.53 | 72.63 | 70.20, 76.32 | 38, 27 |
+| small image / small text | 71.83 | 58.90 | 66.00 | 70.62 | 66.59 | 66.52 | 80.92 | 65.26 | 66.07, 71.64 | 35, 21 |
+
+**Parameters.** Small text: ARO 15,958,784 (4 layers, width 256, 8 heads); SVO 1,650,784 (4 layers, width 32,
+2 heads). The token embedding is 12.6M / 1.58M of these. Small image: 7,128,960 (10 layers, width 240, 8 heads,
+8px patches, 64 tokens; TTN 7,103,126 with 256 leaves). 4px patches ran out of memory at batch 128.
+
+**Settings.** As the paper's runs. ARO: batch 128, image lr 5e-5, triplet 40,000, linear contractions,
+alignment head on, data `aro_*_raw.parquet` (existing rows plus the atlas captions joined on `sample_id`,
+not lemmatised). SVO: batch 64, image lr 3e-4, triplet 0, no head, `_e1_refdata` rebuilt locally
+(5,286 / 1,849 / 1,848 rows, 95 swap, 167 symbols, 1,656,832 grammar parameters, all matching the cluster).
+
+**Caveats.** Image embeddings on ARO have collapsed (mean pairwise cosine 0.999 to 1.0); no blank-image
+test has been run on these checkpoints. Winoground and SugarCREPE were not evaluated (files absent).
+
+**Logs and launch scripts:** `runs/logs/small_clip/`. **Checkpoints:** under `runs/checkpoints/`;
+each log prints its path.
+
+### 7b. Audit of the SVO and ARO numbers (2026-12-29) — read before quoting section 7 or 74.30
+
+`runs/logs/small_clip/audit.sh` on the local checkpoints; its "all" figure reproduces each log exactly.
+
+**SVO: DisCoCLIP's released split shares content between train and test.** 728 of 1,848 test rows (39%) have
+their (caption, positive image) pair in training. 51.6% of distinct test positive images are training positives.
+
+| SVO test subset | n | TTN / small text | small image / grammar | small image / small text |
+|---|---|---|---|---|
+| all | 1,848 | 73.27 | 73.05 | 70.62 |
+| (caption, positive image) in train | 728 | 96.70 | 100.00 | 95.33 |
+| that pair not in train | 1,120 | 58.04 | 55.54 | 54.55 |
+| neither image anywhere in train | 382 | 62.83 | 57.59 | 60.99 |
+
+A text-blind rule, "prefer the image that was a training positive", scores 55.65%.
+So the from-scratch SVO figures are largely recall of training pairs. The split is the same for every model
+we train and for DisCoCLIP. Our TTN / grammar checkpoints of record are on the cluster and are not yet stratified.
+
+**74.30 / 85.26 is not like for like with section 7.** It is `n_k3_w0` (section 1i): each training row repeated 4x.
+The new runs use each row once. Compare with the plain configuration: 73.94 +/- 0.23 / 80.35 +/- 4.97
+(seed 42: 73.76 / 74.74).
+
+**ARO:** no image is shared between train and test. 24% of test true captions occur as training true captions
+(a property of the benchmark, same for every model). Blank-image test: TTN / small text 66.54 vs 66.56
+(same decision on 100.0% of rows); small image / grammar 70.75 vs 70.72 (99.5%); small image / small text
+66.01 vs 65.99 (100.0%). The image is unused.

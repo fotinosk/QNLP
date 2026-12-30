@@ -24,6 +24,21 @@ The paper reports no seeds. The table cells come from different runs; kept as is
 | DisCoCLIP SVO subsets | 80.74 / 82.42 / 87.79 | published | ok |
 | CLIP, OpenCLIP rows | 61.00 / 51.53 / 82.36; 59.13 / 50.71 / 85.71 | copied from DisCoCLIP paper, not in repo | unverified |
 
+## Small transformer controls (added 2026-12-28; fully transformer row in `tables/vl.tex` and +5.8 / +3.7 in `intro.tex` since 2026-12-30)
+
+| cell | value | source | status |
+|---|---|---|---|
+| TTN⊗small text: ARO attr / rel, SVO, swap | 72.80 / 58.90, 73.27, 71.58 | `docs/RESULTS.md` §7; `runs/logs/small_clip/{aro,svo}_lr0.001.log`, seed 42 | ok; single run, text lr untuned |
+| small image⊗grammar: ARO attr / rel, SVO, swap | 79.86 / 59.67, 73.05, 72.63 | `docs/RESULTS.md` §7; `runs/logs/small_clip/{aro,svo}_smallimg_grammar_lr0.001.log`, seed 42 | ok; single run |
+| small image⊗small text: ARO attr / rel | 71.83 / 58.90 | `docs/RESULTS.md` §7; `runs/logs/small_clip/aro_smallimg_smalltext_lr0.001.log`, seed 42 | ok; single run |
+| small image⊗small text: SVO, swap | 70.62, 65.26 | `docs/RESULTS.md` §7; `runs/logs/small_clip/svo_smallimg_smalltext_lr0.001.log`, seed 42 | ok; single run |
+
+| ARO training epoch, TTN vs image transformer (both with small text transformer) | 37 s vs 96 s | median per-epoch train time from `runs/logs/small_clip/aro_lr0.001.log` and `aro_smallimg_smalltext_lr0.001.log`, M3 Pro | wall-clock from training logs, not a controlled benchmark; TTN needed more epochs (best 85 vs 35) |
+| image transformer out of memory at 256 patches, batch 128 | — | `docs/RESULTS.md` §7 | no log kept in `runs/logs/small_clip/` |
+
+| quantum image tree size: 66,146 (8,592 + 1,746 + 55,808), 1,536 qubits; ~100,000 at 10 layers | `appendix.tex` app:quantum, `conclusion.tex` | arithmetic from the stated design (2026-12-30), not an implemented or trained circuit | estimate |
+| quantum text circuits 10K–100K; two orders fewer than CLIP | `conclusion.tex`, `appendix.tex` | Limbäck-Stokin et al., DMR 2026, pp. 119, 121 | published |
+
 ## Vision (`tables/vision.tex`, `sections/image_tasks.tex`)
 
 | cell | value | source | status |

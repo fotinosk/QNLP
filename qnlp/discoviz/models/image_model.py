@@ -96,13 +96,20 @@ class ImageModelSettings(BaseSettings):
     # not a candidate architecture: it answers "is the task learnable at
     # all with a known-excellent image representation", not "should we
     # adopt this backbone".
-    image_backbone: Literal["ttn", "dttn", "clip"] = "ttn"
+    image_backbone: Literal["ttn", "dttn", "clip", "micro"] = "ttn"
     dttn_variant: Literal["T", "S", "L"] = "T"
     dttn_stem_patch: int = 2  # 1 for 32x32 inputs -- see the guide's resolution table
     dttn_transitions: str = "FTTT"  # per-stage flags, 'T'/'F', length 4
     dttn_use_ln: bool = True
     dttn_scale: int = 3  # expansion ratio
     clip_model_name: str = "openai/clip-vit-base-patch32"
+    # "micro": small trainable CLIP-style vision transformer (MicroCLIPImageModel),
+    # uses image_size above. Its own patch size: 4px (256 tokens) ran out of memory
+    # at batch 128 on a 19 GB Mac.
+    micro_width: int = 240
+    micro_layers: int = 10
+    micro_heads: int = 8
+    micro_patch_size: int = 8
 
 
 image_model_hyperparams = ImageModelSettings()
@@ -129,6 +136,17 @@ def build_image_model(embedding_dim: int) -> nn.Module:
         from qnlp.discoviz.models.clip_image_model import CLIPImageModel
 
         return CLIPImageModel(embedding_dim, model_name=image_model_hyperparams.clip_model_name)
+    if image_model_hyperparams.image_backbone == "micro":
+        from qnlp.discoviz.models.micro_clip_image_model import MicroCLIPImageModel
+
+        return MicroCLIPImageModel(
+            embedding_dim,
+            width=image_model_hyperparams.micro_width,
+            layers=image_model_hyperparams.micro_layers,
+            heads=image_model_hyperparams.micro_heads,
+            image_size=image_model_hyperparams.image_size,
+            patch_size=image_model_hyperparams.micro_patch_size,
+        )
     return TTNImageModel(embedding_dim)
 
 

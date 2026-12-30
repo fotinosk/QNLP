@@ -1,6 +1,7 @@
 # Plan: trainable small-CLIP text control, run locally (2026-12-28)
 
-Status: code written and smoke-tested; **no training run has been done**. Handoff to a fresh context.
+**DONE (2026-12-29).** All runs finished; see `paper_revision_after_controls.md` and `docs/RESULTS.md` section 7. The text below is historical.
+Status at writing: code written and smoke-tested, no training run done.
 Read `CLAUDE.md` first. Follow its rules (conda env `qnlp`, Edit tool, no compiling the paper, no commits unless asked, no codenames in user-facing text).
 
 ## 1. Why
