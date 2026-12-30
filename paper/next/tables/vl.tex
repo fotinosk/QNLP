@@ -8,18 +8,18 @@
     \cmidrule(lr){2-3}
     image $\otimes$ text & attr. & rel. & SVO \\
     \midrule
-    CLIP $\otimes$ CLIP         & 61.00 & 51.53 & 82.36 \\
-    OpenCLIP $\otimes$ OpenCLIP & 59.13 & 50.71 & \textbf{85.71} \\
+    CLIP        & 61.00 & 51.53 & 82.36 \\
+    OpenCLIP  & 59.13 & 50.71 & \textbf{85.71} \\
     \midrule
-      TTN $\otimes$ DisCoCat      & \textbf{77.63} & \textbf{60.41} & 74.30 \\
+      \textbf{TTN} $\otimes$ \textbf{DisCoCat}     & \textbf{77.63} & \textbf{60.41} & 74.30 \\
     CLIP $\otimes$ DisCoCat     & 70.01 & 55.81 & 83.55 \\
     TTN $\otimes$ CLIP          & 46.55 & 47.89 & 56.31 \\
     \midrule
-    Transformer $\otimes$ Transformer & 71.83 & 58.90 & 70.62 \\
+    $\epsilon$Trans$_\text{Img}$ $\otimes$ $\epsilon$Trans$_\text{T}$ & 71.83 & 58.90 & 70.62 \\
     \bottomrule
   \end{tabular}
   \caption{Accuracy (\%) on ARO and SVO-Probes, with models named
-           \mbox{image tower $\otimes$ text tower}. CLIP $\otimes$ CLIP and OpenCLIP $\otimes$ OpenCLIP are pretrained models, not trained further on these benchmarks. CLIP $\otimes$ DisCoCat is DisCoCLIP \citep{discoclip}, with its published figures. Transformer $\otimes$ Transformer is trained from scratch, at the size of TTN $\otimes$ DisCoCat.
+           \mbox{image tower $\otimes$ text tower}. CLIP and OpenCLIP are pretrained models, not trained further on these benchmarks. CLIP $\otimes$ DisCoCat is DisCoCLIP \citep{discoclip}, with its published figures.  $\epsilon$Trans$_\text{Img}$ $\otimes$ $\epsilon$Trans$_\text{T}$  is trained from scratch, at the size of TTN $\otimes$ DisCoCat.
           %All trained models use DisCoCLIP's data and splits, and every tensor network is trained from scratch. Published figures are from  \citet{discoclip} and \citet{radford2021learning}.
           }
   \label{tab:vl}

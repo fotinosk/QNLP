@@ -19,7 +19,7 @@
 \usepackage{color}
 
 
-\title{Structure-Informed Multimodal AI: Towards a Fully Tensorial Vision Language Model}
+\title{Parse Trees Meet Quadtrees: A Vision--Language Model Built from Tensor Networks}
 
 
 \author{Fotinos Kyriakides  \and Mehrnoosh Sadrzadeh\\
@@ -29,14 +29,12 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-By treating text and images as unstructured sequences, standard  vision-language models fail to capture hierarchical relationships, resulting in poor performance on compositional benchmarks such as ARO and SVO-Probes.
-%Vision-–language models  are mostly built with transformers that treat text and images as unstructured inputs, as a result  struggle on compositional benchmarks such as ARO and SVO-Swap. %Tensor netowrks offer an alternative: the network's topology, which fixes how its tensors are combined, can follow the structure of the input, so composition is built into the architecture rather than learned.
+By treating text and images as unstructured sequences, standard  vision-language models fail to capture hierarchical relationships, resulting in poor performance on compositional benchmarks such as ARO and SVO-Probes. 
+Tensor networks offer  an alternative by encoding the structure of data into tensors and tensor contractions. A model exploring them for language data is known as Compositional Distributional Semantics (DisCoCat). 
 %
-Tensor networks offer  an alternative by encoding the structure of text into tensors and tensor contractions, leading to a model of meaning known as Compositional Distributional Semantics (DisCoCat). 
-%
-Until recently, DisCoCat was only applied to text  benchmarks. Recent work combines it with the vision--language models, resulting in a model called DisCoCLIP that outperforms CLIP on  ARO and SVO-Probes, while only using tensors for text. 
+Until recently, DisCoCat was only tested on textual data. Recent work also tests it on  vision--language data, resulting in a model called DisCoCLIP that outperforms CLIP on  ARO and SVO-Probes, while still only using tensors for text. 
 %DisCoCLIP used this on the text side, combining word tensors along a grammatical (CCG) parse, but kept a frozen CLIP image encoder.
-Tensors are applied to modeling the structure of images, by merging  regions along a spatial quadtree.  In this paper, we use them for both text and images. On image only tasks, our model reach 98.9\% on MNIST and outperforms frozen CLIP  on CLEVR.  On vision--language benchmarks, it outperforms DisCoCLIP on ARO by 7.6 points on attribute and 4.6 points on relation. On SVO-Probes it trails DisCoCLIP, which we attribute to training both towers from scratch. Against a fully transformer model of matched size, also trained from scratch, it is ahead by 5.8 points on ARO attribute and 3.7 points on SVO-Probes.
+Tensors are also applied to modeling the structure of images, by merging  regions along a spatial quadtree.  In this paper, we use them for both text and images. On image only tasks, our model reach 98.9\% on MNIST and outperforms frozen CLIP  on CLEVR.  On vision--language benchmarks, it outperforms DisCoCLIP on ARO by 7.6 points on attribute and 4.6 points on relation. On SVO-Probes it trails DisCoCLIP, due to a small training set. Against a  transformer model of matched size, trained on the same data and splits, it is ahead by 5.8 points on ARO attribute and 3.7  on SVO-Probes.
 %'s pretrained image features - a failure attributed the the increased data requirement of training the image and text towers from scratch. Structure pays off on the language side straight away; on the vision side it yields well-separated image representations that still need more data to compete.
 \end{abstract}
 

@@ -19,7 +19,7 @@ with a hard negative that permutes it, either an attribute binding (``a red
 door and a blue wall'' against ``a blue door and a red wall'') or a relation
 (``a horse eating grass'' against ``grass eating a horse''). SVO-Probes reverses the roles: each caption
 comes with two images, one matching and one whose subject, verb or object
-differs. In each case,  the model  picks the matching image.  We also train a fully transformer model from scratch on the same data and splits. Both of its towers follow the CLIP architecture \citep{radford2021learning}, with fewer layers and narrower embeddings, so that each matches the parameter count of the tensor tower it replaces (Appendix~\ref{app:hparams}).
+differs. In each case,  the model  picks the matching image.  We also train a transformer VLM, $\epsilon$Trans$_\text{Img}$ $\otimes$ $\epsilon$Trans$_\text{T}$, from scratch on the same data and splits, with each tower matched in parameters to ours. Our text tower has 15.9M parameters on ARO and 1.7M on SVO-Probes, and our image tower 7.1M on both. To match these, $\epsilon$Trans$_\text{T}$ has 4 layers of width 256 on ARO and 32 on SVO-Probes, and $\epsilon$Trans$_\text{Img}$ has 10 layers of width 240 (Appendix~\ref{app:hparams}).
 %SVO-Swap is a 95-item subset in which one image comes with two captions that swap subject and object.
 
 
@@ -33,7 +33,7 @@ DisCoCLIP by 9.3 points overall and on every subset
 
 The second comparison is with the fully transformer model, which has the same size and is also trained from scratch. The fully tensorial model is ahead by 5.8 points on ARO attribute and 3.7 points on SVO-Probes, and the two are close on ARO relation (Table~\ref{tab:vl}).
 
-The tensor image tower is also faster and lighter per training step. With the same text transformer on ARO, a training epoch on an Apple M3 Pro takes about 37 seconds with the TTN and 96 seconds with the image transformer, although the TTN processes four times as many patches. When given the same 256 patches at batch size 128, the image transformer ran out of memory.
+The tensor image tower is also cheaper per training step, in both time and memory. With the same text transformer on ARO, a training epoch on an Apple M3 Pro takes about 37 seconds with the TTN and 96 seconds with the image transformer, although the TTN processes four times as many patches. The TTN needed more epochs to converge, so total training time was similar. When given the same 256 patches at batch size 128, the image transformer ran out of memory.
 
 \input{tables/vl}
 

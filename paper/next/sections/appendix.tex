@@ -3,13 +3,12 @@
 
 \paragraph{Vision--language model.}
 Table~\ref{tab:hparams} lists the settings for the two benchmarks. Both use
-DisCoCLIP's data and splits. Contractions are linear throughout, and no
-projection head is used beyond the image tower's output map
-(\S\ref{sec:vl-model}). The SVO settings were selected on validation accuracy
+DisCoCLIP's data and splits. Contractions are linear throughout. On ARO, a linear layer follows each
+tower; on SVO-Probes, no projection head is used beyond the image tower's
+output map (\S\ref{sec:vl-model}). The SVO settings were selected on validation accuracy
 from a sweep over the image learning rate, the triplet weight and the batch
 size. The sweep was run on the fully tensorial model, and the transformer
-towers reuse its settings. ARO has about 37,000 training pairs and SVO-Probes
-5,286.
+towers reuse its settings. ARO has about 37,000 training pairs and SVO-Probes 5,286.
 
 Images are $64 \times 64$. Patches of $4 \times 4$ pixels give a
 $16 \times 16$ grid and a four-level tree; the bond dimension doubles at each
@@ -26,29 +25,7 @@ Both follow the CLIP architecture \citep{radford2021learning} and are
 initialised at random. The image transformer has 10 layers of width 240 with 8
 heads, over $8 \times 8$ pixel patches (64 tokens, against the 256 leaves of
 the tree). The text transformer has 4 layers, of width 256 with 8 heads on ARO
-and width 32 with 2 heads on SVO-Probes. Table~\ref{tab:swaps} swaps one tower
-at a time.
-
-\begin{table}[h]
-  \centering
-  \small
-  \begin{tabular}{@{}lccc@{}}
-    \toprule
-    & \multicolumn{2}{c}{ARO} & \\
-    \cmidrule(lr){2-3}
-    image $\otimes$ text & attr. & rel. & SVO \\
-    \midrule
-    TTN $\otimes$ DisCoCat            & 77.63 & 60.41 & 74.30 \\
-    Transformer $\otimes$ DisCoCat    & 79.86 & 59.67 & 73.05 \\
-    TTN $\otimes$ Transformer         & 72.80 & 58.90 & 73.27 \\
-    Transformer $\otimes$ Transformer & 71.83 & 58.90 & 70.62 \\
-    \bottomrule
-  \end{tabular}
-  \caption{Accuracy (\%) with one tower swapped at a time. All models are
-           trained from scratch, and each transformer matches the size of the
-           tensor tower it replaces.}
-  \label{tab:swaps}
-\end{table}
+and width 32 with 2 heads on SVO-Probes.
 
 \paragraph{Parameter counts.}
 Table~\ref{tab:params} lists the trainable parameters of each tower. The CLIP
@@ -80,7 +57,10 @@ of which is trained.
 SVO-Swap was introduced by \citet{discoclip}. It is a 95-item evaluation set
 built from SVO-Probes rows, in which one image comes with two captions that
 swap subject and object, and the model must pick the matching caption. One item
-is worth 1.05 points.
+is worth 1.05 points. Table~\ref{tab:svo-subsets} gives the SVO-Probes
+results by negative type, together with SVO-Swap.
+
+\input{tables/svo_subsets}
 
 \paragraph{MNIST.}
 The vision--language image tower with a linear classification head, trained
